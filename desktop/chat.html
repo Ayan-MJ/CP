@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chat — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body, html { height: 100%; }
+  .chat-shell {
+    display: grid;
+    grid-template-columns: 240px 1fr 220px;
+    height: calc(100vh - var(--nav-h-desktop));
+    background: var(--bg-elev);
+  }
+  .channel-side {
+    border-right: 1px solid var(--border);
+    background: var(--bg-sunken);
+    overflow-y: auto;
+    padding: var(--sp-2) 0;
+  }
+  .channel-group-h {
+    padding: var(--sp-3) var(--sp-3) var(--sp-1) var(--sp-3);
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+  }
+  .channel-group-h .add { color: var(--text-dim); font-size: 14px; line-height: 1; }
+  .channel-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px var(--sp-3);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: var(--fs-13);
+  }
+  .channel-row:hover { background: var(--bg-hover); color: var(--text); }
+  .channel-row.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .channel-row .hash { color: var(--text-dim); }
+  .channel-row .unread {
+    margin-left: auto;
+    background: var(--danger);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: var(--radius-pill);
+  }
+  .channel-row .mention { background: var(--warning); }
+  .dm-row { padding: 4px var(--sp-3); display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); cursor: pointer; }
+  .dm-row:hover { background: var(--bg-hover); color: var(--text); }
+  .dm-row .presence { width: 8px; height: 8px; border-radius: var(--radius-pill); flex-shrink: 0; }
+  .dm-row .presence.online { background: var(--success); }
+  .dm-row .presence.idle { background: var(--warning); }
+  .dm-row .presence.offline { background: var(--text-dim); }
+
+  .chat-main { display: flex; flex-direction: column; overflow: hidden; }
+  .chat-topbar {
+    height: 44px;
+    border-bottom: 1px solid var(--border);
+    padding: 0 var(--sp-4);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    flex-shrink: 0;
+  }
+  .chat-topbar .channel-title { font-weight: 600; font-size: var(--fs-14); }
+  .chat-topbar .channel-title .hash { color: var(--text-dim); font-weight: 400; margin-right: 4px; }
+  .chat-topbar .topic { color: var(--text-muted); font-size: var(--fs-13); border-left: 1px solid var(--border); padding-left: var(--sp-3); margin-left: var(--sp-2); }
+  .chat-topbar .right-tools { margin-left: auto; display: flex; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .chat-topbar .icon-btn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius); color: var(--text-muted); }
+  .chat-topbar .icon-btn:hover { background: var(--bg-hover); color: var(--text); }
+
+  .msg-list { flex: 1; overflow-y: auto; padding: var(--sp-2) 0; }
+  .day-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-4);
+    color: var(--text-dim);
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .day-divider::before, .day-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .msg {
+    padding: 4px var(--sp-4);
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: var(--sp-2);
+    position: relative;
+  }
+  .msg:hover { background: var(--bg-hover); }
+  .msg .avatar { width: 32px; height: 32px; }
+  .msg .head { display: flex; gap: 6px; align-items: baseline; }
+  .msg .head .name { font-weight: 600; font-size: var(--fs-13); }
+  .msg .head .time { font-size: var(--fs-11); color: var(--text-dim); }
+  .msg .body { font-size: var(--fs-14); color: var(--text); line-height: 1.45; }
+  .msg .body a { color: var(--accent); }
+  .msg.cont { padding-top: 2px; padding-bottom: 2px; }
+  .msg.cont .avatar { visibility: hidden; }
+  .reactions { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+  .reaction {
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 1px 8px;
+    font-size: var(--fs-11);
+    color: var(--text-muted);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .reaction.mine { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent); }
+  .thread-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2px var(--sp-2);
+    margin-top: 4px;
+    font-size: var(--fs-11);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .composer {
+    border-top: 1px solid var(--border);
+    padding: var(--sp-3) var(--sp-4);
+    flex-shrink: 0;
+    background: var(--bg-elev);
+  }
+  .composer .input-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-2) var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  .composer .input-row:focus-within { border-color: var(--accent); background: var(--bg-elev); }
+  .composer input {
+    flex: 1; border: 0; background: transparent; outline: none;
+    font-size: var(--fs-14);
+  }
+  .composer .tool { color: var(--text-dim); font-size: 16px; line-height: 1; padding: 2px; cursor: pointer; }
+  .composer .tool:hover { color: var(--text); }
+  .typing { font-size: var(--fs-11); color: var(--text-dim); margin-top: 4px; min-height: 14px; }
+
+  .members-side {
+    border-left: 1px solid var(--border);
+    background: var(--bg-sunken);
+    overflow-y: auto;
+    padding: var(--sp-3);
+  }
+  .members-side h3 {
+    font-size: var(--fs-11); text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-dim); font-weight: 600; margin: var(--sp-3) 0 var(--sp-1) 0;
+  }
+  .members-side h3:first-child { margin-top: 0; }
+  .member-pill { display: flex; align-items: center; gap: 6px; padding: 4px 0; font-size: var(--fs-13); color: var(--text); cursor: pointer; }
+  .member-pill:hover { color: var(--accent); }
+  .member-pill .p-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); flex-shrink: 0; }
+  .member-pill .p-dot.online { background: var(--success); }
+  .member-pill .p-dot.idle { background: var(--warning); }
+  .member-pill .p-dot.offline { background: var(--text-dim); }
+  .member-pill.offline { color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="forums.html">Forums</a>
+    <a href="chat.html" class="active">Chat</a>
+    <a href="events.html">Events</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="chat-shell">
+
+  <!-- LEFT: CHANNELS -->
+  <aside class="channel-side">
+    <div class="channel-group-h">
+      <span>Community-wide</span><span class="add">+</span>
+    </div>
+    <div class="channel-row"><span class="hash">#</span>general</div>
+    <div class="channel-row"><span class="hash">#</span>announcements</div>
+    <div class="channel-row"><span class="hash">#</span>welcome <span class="unread">3</span></div>
+
+    <div class="channel-group-h">
+      <span>Topics</span><span class="add">+</span>
+    </div>
+    <div class="channel-row"><span class="hash">#</span>food</div>
+    <div class="channel-row"><span class="hash">#</span>music</div>
+    <div class="channel-row"><span class="hash">#</span>jobs <span class="unread">12</span></div>
+    <div class="channel-row"><span class="hash">#</span>language</div>
+    <div class="channel-row"><span class="hash">#</span>parenting</div>
+
+    <div class="channel-group-h">
+      <span>Chapters</span><span class="add">+</span>
+    </div>
+    <div class="channel-row active"><span class="hash">#</span>edison-chapter</div>
+    <div class="channel-row"><span class="hash">#</span>london-chapter <span class="unread mention">@</span></div>
+    <div class="channel-row"><span class="hash">#</span>bangalore-chapter</div>
+    <div class="channel-row"><span class="hash">#</span>toronto-chapter</div>
+
+    <div class="channel-group-h">
+      <span>Direct messages</span><span class="add">+</span>
+    </div>
+    <div class="dm-row"><span class="avatar avatar-sm c1">PI</span>Priya Iyer <span class="unread" style="margin-left:auto;">2</span></div>
+    <div class="dm-row"><span class="avatar avatar-sm c3">RS</span>Roshni Sharma</div>
+    <div class="dm-row"><span class="avatar avatar-sm c5">NM</span>Neha Menon</div>
+    <div class="dm-row"><span class="avatar avatar-sm c4">KP</span>Kavya, Aditya +2</div>
+  </aside>
+
+  <!-- CENTER: MESSAGES -->
+  <section class="chat-main">
+    <div class="chat-topbar">
+      <div class="channel-title"><span class="hash">#</span>edison-chapter</div>
+      <div class="topic">For members in and around Edison, NJ · 142 members</div>
+      <div class="right-tools">
+        <button class="icon-btn" title="Pinned messages">📌</button>
+        <button class="icon-btn" title="Members">👥 142</button>
+        <button class="icon-btn" title="Search">🔎</button>
+        <button class="icon-btn" title="More">⋯</button>
+      </div>
+    </div>
+
+    <div class="msg-list">
+      <div class="day-divider">Today</div>
+
+      <div class="msg">
+        <span class="avatar c1">PI</span>
+        <div>
+          <div class="head">
+            <span class="name">Priya Iyer</span>
+            <span class="flair host">Host</span>
+            <span class="time">2:34 PM</span>
+          </div>
+          <div class="body">Anyone going to the classical music evening on Saturday? Was thinking of carpooling from Woodbridge if 2–3 of us line up.</div>
+          <div class="reactions">
+            <span class="reaction mine">🙋 3</span>
+            <span class="reaction">🎶 5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="avatar c2">AK</span>
+        <div>
+          <div class="head">
+            <span class="name">Aditya Krishnan</span>
+            <span class="time">2:35 PM</span>
+          </div>
+          <div class="body">I'm in. I can drive 4, leaving around 6:30.</div>
+        </div>
+      </div>
+
+      <div class="msg cont">
+        <span class="avatar c2">AK</span>
+        <div>
+          <div class="body">Room for two more if anyone's near Metuchen.</div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="avatar c3">RS</span>
+        <div>
+          <div class="head">
+            <span class="name">Roshni Sharma</span>
+            <span class="flair verified">✓</span>
+            <span class="time">2:38 PM</span>
+          </div>
+          <div class="body">Saving this. Also — <a href="#">@Priya</a> are we still doing chai + snacks beforehand?</div>
+          <div class="reactions">
+            <span class="reaction">☕ 4</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="avatar c1">PI</span>
+        <div>
+          <div class="head">
+            <span class="name">Priya Iyer</span>
+            <span class="flair host">Host</span>
+            <span class="time">2:40 PM</span>
+          </div>
+          <div class="body">Yes! 6pm at my place. Masala chai + bhel, nothing fancy.</div>
+          <div class="thread-chip">💬 5 replies · last from Meera · 12 min ago</div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="avatar c4">KP</span>
+        <div>
+          <div class="head">
+            <span class="name">Kavya Pillai</span>
+            <span class="time">2:45 PM</span>
+          </div>
+          <div class="body">Question for the group — has anyone been to Sangeet Bhavan for Hindustani shows? Worth the trip to Manhattan or stick to NJ venues?</div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="avatar c6">RV</span>
+        <div>
+          <div class="head">
+            <span class="name">Ravi Venkatesh</span>
+            <span class="flair elder">Elder</span>
+            <span class="time">2:52 PM</span>
+          </div>
+          <div class="body">Sangeet Bhavan's acoustics are excellent. But the Ramakrishna Center in Ridgewood often has free concerts on weekends. Check their calendar.</div>
+          <div class="reactions">
+            <span class="reaction">🙏 7</span>
+            <span class="reaction">📝 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="avatar c5">MK</span>
+        <div>
+          <div class="head">
+            <span class="name">Meera Menon</span>
+            <span class="flair mod">Mod</span>
+            <span class="time">3:02 PM</span>
+          </div>
+          <div class="body">Small reminder — if you're new, please introduce yourself in <a href="#">#welcome</a> first. Three new folks this week 👋</div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="avatar c4">SG</span>
+        <div>
+          <div class="head">
+            <span class="name">Sanjay Gupta</span>
+            <span class="time">3:10 PM</span>
+          </div>
+          <div class="body">Slightly off-topic — does anyone know a reliable Ayurvedic doctor in the area? Looking for someone who's licensed here, not just visiting.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="input-row">
+        <span class="tool" title="Attach">📎</span>
+        <span class="tool" title="Emoji">😊</span>
+        <input type="text" placeholder="Message #edison-chapter">
+        <span class="tool" title="Mention">@</span>
+        <span class="tool" title="Send" style="color:var(--accent);">➤</span>
+      </div>
+      <div class="typing"><em>Aditya and Kavya are typing…</em></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: MEMBERS -->
+  <aside class="members-side">
+    <h3>Online — 14</h3>
+    <div class="member-pill"><span class="p-dot online"></span><span class="avatar avatar-sm c1">PI</span>Priya Iyer <span class="flair host">Host</span></div>
+    <div class="member-pill"><span class="p-dot online"></span><span class="avatar avatar-sm c2">AK</span>Aditya Krishnan</div>
+    <div class="member-pill"><span class="p-dot online"></span><span class="avatar avatar-sm c3">RS</span>Roshni Sharma</div>
+    <div class="member-pill"><span class="p-dot online"></span><span class="avatar avatar-sm c4">KP</span>Kavya Pillai</div>
+    <div class="member-pill"><span class="p-dot online"></span><span class="avatar avatar-sm c5">MK</span>Meera Menon <span class="flair mod">M</span></div>
+    <div class="member-pill"><span class="p-dot online"></span><span class="avatar avatar-sm c6">RV</span>Ravi V. <span class="flair elder">E</span></div>
+    <div class="member-pill"><span class="p-dot online"></span><span class="avatar avatar-sm c1">MP</span>Meera Patel</div>
+    <div class="member-pill"><span class="p-dot idle"></span><span class="avatar avatar-sm c5">SG</span>Sanjay Gupta</div>
+    <div class="member-pill"><span class="p-dot idle"></span><span class="avatar avatar-sm c3">DV</span>Dev Venkatesh</div>
+
+    <h3>Offline — 128</h3>
+    <div class="member-pill offline"><span class="p-dot offline"></span><span class="avatar avatar-sm c4">TP</span>Tara Patel</div>
+    <div class="member-pill offline"><span class="p-dot offline"></span><span class="avatar avatar-sm c6">NV</span>Nikhil Varma</div>
+    <div class="member-pill offline"><span class="p-dot offline"></span><span class="avatar avatar-sm c2">DS</span>Deepa Singh</div>
+    <div class="member-pill offline"><span class="p-dot offline"></span><span class="avatar avatar-sm c1">AR</span>Arjun Rao</div>
+    <div class="member-pill offline"><span class="p-dot offline"></span><span class="avatar avatar-sm c3">SN</span>Shalini Nair</div>
+  </aside>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  /* Mobile chat shows the active channel (screen 2 of the 2-screen model).
+     A back arrow returns to the channel list. */
+  .chat-subbar {
+    padding: var(--sp-2) var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev);
+    font-size: var(--fs-11);
+    color: var(--text-dim);
+    display: flex;
+    gap: var(--sp-3);
+    align-items: center;
+  }
+  .chat-subbar .presence-count { color: var(--success); font-weight: 500; }
+
+  .chat-scroll {
+    padding-bottom: 88px;
+  }
+  .day-div {
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-dim);
+    padding: var(--sp-3) 0 var(--sp-2) 0;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .m-msg {
+    padding: 4px var(--sp-3);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: var(--sp-2);
+  }
+  .m-msg .avatar { width: 28px; height: 28px; font-size: 11px; }
+  .m-msg .head { display: flex; gap: 6px; align-items: baseline; margin-bottom: 2px; }
+  .m-msg .head .name { font-weight: 600; font-size: var(--fs-13); }
+  .m-msg .head .time { font-size: 10px; color: var(--text-dim); }
+  .m-msg .body { font-size: var(--fs-14); color: var(--text); line-height: 1.4; }
+  .m-msg.cont { padding-top: 1px; padding-bottom: 1px; }
+  .m-msg.cont .avatar { visibility: hidden; }
+  .reactions { display: flex; gap: 3px; margin-top: 3px; flex-wrap: wrap; }
+  .reaction {
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+    padding: 1px 7px;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .reaction.mine { background: var(--accent-soft); color: var(--accent); }
+  .thread-chip {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 3px 8px;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .m-composer {
+    position: fixed;
+    bottom: var(--tabbar-h);
+    left: 0; right: 0;
+    background: var(--bg-elev);
+    border-top: 1px solid var(--border);
+    padding: var(--sp-2) var(--sp-3);
+    display: flex;
+    gap: var(--sp-2);
+    align-items: center;
+  }
+  .m-composer .attach, .m-composer .send {
+    width: 32px; height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .m-composer .send {
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius-pill);
+  }
+  .m-composer input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 7px var(--sp-3);
+    font-size: var(--fs-13);
+    outline: none;
+  }
+
+  .typing-row {
+    position: fixed;
+    bottom: calc(var(--tabbar-h) + 48px);
+    left: var(--sp-3);
+    font-size: 11px;
+    color: var(--text-dim);
+    background: var(--bg);
+    padding: 2px 6px;
+    border-radius: var(--radius);
+  }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div style="display:flex; flex-direction:column; line-height:1.1;">
+    <div style="font-weight:600; font-size:var(--fs-14);"># edison-chapter</div>
+    <div style="font-size: 10px; color: var(--text-dim);">142 members</div>
+  </div>
+  <div class="actions">
+    <button class="icon-btn">🔎</button>
+    <button class="icon-btn">👥</button>
+    <button class="icon-btn">⋯</button>
+  </div>
+</header>
+
+<div class="chat-subbar">
+  <span>📌 3 pinned</span>
+  <span class="presence-count">● 14 online</span>
+  <span style="margin-left:auto;">Read receipts on</span>
+</div>
+
+<main class="mobile-body">
+  <div class="chat-scroll">
+
+    <div class="day-div">Today</div>
+
+    <div class="m-msg">
+      <span class="avatar c1">PI</span>
+      <div>
+        <div class="head">
+          <span class="name">Priya</span>
+          <span class="flair host">Host</span>
+          <span class="time">2:34 PM</span>
+        </div>
+        <div class="body">Anyone going to the classical music evening on Saturday? Was thinking of carpooling from Woodbridge if 2–3 of us line up.</div>
+        <div class="reactions">
+          <span class="reaction mine">🙋 3</span>
+          <span class="reaction">🎶 5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-msg">
+      <span class="avatar c2">AK</span>
+      <div>
+        <div class="head">
+          <span class="name">Aditya</span>
+          <span class="time">2:35 PM</span>
+        </div>
+        <div class="body">I'm in. I can drive 4, leaving around 6:30.</div>
+      </div>
+    </div>
+
+    <div class="m-msg cont">
+      <span class="avatar c2">AK</span>
+      <div>
+        <div class="body">Room for two more if anyone's near Metuchen.</div>
+      </div>
+    </div>
+
+    <div class="m-msg">
+      <span class="avatar c3">RS</span>
+      <div>
+        <div class="head">
+          <span class="name">Roshni</span>
+          <span class="flair verified">✓</span>
+          <span class="time">2:38 PM</span>
+        </div>
+        <div class="body">Saving this. Also — <span style="color:var(--accent);">@Priya</span> are we still doing chai + snacks beforehand?</div>
+        <div class="reactions">
+          <span class="reaction">☕ 4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-msg">
+      <span class="avatar c1">PI</span>
+      <div>
+        <div class="head">
+          <span class="name">Priya</span>
+          <span class="flair host">Host</span>
+          <span class="time">2:40 PM</span>
+        </div>
+        <div class="body">Yes! 6pm at my place. Masala chai + bhel, nothing fancy.</div>
+        <div class="thread-chip">💬 5 replies · last from Meera · 12m</div>
+      </div>
+    </div>
+
+    <div class="m-msg">
+      <span class="avatar c4">KP</span>
+      <div>
+        <div class="head">
+          <span class="name">Kavya</span>
+          <span class="time">2:45 PM</span>
+        </div>
+        <div class="body">Question for the group — has anyone been to Sangeet Bhavan for Hindustani shows? Worth the trip to Manhattan or stick to NJ venues?</div>
+      </div>
+    </div>
+
+    <div class="m-msg">
+      <span class="avatar c6">RV</span>
+      <div>
+        <div class="head">
+          <span class="name">Ravi</span>
+          <span class="flair elder">Elder</span>
+          <span class="time">2:52 PM</span>
+        </div>
+        <div class="body">Sangeet Bhavan's acoustics are excellent. But the Ramakrishna Center in Ridgewood often has free concerts on weekends. Check their calendar.</div>
+        <div class="reactions">
+          <span class="reaction">🙏 7</span>
+          <span class="reaction">📝 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-msg">
+      <span class="avatar c5">MK</span>
+      <div>
+        <div class="head">
+          <span class="name">Meera</span>
+          <span class="flair mod">Mod</span>
+          <span class="time">3:02 PM</span>
+        </div>
+        <div class="body">Small reminder — if you're new, please introduce yourself in <span style="color:var(--accent);">#welcome</span> first. Three new folks this week 👋</div>
+      </div>
+    </div>
+
+    <div class="m-msg">
+      <span class="avatar c5">SG</span>
+      <div>
+        <div class="head">
+          <span class="name">Sanjay</span>
+          <span class="time">3:10 PM</span>
+        </div>
+        <div class="body">Slightly off-topic — does anyone know a reliable Ayurvedic doctor in the area? Licensed here, not just visiting.</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div class="typing-row">Aditya and Kavya are typing…</div>
+
+<div class="m-composer">
+  <button class="attach">＋</button>
+  <input type="text" placeholder="Message #edison-chapter">
+  <button class="send">➤</button>
+</div>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="forums.html"><span class="ico">💬</span>Forums<span class="dot"></span></a>
+  <a href="chat.html" class="active"><span class="ico">💭</span>Chat</a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+</nav>
+
+</body>
+</html>

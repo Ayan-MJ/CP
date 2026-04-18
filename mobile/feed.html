@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feed — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { background: var(--bg); }
+  .post-row { grid-template-columns: 36px 1fr; padding: var(--sp-3); }
+  .post-row .title { font-size: var(--fs-14); }
+  .post-row .snippet { -webkit-line-clamp: 2; font-size: var(--fs-13); }
+  .post-row .footer { gap: var(--sp-3); font-size: var(--fs-11); }
+  .post-row .meta { font-size: 11px; }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <div class="title"><span class="brand">community</span><span style="color: var(--brand)">.</span></div>
+  <div class="actions">
+    <button class="icon-btn">🔎</button>
+    <button class="icon-btn">🔔<span class="badge"></span></button>
+  </div>
+</header>
+
+<div class="filter-chips">
+  <span class="chip active">🔥 Hot</span>
+  <span class="chip">✨ New</span>
+  <span class="chip">🏆 Top</span>
+  <span class="chip">🌱 Rising</span>
+  <span class="chip">📍 Near me</span>
+</div>
+
+<main class="mobile-body">
+  <div class="feed" style="border-left:0; border-right:0; border-radius:0;">
+
+    <article class="post-row">
+      <div class="vote">
+        <div class="up active">▲</div>
+        <div class="count">24</div>
+        <div class="down">▼</div>
+      </div>
+      <div>
+        <div class="meta">
+          <span class="type-pill">Event</span>
+          <span class="tag">t/music</span>
+          <span class="avatar avatar-sm c1">PI</span>
+          <span>u/priya · 2h</span>
+        </div>
+        <div class="title">Hosting a gathering this Saturday — classical music back in the community</div>
+        <div class="snippet">Open to all. Bringing together classical musicians across NJ/NY metro. Chai, light dinner.</div>
+        <div class="footer">
+          <a href="#">💬 5</a>
+          <a href="#">📅 Going 12</a>
+          <button>↗</button>
+          <button>⭐</button>
+          <button style="margin-left:auto">⋯</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="post-row">
+      <div class="vote">
+        <div class="up">▲</div>
+        <div class="count">12</div>
+        <div class="down">▼</div>
+      </div>
+      <div>
+        <div class="meta">
+          <span class="type-pill">Text</span>
+          <span class="tag">t/jobs</span>
+          <span class="avatar avatar-sm c3">AR</span>
+          <span>u/arjun · 5h</span>
+        </div>
+        <div class="title">Looking for a CA in Bangalore who handles cross-border taxes</div>
+        <div class="snippet">Moving back after 8 years in the Bay Area. DMs open, happy to pay for a proper consultation.</div>
+        <div class="footer">
+          <a href="#">💬 18</a>
+          <button>↗</button>
+          <button>⭐</button>
+          <button style="margin-left:auto">⋯</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="post-row">
+      <div class="vote">
+        <div class="up">▲</div>
+        <div class="count">87</div>
+        <div class="down">▼</div>
+      </div>
+      <div>
+        <div class="meta">
+          <span class="type-pill">Discussion</span>
+          <span class="tag">t/language</span>
+          <span class="avatar avatar-sm c5">MK</span>
+          <span>u/meera</span>
+          <span class="flair mod">Mod</span>
+          <span>· 8h</span>
+        </div>
+        <div class="title">Preserving our mother tongue with Gen Z kids — what's working for your family?</div>
+        <div class="snippet">My two are 9 and 12. Weekend language school lasted 18 months. Looking for what stuck.</div>
+        <div class="footer">
+          <a href="#">💬 142</a>
+          <button>↗</button>
+          <button>⭐</button>
+          <button style="margin-left:auto">⋯</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="post-row">
+      <div class="vote">
+        <div class="up">▲</div>
+        <div class="count">46</div>
+        <div class="down">▼</div>
+      </div>
+      <div>
+        <div class="meta">
+          <span class="type-pill">Poll</span>
+          <span class="tag">t/food</span>
+          <span class="avatar avatar-sm c4">SN</span>
+          <span>u/shalini · 11h</span>
+        </div>
+        <div class="title">Best place in the GTA for authentic South Indian tiffin?</div>
+        <div class="snippet">Trying to do a taste test crawl this weekend — rank your top three.</div>
+        <div class="footer">
+          <a href="#">💬 33</a>
+          <a href="#">📊 68</a>
+          <button>↗</button>
+          <button style="margin-left:auto">⋯</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="post-row">
+      <div class="vote">
+        <div class="up">▲</div>
+        <div class="count">203</div>
+        <div class="down">▼</div>
+      </div>
+      <div>
+        <div class="meta">
+          <span class="type-pill">Link</span>
+          <span class="tag">t/culture</span>
+          <span class="avatar avatar-sm c6">RV</span>
+          <span>u/ravi</span>
+          <span class="flair elder">Elder</span>
+          <span>· 1d</span>
+        </div>
+        <div class="title">BBC documentary on the Indian diaspora in East Africa — free this week</div>
+        <div class="snippet">bbc.co.uk/iplayer · Covers three generations from Kampala to London.</div>
+        <div class="footer">
+          <a href="#">💬 61</a>
+          <button>↗</button>
+          <button>⭐</button>
+          <button style="margin-left:auto">⋯</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="post-row">
+      <div class="vote">
+        <div class="up">▲</div>
+        <div class="count">9</div>
+        <div class="down">▼</div>
+      </div>
+      <div>
+        <div class="meta">
+          <span class="type-pill">Image</span>
+          <span class="tag">t/food</span>
+          <span class="avatar avatar-sm c2">KP</span>
+          <span>u/kavya · 1d</span>
+        </div>
+        <div class="title">Finally nailed my grandmother's avial recipe after four tries</div>
+        <div style="background: var(--bg-sunken); height: 120px; border-radius: var(--radius); margin: 6px 0; display:flex; align-items:center; justify-content:center; color: var(--text-dim); font-size: var(--fs-11);">[ image preview ]</div>
+        <div class="footer">
+          <a href="#">💬 14</a>
+          <button>↗</button>
+          <button>⭐</button>
+          <button style="margin-left:auto">⋯</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="post-row">
+      <div class="vote">
+        <div class="up">▲</div>
+        <div class="count">34</div>
+        <div class="down">▼</div>
+      </div>
+      <div>
+        <div class="meta">
+          <span class="type-pill">Text</span>
+          <span class="tag">t/diaspora</span>
+          <span class="avatar avatar-sm c1">DS</span>
+          <span>u/deepa · 1d</span>
+        </div>
+        <div class="title">Second-gen kids visiting the homeland for the first time — how did it go?</div>
+        <div class="snippet">Ours are about to do their first real trip. How much to plan vs let them figure out?</div>
+        <div class="footer">
+          <a href="#">💬 89</a>
+          <button>↗</button>
+          <button>⭐</button>
+          <button style="margin-left:auto">⋯</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<a href="#" class="fab" title="New post">+</a>
+
+<nav class="tabbar">
+  <a href="feed.html" class="active"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="forums.html"><span class="ico">💬</span>Forums<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+</nav>
+
+</body>
+</html>

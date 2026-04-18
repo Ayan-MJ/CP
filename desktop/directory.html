@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Directory — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .dir {
+    display: grid;
+    grid-template-columns: minmax(360px, 40%) 1fr;
+    gap: var(--sp-4);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+  .dir-left { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .dir-search { padding: var(--sp-3); border-bottom: 1px solid var(--border); }
+  .dir-search input { width: 100%; height: 34px; padding: 0 var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius); font-size: var(--fs-14); }
+  .facets { display: flex; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--border); flex-wrap: wrap; font-size: var(--fs-12); }
+  .facet {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-pill); padding: 3px var(--sp-2);
+    font-weight: 500; color: var(--text-muted); cursor: pointer;
+  }
+  .facet.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+  .facet .x { color: var(--text-dim); font-size: 11px; }
+  .dir-results-meta { padding: var(--sp-2) var(--sp-3); font-size: var(--fs-12); color: var(--text-dim); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+  .member-row {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    align-items: center;
+  }
+  .member-row:hover { background: var(--bg-hover); }
+  .member-row.active { background: var(--accent-soft); }
+  .member-row .avatar { width: 40px; height: 40px; }
+  .member-row .name { font-weight: 500; font-size: var(--fs-14); display: flex; align-items: center; gap: 6px; }
+  .member-row .line2 { font-size: var(--fs-12); color: var(--text-muted); }
+  .member-row .line3 { font-size: var(--fs-11); color: var(--text-dim); margin-top: 2px; }
+  .dir-right { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-5); position: sticky; top: calc(var(--nav-h-desktop) + var(--sp-4)); }
+  .profile-preview .hero { display: flex; gap: var(--sp-4); align-items: flex-start; margin-bottom: var(--sp-4); }
+  .profile-preview .avatar-lg { width: 80px; height: 80px; font-size: 28px; }
+  .profile-preview .name-lg { font-size: var(--fs-20); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .profile-preview .headline { font-size: var(--fs-13); color: var(--text-muted); margin-top: 2px; }
+  .profile-preview .flairs { display: flex; gap: 4px; margin-top: 6px; }
+  .profile-preview .ctas { margin-left: auto; display: flex; gap: var(--sp-2); }
+  .info-grid { display: grid; grid-template-columns: 120px 1fr; row-gap: 8px; font-size: var(--fs-13); margin-top: var(--sp-3); }
+  .info-grid dt { color: var(--text-dim); font-weight: 500; }
+  .info-grid dd { margin: 0; color: var(--text); }
+  .mutual-strip { display: flex; gap: 6px; align-items: center; margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--border); font-size: var(--fs-12); color: var(--text-muted); }
+  .mutual-strip .stack { display: flex; }
+  .mutual-strip .stack .avatar { margin-left: -6px; border: 2px solid var(--bg-elev); }
+  .mutual-strip .stack .avatar:first-child { margin-left: 0; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html" class="active">Directory</a>
+    <a href="forums.html">Forums</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="dir">
+
+  <div class="dir-left">
+    <div class="dir-search">
+      <input type="text" placeholder="Search by name, profession, city…">
+    </div>
+    <div class="facets">
+      <span class="facet active">City: Edison, NJ <span class="x">✕</span></span>
+      <span class="facet active">Generation: 2nd <span class="x">✕</span></span>
+      <span class="facet">+ Profession</span>
+      <span class="facet">+ Language</span>
+      <span class="facet">+ Interests</span>
+      <span class="facet">+ Chapter</span>
+    </div>
+    <div class="dir-results-meta">
+      <span>412 members · sorted by activity</span>
+      <span>Saved search: "NJ 2nd gen"</span>
+    </div>
+
+    <div class="member-row active">
+      <span class="avatar c1">PI</span>
+      <div>
+        <div class="name">Priya Iyer <span class="flair host">Host</span></div>
+        <div class="line2">Musician · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Tamil · 14 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c3">RS</span>
+      <div>
+        <div class="name">Roshni Sharma <span class="flair verified">✓</span></div>
+        <div class="line2">Doctor · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Hindi, Punjabi · 9 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c4">KP</span>
+      <div>
+        <div class="name">Kavya Pillai</div>
+        <div class="line2">Product Designer · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Malayalam · 22 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c5">AK</span>
+      <div>
+        <div class="name">Aditya Krishnan</div>
+        <div class="line2">Software Engineer · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Tamil · 18 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c2">NM</span>
+      <div>
+        <div class="name">Neha Menon <span class="flair mod">Mod</span></div>
+        <div class="line2">Journalist · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Malayalam, Spanish · 31 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c6">SG</span>
+      <div>
+        <div class="name">Sanjay Gupta</div>
+        <div class="line2">Financial Advisor · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Hindi · 6 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c1">MP</span>
+      <div>
+        <div class="name">Meera Patel</div>
+        <div class="line2">Lawyer · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Gujarati · 12 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c3">DV</span>
+      <div>
+        <div class="name">Dev Venkatesh</div>
+        <div class="line2">Teacher · Edison, NJ · 2nd gen</div>
+        <div class="line3">🗣 English, Tamil, French · 4 mutuals</div>
+      </div>
+      <button class="btn btn-sm">Message</button>
+    </div>
+  </div>
+
+  <!-- PREVIEW PANE -->
+  <div class="dir-right profile-preview">
+    <div class="hero">
+      <span class="avatar avatar-lg c1">PI</span>
+      <div style="flex:1">
+        <h2 class="name-lg">Priya Iyer</h2>
+        <div class="headline">Musician (Hindustani vocal) · Edison, NJ · 2nd generation</div>
+        <div class="flairs">
+          <span class="flair host">Event Host</span>
+          <span class="flair verified">✓ Verified</span>
+          <span class="flair">Joined 2024</span>
+        </div>
+      </div>
+      <div class="ctas">
+        <button class="btn btn-primary">Message</button>
+        <button class="btn">Follow</button>
+        <button class="btn">⋯</button>
+      </div>
+    </div>
+
+    <dl class="info-grid">
+      <dt>Pronouns</dt><dd>she / her</dd>
+      <dt>Native region</dt><dd>Chennai, Tamil Nadu</dd>
+      <dt>Languages</dt><dd>English, Tamil, conversational Hindi</dd>
+      <dt>Profession</dt><dd>Musician & music teacher (Hindustani vocal)</dd>
+      <dt>Interests</dt><dd>Classical music · Poetry · Cooking · Teaching</dd>
+      <dt>Chapters</dt><dd>Edison, NJ · NYC metro</dd>
+      <dt>Visibility</dt><dd>Members only</dd>
+    </dl>
+
+    <div style="margin-top:var(--sp-4);">
+      <div class="dim" style="font-size:var(--fs-11); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; margin-bottom:var(--sp-2);">Recent activity</div>
+      <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0; border-bottom:1px solid var(--border);">
+        Posted <b style="color:var(--text)">"Hosting a gathering this Saturday"</b> in t/music · 2h
+      </div>
+      <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0; border-bottom:1px solid var(--border);">
+        Hosting <b style="color:var(--text)">Classical music evening</b> · Sat Apr 19
+      </div>
+      <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0;">
+        Commented on <b style="color:var(--text)">"Preserving our mother tongue with Gen Z"</b> · 1d
+      </div>
+    </div>
+
+    <div class="mutual-strip">
+      <span class="stack">
+        <span class="avatar avatar-sm c2">AM</span>
+        <span class="avatar avatar-sm c3">RS</span>
+        <span class="avatar avatar-sm c5">NM</span>
+      </span>
+      <span><b style="color:var(--text)">14 mutual connections</b> including Roshni, Neha, and 12 others</span>
+      <a href="#" style="margin-left:auto; font-size:var(--fs-12);">View full profile →</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

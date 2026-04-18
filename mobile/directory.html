@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .m-search {
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: var(--sp-2);
+  }
+  .m-search input {
+    flex: 1;
+    height: 34px;
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-14);
+    background: var(--bg);
+  }
+  .m-search .btn-filter {
+    height: 34px;
+    padding: 0 var(--sp-3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text);
+    position: relative;
+  }
+  .m-search .btn-filter .badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+  }
+  .active-filters {
+    display: flex;
+    gap: 6px;
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: var(--fs-12);
+  }
+  .active-filters::-webkit-scrollbar { display: none; }
+  .active-filters .chip {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .active-filters .chip .x { opacity: 0.7; }
+  .m-count {
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-12);
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+  }
+  .m-member-row {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    background: var(--bg-elev);
+  }
+  .m-member-row:active { background: var(--bg-hover); }
+  .m-member-row .avatar { width: 40px; height: 40px; }
+  .m-member-row .name { font-weight: 500; font-size: var(--fs-14); display: flex; align-items: center; gap: 4px; }
+  .m-member-row .line2 { font-size: var(--fs-12); color: var(--text-muted); margin-top: 1px; }
+  .m-member-row .line3 { font-size: var(--fs-11); color: var(--text-dim); margin-top: 1px; display: flex; gap: 6px; align-items: center; }
+  .m-member-row .presence { width: 7px; height: 7px; border-radius: var(--radius-pill); background: var(--success); display: inline-block; }
+  .m-member-row .m-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title">Directory</div>
+  <div class="actions">
+    <button class="icon-btn">⋯</button>
+  </div>
+</header>
+
+<div class="m-search">
+  <input type="text" placeholder="Search people…">
+  <button class="btn-filter">⚙ Filter <span class="badge">2</span></button>
+</div>
+
+<div class="active-filters">
+  <span class="chip">Edison, NJ <span class="x">✕</span></span>
+  <span class="chip">2nd gen <span class="x">✕</span></span>
+  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Profession</span>
+  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Language</span>
+  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Interests</span>
+</div>
+
+<div class="m-count">
+  <span>412 members</span>
+  <span>Sort: Activity ▾</span>
+</div>
+
+<main class="mobile-body">
+
+  <div class="m-member-row">
+    <span class="avatar c1">PI</span>
+    <div>
+      <div class="name">Priya Iyer <span class="flair host">Host</span></div>
+      <div class="line2">Musician · Edison, NJ</div>
+      <div class="line3"><span class="presence"></span>Online · 14 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c3">RS</span>
+    <div>
+      <div class="name">Roshni Sharma <span class="flair verified">✓</span></div>
+      <div class="line2">Doctor · Edison, NJ</div>
+      <div class="line3"><span class="presence"></span>Online · 9 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c4">KP</span>
+    <div>
+      <div class="name">Kavya Pillai</div>
+      <div class="line2">Product Designer · Edison, NJ</div>
+      <div class="line3">🗣 EN, ML · 22 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c5">AK</span>
+    <div>
+      <div class="name">Aditya Krishnan</div>
+      <div class="line2">Software Engineer · Edison</div>
+      <div class="line3"><span class="presence"></span>Online · 18 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c2">NM</span>
+    <div>
+      <div class="name">Neha Menon <span class="flair mod">Mod</span></div>
+      <div class="line2">Journalist · Edison, NJ</div>
+      <div class="line3">🗣 EN, ML, ES · 31 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c6">SG</span>
+    <div>
+      <div class="name">Sanjay Gupta</div>
+      <div class="line2">Financial Advisor · Edison</div>
+      <div class="line3">6 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c1">MP</span>
+    <div>
+      <div class="name">Meera Patel</div>
+      <div class="line2">Lawyer · Edison, NJ</div>
+      <div class="line3">🗣 EN, GU · 12 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c3">DV</span>
+    <div>
+      <div class="name">Dev Venkatesh</div>
+      <div class="line2">Teacher · Edison, NJ</div>
+      <div class="line3">🗣 EN, TA, FR · 4 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c4">RK</span>
+    <div>
+      <div class="name">Raj Kumar</div>
+      <div class="line2">Chef · Edison, NJ</div>
+      <div class="line3">7 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c5">AN</span>
+    <div>
+      <div class="name">Ananya Nair <span class="flair">New</span></div>
+      <div class="line2">Grad student · Rutgers</div>
+      <div class="line3">2 mutuals</div>
+    </div>
+    <button class="m-btn">Message</button>
+  </div>
+
+  <div style="text-align:center; padding: var(--sp-4); color: var(--text-dim); font-size: var(--fs-12);">
+    Loading more…
+  </div>
+
+</main>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html" class="active"><span class="ico">👥</span>Directory</a>
+  <a href="forums.html"><span class="ico">💬</span>Forums<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+</nav>
+
+</body>
+</html>

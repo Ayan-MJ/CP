@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Events — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .events-shell {
+    display: grid;
+    grid-template-columns: 220px 1fr 300px;
+    gap: var(--sp-4);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+  .view-toggle {
+    display: inline-flex;
+    background: var(--bg-sunken);
+    border-radius: var(--radius);
+    padding: 3px;
+    gap: 2px;
+  }
+  .view-toggle button {
+    padding: 4px 10px;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .view-toggle button.active { background: var(--bg-elev); color: var(--text); box-shadow: var(--shadow-sm); }
+
+  .month-head {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+    padding: var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .month-head h2 { font-size: var(--fs-20); margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+
+  .calendar {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid var(--border);
+  }
+  .cal-grid .cal-head {
+    padding: 6px 8px;
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 600;
+    border-right: 1px solid var(--border);
+    background: var(--bg-sunken);
+  }
+  .cal-grid .cal-head:last-child { border-right: 0; }
+  .cal-cell {
+    min-height: 96px;
+    padding: 6px 8px;
+    border-right: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-12);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cal-cell:nth-child(7n) { border-right: 0; }
+  .cal-cell.outside { color: var(--text-dim); background: #fafafb; }
+  .cal-cell .num { font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .cal-cell.today .num {
+    background: var(--accent);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-11);
+  }
+  .pill {
+    display: block;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 10px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .pill.cultural { background: #fef3c7; color: #92400e; }
+  .pill.social { background: #dbeafe; color: #1e40af; }
+  .pill.prof { background: #dcfce7; color: #166534; }
+  .pill.religious { background: #fae8ff; color: #86198f; }
+
+  .legend { display: flex; gap: var(--sp-3); font-size: var(--fs-11); color: var(--text-muted); }
+  .legend .sw { display: inline-flex; align-items: center; gap: 4px; }
+  .legend .sw::before { content: ""; width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .legend .sw.cultural::before { background: #fef3c7; }
+  .legend .sw.social::before { background: #dbeafe; }
+  .legend .sw.prof::before { background: #dcfce7; }
+  .legend .sw.religious::before { background: #fae8ff; }
+
+  .rail-event {
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .rail-event:last-child { border-bottom: 0; }
+  .rail-event .date {
+    font-size: var(--fs-11);
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .rail-event .title { font-weight: 500; font-size: var(--fs-13); margin: 2px 0; }
+  .rail-event .meta { font-size: var(--fs-11); color: var(--text-dim); display: flex; gap: 6px; align-items: center; }
+  .rail-event .rsvp-row { display: flex; gap: 4px; margin-top: 6px; }
+  .rail-event .rsvp-row button { flex: 1; font-size: 10px; padding: 3px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="forums.html">Forums</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html" class="active">Events</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="events-shell">
+
+  <!-- LEFT RAIL -->
+  <aside>
+    <div class="rail">
+      <h3>Filters</h3>
+      <ul>
+        <li><a href="#" class="active">🌐 All events</a></li>
+        <li><a href="#">📍 Near me</a></li>
+        <li><a href="#">💻 Online only</a></li>
+        <li><a href="#">📅 This weekend</a></li>
+        <li><a href="#">📅 This month</a></li>
+        <li><a href="#">⭐ RSVP'd</a></li>
+        <li><a href="#">🎤 Hosting</a></li>
+      </ul>
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="#">🎭 Cultural <span class="count">24</span></a></li>
+        <li><a href="#">☕ Social <span class="count">18</span></a></li>
+        <li><a href="#">💼 Professional <span class="count">9</span></a></li>
+        <li><a href="#">🙏 Religious <span class="count">12</span></a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+        <li><a href="#">📍 Edison, NJ</a></li>
+        <li><a href="#">📍 London</a></li>
+        <li><a href="#">📍 Bangalore</a></li>
+        <li><a href="#">📍 Toronto</a></li>
+      </ul>
+      <button class="btn btn-primary" style="width:100%; margin-top:var(--sp-3);">+ Submit event</button>
+    </div>
+  </aside>
+
+  <!-- CENTER: CALENDAR -->
+  <main>
+    <div class="month-head">
+      <button class="btn">‹</button>
+      <h2>April 2026</h2>
+      <button class="btn">›</button>
+      <button class="btn btn-ghost">Today</button>
+      <div style="margin-left:auto;" class="view-toggle">
+        <button class="active">📅 Month</button>
+        <button>📋 List</button>
+        <button>🗺 Map</button>
+      </div>
+    </div>
+    <div class="calendar">
+      <div style="padding: var(--sp-2) var(--sp-3); display:flex; justify-content:space-between; align-items:center; font-size:var(--fs-12);">
+        <div class="legend">
+          <span class="sw cultural">Cultural</span>
+          <span class="sw social">Social</span>
+          <span class="sw prof">Professional</span>
+          <span class="sw religious">Religious</span>
+        </div>
+        <span class="dim">63 events this month · time zone: America/New_York</span>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-head">Sun</div>
+        <div class="cal-head">Mon</div>
+        <div class="cal-head">Tue</div>
+        <div class="cal-head">Wed</div>
+        <div class="cal-head">Thu</div>
+        <div class="cal-head">Fri</div>
+        <div class="cal-head">Sat</div>
+
+        <div class="cal-cell outside"><span class="num">30</span></div>
+        <div class="cal-cell outside"><span class="num">31</span></div>
+        <div class="cal-cell"><span class="num">1</span>
+          <span class="pill social">☕ Coffee mixer NYC</span>
+        </div>
+        <div class="cal-cell"><span class="num">2</span>
+          <span class="pill prof">💼 Founders circle</span>
+        </div>
+        <div class="cal-cell"><span class="num">3</span></div>
+        <div class="cal-cell"><span class="num">4</span>
+          <span class="pill cultural">🎭 Poetry night</span>
+        </div>
+        <div class="cal-cell"><span class="num">5</span>
+          <span class="pill religious">🙏 Ugadi potluck</span>
+          <span class="pill social">☕ Toronto brunch</span>
+        </div>
+
+        <div class="cal-cell"><span class="num">6</span></div>
+        <div class="cal-cell"><span class="num">7</span></div>
+        <div class="cal-cell"><span class="num">8</span>
+          <span class="pill prof">💼 Resume review</span>
+        </div>
+        <div class="cal-cell"><span class="num">9</span>
+          <span class="pill cultural">🎭 Film screening</span>
+        </div>
+        <div class="cal-cell"><span class="num">10</span></div>
+        <div class="cal-cell"><span class="num">11</span>
+          <span class="pill social">☕ Friday chai club</span>
+        </div>
+        <div class="cal-cell"><span class="num">12</span>
+          <span class="pill cultural">🎭 Dance recital</span>
+          <span class="pill religious">🙏 Temple cleanup</span>
+          <span class="pill social">+1 more</span>
+        </div>
+
+        <div class="cal-cell"><span class="num">13</span>
+          <span class="pill social">☕ Sunday lunch</span>
+        </div>
+        <div class="cal-cell"><span class="num">14</span></div>
+        <div class="cal-cell"><span class="num">15</span>
+          <span class="pill prof">💼 Young professionals</span>
+        </div>
+        <div class="cal-cell"><span class="num">16</span></div>
+        <div class="cal-cell today"><span class="num">17</span>
+          <span class="pill cultural">🎭 Book club: Kiran Desai</span>
+        </div>
+        <div class="cal-cell"><span class="num">18</span></div>
+        <div class="cal-cell"><span class="num">19</span>
+          <span class="pill cultural">🎶 Classical music evening</span>
+          <span class="pill social">☕ London brunch</span>
+        </div>
+
+        <div class="cal-cell"><span class="num">20</span></div>
+        <div class="cal-cell"><span class="num">21</span></div>
+        <div class="cal-cell"><span class="num">22</span>
+          <span class="pill prof">💼 Mentorship mixer</span>
+        </div>
+        <div class="cal-cell"><span class="num">23</span>
+          <span class="pill cultural">📖 Diaspora book club</span>
+        </div>
+        <div class="cal-cell"><span class="num">24</span></div>
+        <div class="cal-cell"><span class="num">25</span>
+          <span class="pill religious">🙏 Puja @ Ridgewood</span>
+        </div>
+        <div class="cal-cell"><span class="num">26</span>
+          <span class="pill cultural">🎭 Cooking class</span>
+          <span class="pill social">☕ Coffee walk</span>
+        </div>
+
+        <div class="cal-cell"><span class="num">27</span>
+          <span class="pill social">☕ London brunch</span>
+        </div>
+        <div class="cal-cell"><span class="num">28</span></div>
+        <div class="cal-cell"><span class="num">29</span>
+          <span class="pill prof">💼 Fireside: founders</span>
+        </div>
+        <div class="cal-cell"><span class="num">30</span>
+          <span class="pill cultural">🎶 Ghazal night</span>
+        </div>
+        <div class="cal-cell outside"><span class="num">1</span></div>
+        <div class="cal-cell outside"><span class="num">2</span></div>
+        <div class="cal-cell outside"><span class="num">3</span></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT RAIL: upcoming + featured -->
+  <aside>
+    <div class="rail-card">
+      <h3 style="font-size:var(--fs-11); text-transform:uppercase; color:var(--text-dim); margin:0 0 var(--sp-2) 0; font-weight:600;">Your upcoming</h3>
+      <div class="rail-event">
+        <div class="date">SAT · APR 19 · 7:00 PM</div>
+        <div class="title">🎶 Classical music evening</div>
+        <div class="meta">
+          <span class="avatar avatar-sm c1">PI</span>
+          Priya hosting · Edison, NJ
+        </div>
+        <div class="meta" style="margin-top:4px;">
+          <span class="flair" style="background:var(--accent-soft); color:var(--accent);">✓ Going</span>
+          <span>12 attendees</span>
+        </div>
+      </div>
+      <div class="rail-event">
+        <div class="date">WED · APR 23 · 6:30 PM</div>
+        <div class="title">📖 Diaspora book club: Kiran Desai</div>
+        <div class="meta">
+          <span class="avatar avatar-sm c5">NM</span>
+          Neha hosting · Online
+        </div>
+        <div class="meta" style="margin-top:4px;">
+          <span class="flair" style="background:#fef3c7; color:#92400e;">★ Interested</span>
+          <span>34 attendees</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-card">
+      <h3 style="font-size:var(--fs-11); text-transform:uppercase; color:var(--text-dim); margin:0 0 var(--sp-2) 0; font-weight:600;">Suggested for you</h3>
+      <div class="rail-event">
+        <div class="date">SUN · APR 27 · 11:00 AM</div>
+        <div class="title">☕ London brunch meetup</div>
+        <div class="meta">Southall · 48 going</div>
+        <div class="rsvp-row">
+          <button class="btn btn-sm">Going</button>
+          <button class="btn btn-sm">Interested</button>
+        </div>
+      </div>
+      <div class="rail-event">
+        <div class="date">FRI · APR 11 · 6:00 PM</div>
+        <div class="title">☕ Friday chai club (NJ)</div>
+        <div class="meta">Iselin · 8 going</div>
+        <div class="rsvp-row">
+          <button class="btn btn-sm">Going</button>
+          <button class="btn btn-sm">Interested</button>
+        </div>
+      </div>
+      <div class="rail-event">
+        <div class="date">SAT · APR 26 · 2:00 PM</div>
+        <div class="title">🎭 South Indian cooking class</div>
+        <div class="meta">Edison, NJ · 14 going</div>
+        <div class="rsvp-row">
+          <button class="btn btn-sm">Going</button>
+          <button class="btn btn-sm">Interested</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+</body>
+</html>

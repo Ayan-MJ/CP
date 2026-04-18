@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forums — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .topic-banner {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3) var(--sp-4);
+    margin-bottom: var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+  .topic-icon {
+    width: 48px; height: 48px; border-radius: var(--radius);
+    background: var(--accent-soft); color: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .topic-banner h1 {
+    margin: 0 0 2px 0; font-size: var(--fs-20); font-weight: 600; letter-spacing: -0.01em;
+  }
+  .topic-banner .desc { color: var(--text-muted); font-size: var(--fs-13); }
+  .topic-banner .stat { text-align: center; font-size: var(--fs-11); color: var(--text-dim); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+  .topic-banner .stat b { display: block; font-size: var(--fs-16); color: var(--text); text-transform: none; letter-spacing: normal; }
+
+  .thread-row { display: grid; grid-template-columns: 44px 1fr; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--border); gap: var(--sp-2); font-size: var(--fs-13); }
+  .thread-row:hover { background: var(--bg-hover); }
+  .thread-row.pinned { background: #fffbeb; }
+  .thread-row.pinned:hover { background: #fef3c7; }
+
+  .pinned-label { color: var(--flair-elder); font-weight: 600; font-size: var(--fs-11); text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 4px; }
+
+  .right-about {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    font-size: var(--fs-13);
+  }
+  .right-about h4 { margin: 0 0 var(--sp-2) 0; font-size: var(--fs-13); font-weight: 600; }
+  .right-about .meta-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .right-about .meta-row:last-child { border-bottom: 0; }
+  .right-about .meta-row span:first-child { color: var(--text-dim); }
+
+  .rules-list { list-style: decimal inside; padding-left: 0; margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--text-muted); }
+  .rules-list li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .rules-list li:last-child { border-bottom: 0; }
+
+  .mod-list { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-12); }
+  .mod-list a { display: flex; align-items: center; gap: 6px; color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="forums.html" class="active">Forums</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="shell-3col">
+
+  <!-- LEFT RAIL -->
+  <aside>
+    <div class="rail">
+      <h3>Forums</h3>
+      <ul>
+        <li><a href="#">🌐 All topics</a></li>
+        <li><a href="#" class="active">📚 t/language</a></li>
+        <li><a href="#">🎵 t/music</a></li>
+        <li><a href="#">🍲 t/food</a></li>
+        <li><a href="#">💼 t/jobs</a></li>
+        <li><a href="#">🌏 t/diaspora</a></li>
+        <li><a href="#">🙏 t/culture</a></li>
+        <li><a href="#">👨‍👩‍👧 t/parenting</a></li>
+      </ul>
+      <h3>Sort</h3>
+      <ul>
+        <li><a href="#" class="active">🔥 Hot</a></li>
+        <li><a href="#">✨ New</a></li>
+        <li><a href="#">🏆 Top this week</a></li>
+        <li><a href="#">❓ Unanswered</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- CENTER -->
+  <main>
+
+    <div class="topic-banner">
+      <div class="topic-icon">📚</div>
+      <div style="flex:1; min-width:0;">
+        <h1>t/language</h1>
+        <div class="desc">Keeping mother tongues alive across generations. Teaching, learning, untranslatable words, poetry.</div>
+      </div>
+      <div class="stat"><b>512</b>Members</div>
+      <div class="stat"><b>38</b>Online</div>
+      <button class="btn btn-primary">✓ Joined</button>
+    </div>
+
+    <div class="feed">
+      <div class="feed-header">
+        <div class="sort-tabs">
+          <button class="active">🔥 Hot</button>
+          <button>✨ New</button>
+          <button>🏆 Top</button>
+          <button>❓ Unanswered</button>
+        </div>
+        <div style="margin-left:auto;">
+          <button class="btn btn-primary btn-sm">+ New thread</button>
+        </div>
+      </div>
+
+      <article class="thread-row pinned">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">—</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span class="pinned-label">📌 Pinned by mods</span>
+            <span class="flair mod">Mod</span>
+          </div>
+          <div class="title">Welcome to t/language — read this before posting</div>
+          <div class="snippet">A quick primer on how we talk here. Rules of engagement, what belongs in t/culture vs here, and the monthly "word of the month" tradition.</div>
+          <div class="footer">
+            <a href="#">💬 24 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="thread-row">
+        <div class="vote">
+          <div class="up active">▲</div>
+          <div class="count">87</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span>Posted by</span>
+            <span class="avatar avatar-sm c5">MK</span>
+            <a href="#">u/meera</a>
+            <span class="flair mod">Mod</span>
+            <span>· 8h · London</span>
+          </div>
+          <div class="title">Preserving our mother tongue with Gen Z kids — what's working for your family?</div>
+          <div class="snippet">My two are 9 and 12. Weekend language school lasted about 18 months before the groans set in. Looking for stories of what stuck — podcasts, summer trips, cousins, tutors on Zoom?</div>
+          <div class="footer">
+            <a href="#">💬 142 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+            <button>⚠ Report</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="thread-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">63</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span>Posted by</span>
+            <span class="avatar avatar-sm c6">RV</span>
+            <a href="#">u/ravi</a>
+            <span class="flair elder">Elder</span>
+            <span>· 1d · Chicago</span>
+          </div>
+          <div class="title">Word of the month: "मन की बात" — what's the closest English equivalent?</div>
+          <div class="snippet">"Heart-to-heart" comes close but misses the confessional quality. How do you translate it in your own mother tongue?</div>
+          <div class="footer">
+            <a href="#">💬 58 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+            <button>⚠ Report</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="thread-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">42</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span>Posted by</span>
+            <span class="avatar avatar-sm c2">AK</span>
+            <a href="#">u/aditya</a>
+            <span>· 1d · Edison, NJ</span>
+          </div>
+          <div class="title">Anyone tried teaching their kids chess in Tamil? Bizarre but it's working</div>
+          <div class="snippet">Seven-year-old picks up vocabulary faster when it's attached to the game. "Kudhirai" (horse) sticks better than knight. Results after 3 months below.</div>
+          <div class="footer">
+            <a href="#">💬 31 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+            <button>⚠ Report</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="thread-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">28</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span>Posted by</span>
+            <span class="avatar avatar-sm c3">DS</span>
+            <a href="#">u/deepa</a>
+            <span>· 2d · Sydney</span>
+          </div>
+          <div class="title">Best apps for learning Malayalam as an adult? Duolingo doesn't have it.</div>
+          <div class="snippet">Grew up speaking only at home and never learned to read. Want to change that before my next trip. Paid apps totally fine.</div>
+          <div class="footer">
+            <a href="#">💬 47 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+            <button>⚠ Report</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="thread-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">19</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span>Posted by</span>
+            <span class="avatar avatar-sm c4">SN</span>
+            <a href="#">u/shalini</a>
+            <span>· 2d · Toronto</span>
+            <span class="flair">❓ Needs answer</span>
+          </div>
+          <div class="title">Does anyone know a Bengali poetry podcast for people who can understand but not read?</div>
+          <div class="snippet">Spoken-word only, please. Preferably with translations in the show notes.</div>
+          <div class="footer">
+            <a href="#">💬 6 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+            <button>⚠ Report</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="thread-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">15</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span>Posted by</span>
+            <span class="avatar avatar-sm c1">NV</span>
+            <a href="#">u/nikhil</a>
+            <span>· 3d · Berlin</span>
+          </div>
+          <div class="title">The word my grandmother used that I can't find in any dictionary</div>
+          <div class="snippet">She called a specific kind of afternoon hunger "vishupasi" and used it my whole childhood. Nobody else uses this. Village coinage? Family invention?</div>
+          <div class="footer">
+            <a href="#">💬 22 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+            <button>⚠ Report</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="thread-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">11</div>
+          <div class="down">▼</div>
+        </div>
+        <div>
+          <div class="meta">
+            <span>Posted by</span>
+            <span class="avatar avatar-sm c5">TP</span>
+            <a href="#">u/tara</a>
+            <span>· 3d · Nairobi</span>
+          </div>
+          <div class="title">Teaching resources for Gujarati script — anything better than the PDFs online?</div>
+          <div class="snippet">Looking for something game-ified. My 10yo bounces off static worksheets.</div>
+          <div class="footer">
+            <a href="#">💬 8 comments</a>
+            <button>↗ Share</button>
+            <button>⭐ Save</button>
+            <button>⚠ Report</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- RIGHT RAIL: about / rules / mods -->
+  <aside>
+    <div class="right-about" style="margin-bottom:var(--sp-3);">
+      <h4>About t/language</h4>
+      <div style="color:var(--text-muted); margin-bottom:var(--sp-3);">Keeping mother tongues alive across generations. Teaching, learning, untranslatable words, poetry.</div>
+      <div class="meta-row"><span>Created</span><span>Jan 2024</span></div>
+      <div class="meta-row"><span>Members</span><span><b>512</b></span></div>
+      <div class="meta-row"><span>Online now</span><span>38</span></div>
+      <div class="meta-row"><span>Posts this week</span><span>47</span></div>
+      <button class="btn btn-primary" style="width:100%; margin-top:var(--sp-3);">+ Create thread</button>
+    </div>
+
+    <div class="right-about" style="margin-bottom:var(--sp-3);">
+      <h4>Rules</h4>
+      <ol class="rules-list">
+        <li>Be kind — every language carries love.</li>
+        <li>No romanized slur words, even in translation threads.</li>
+        <li>Cite sources for grammatical claims.</li>
+        <li>Politics goes in t/culture, not here.</li>
+        <li>Ask before DM'ing elders for free tutoring.</li>
+      </ol>
+    </div>
+
+    <div class="right-about">
+      <h4>Moderators</h4>
+      <div class="mod-list">
+        <a href="#"><span class="avatar avatar-sm c5">MK</span> u/meera <span class="flair mod">Mod</span></a>
+        <a href="#"><span class="avatar avatar-sm c6">RV</span> u/ravi <span class="flair mod">Mod</span></a>
+        <a href="#"><span class="avatar avatar-sm c2">NM</span> u/neha <span class="flair mod">Mod</span></a>
+      </div>
+      <a href="#" style="display:block; margin-top:var(--sp-3); font-size:var(--fs-12);">Message moderators →</a>
+    </div>
+  </aside>
+
+</div>
+
+</body>
+</html>

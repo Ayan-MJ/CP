@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Platform — UI Mockups</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .hub {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: var(--sp-4);
+    min-height: 100vh;
+  }
+  .hub-side {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    position: sticky;
+    top: var(--sp-4);
+    align-self: start;
+  }
+  .hub-side h1 {
+    font-size: var(--fs-20);
+    margin: 0 0 var(--sp-1) 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hub-side .sub {
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    margin-bottom: var(--sp-4);
+    line-height: 1.5;
+  }
+  .device-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--bg-sunken);
+    padding: 4px;
+    border-radius: var(--radius);
+    margin-bottom: var(--sp-4);
+  }
+  .device-toggle button {
+    padding: 6px;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .device-toggle button.active {
+    background: var(--bg-elev);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .screen-list h3 {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin: 0 0 var(--sp-2) 0;
+    font-weight: 600;
+  }
+  .screen-list button {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    width: 100%;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: var(--fs-13);
+    text-align: left;
+    margin-bottom: 2px;
+  }
+  .screen-list button:hover { background: var(--bg-hover); }
+  .screen-list button.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .screen-list .num {
+    width: 20px;
+    font-size: var(--fs-11);
+    color: var(--text-dim);
+  }
+  .hub-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hub-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 var(--sp-3) 0;
+    color: var(--text-muted);
+    font-size: var(--fs-13);
+  }
+  .hub-bar .label {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .hub-bar .meta .url {
+    font-family: var(--font-mono);
+    font-size: var(--fs-12);
+    color: var(--text-dim);
+  }
+  .frame {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .frame.desktop {
+    width: 100%;
+    max-width: 1280px;
+    height: 820px;
+  }
+  .frame.mobile {
+    width: 390px;
+    height: 780px;
+    border-radius: 28px;
+    border: 8px solid #1a1a1d;
+    padding: 0;
+    background: #1a1a1d;
+  }
+  .frame.mobile .notch {
+    height: 24px;
+    background: #1a1a1d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--bg);
+    display: block;
+  }
+  .frame.mobile iframe {
+    height: calc(100% - 24px);
+  }
+  .footer-note {
+    margin-top: var(--sp-4);
+    color: var(--text-dim);
+    font-size: var(--fs-12);
+    text-align: center;
+    max-width: 600px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hub">
+
+  <aside class="hub-side">
+    <h1>community-platform</h1>
+    <div class="sub">UI mockups — dense &amp; utilitarian. Pick a screen &amp; device.</div>
+
+    <div class="device-toggle">
+      <button class="active" data-device="desktop">◻ Desktop</button>
+      <button data-device="mobile">▯ Mobile</button>
+    </div>
+
+    <div class="screen-list">
+      <h3>Screens</h3>
+      <button class="active" data-screen="feed"><span class="num">1</span>Activity Feed</button>
+      <button data-screen="directory"><span class="num">2</span>Member Directory</button>
+      <button data-screen="forums"><span class="num">3</span>Discussion Forums</button>
+      <button data-screen="chat"><span class="num">4</span>Real-time Chat</button>
+      <button data-screen="events"><span class="num">5</span>Event Calendar</button>
+      <button data-screen="profile"><span class="num">6</span>Member Profile</button>
+    </div>
+
+    <hr class="hr">
+
+    <div class="sub" style="margin-bottom:0">
+      This is a static HTML/CSS mockup — no real interactions.
+      The full build uses Next.js + Supabase per the implementation plan.
+    </div>
+  </aside>
+
+  <main class="hub-main">
+    <div class="hub-bar">
+      <div><span class="label" id="screenLabel">Activity Feed</span> <span class="dim">— desktop view</span></div>
+      <div class="meta"><span class="url" id="urlLabel">/desktop/feed.html</span></div>
+    </div>
+
+    <div class="frame desktop" id="frame">
+      <iframe id="preview" src="desktop/feed.html" title="preview"></iframe>
+    </div>
+
+    <div class="footer-note">
+      Tip: open any mockup in a new tab for full-width, or resize the window — layouts are layout-fixed per device (not responsive).
+    </div>
+  </main>
+
+</div>
+
+<script>
+  const labels = {
+    feed: 'Activity Feed',
+    directory: 'Member Directory',
+    forums: 'Discussion Forums',
+    chat: 'Real-time Chat',
+    events: 'Event Calendar',
+    profile: 'Member Profile'
+  };
+
+  let device = 'desktop';
+  let screen = 'feed';
+
+  const frame = document.getElementById('frame');
+  const preview = document.getElementById('preview');
+  const urlLabel = document.getElementById('urlLabel');
+  const screenLabel = document.getElementById('screenLabel');
+
+  function render() {
+    const url = `${device}/${screen}.html`;
+    preview.src = url;
+    urlLabel.textContent = '/' + url;
+    screenLabel.textContent = labels[screen];
+    frame.className = 'frame ' + device;
+    if (device === 'mobile') {
+      if (!frame.querySelector('.notch')) {
+        const notch = document.createElement('div');
+        notch.className = 'notch';
+        notch.textContent = '9:41   ●';
+        frame.insertBefore(notch, preview);
+      }
+    } else {
+      const notch = frame.querySelector('.notch');
+      if (notch) notch.remove();
+    }
+    document.querySelector('.hub-bar .dim').textContent = `— ${device} view`;
+  }
+
+  document.querySelectorAll('.device-toggle button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.device-toggle button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      device = b.dataset.device;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.screen-list button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.screen-list button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      screen = b.dataset.screen;
+      render();
+    });
+  });
+</script>
+
+</body>
+</html>

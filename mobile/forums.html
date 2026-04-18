@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forums — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .topic-strip {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3);
+    display: flex;
+    gap: var(--sp-3);
+    align-items: center;
+  }
+  .topic-strip .icn {
+    width: 36px; height: 36px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .topic-strip h1 { font-size: var(--fs-16); margin: 0; font-weight: 600; }
+  .topic-strip .sub { font-size: var(--fs-11); color: var(--text-dim); margin-top: 1px; }
+  .topic-strip .btn { height: 28px; padding: 0 var(--sp-3); }
+
+  /* Thread detail */
+  .thread-op {
+    background: var(--bg-elev);
+    border-bottom: 8px solid var(--bg);
+    padding: var(--sp-3);
+  }
+  .op-meta { font-size: 11px; color: var(--text-dim); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .op-title { font-size: var(--fs-16); font-weight: 600; line-height: 1.3; margin: var(--sp-2) 0 var(--sp-1) 0; letter-spacing: -0.005em; }
+  .op-body { font-size: var(--fs-14); line-height: 1.5; color: var(--text); }
+  .op-actions {
+    display: flex;
+    gap: var(--sp-3);
+    padding-top: var(--sp-3);
+    margin-top: var(--sp-3);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: var(--fs-12);
+    font-weight: 500;
+  }
+  .op-actions > * { display: inline-flex; align-items: center; gap: 4px; }
+
+  .comments-h {
+    background: var(--bg);
+    padding: var(--sp-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--fs-13);
+  }
+  .comments-h b { font-weight: 600; }
+  .comments-h .sort { color: var(--text-muted); font-weight: 500; }
+
+  .comment-list { background: var(--bg-elev); }
+  .comment {
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .comment[data-depth="1"] { padding-left: calc(var(--sp-3) + 16px); border-left: 2px solid var(--accent-soft); margin-left: var(--sp-3); }
+  .comment[data-depth="2"] { padding-left: calc(var(--sp-3) + 16px); border-left: 2px solid #e4e4e7; margin-left: calc(var(--sp-3) + 16px); }
+  .comment[data-depth="3"] { padding-left: calc(var(--sp-3) + 16px); border-left: 2px solid #e4e4e7; margin-left: calc(var(--sp-3) + 32px); }
+  .comment-head { display: flex; align-items: center; gap: 6px; font-size: var(--fs-12); color: var(--text-muted); margin-bottom: 4px; }
+  .comment-head .name { font-weight: 600; color: var(--text); }
+  .comment-head .time { color: var(--text-dim); }
+  .comment-body { font-size: var(--fs-14); line-height: 1.5; color: var(--text); }
+  .comment-actions {
+    display: flex; gap: var(--sp-4);
+    color: var(--text-dim);
+    font-size: var(--fs-12);
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  .comment-actions .up.active { color: var(--upvote); }
+  .collapse-more {
+    margin: var(--sp-2) 0 var(--sp-2) calc(var(--sp-3) + 48px);
+    color: var(--accent);
+    font-size: var(--fs-12);
+    font-weight: 500;
+  }
+  .reply-composer {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-elev);
+    border-top: 1px solid var(--border);
+    padding: var(--sp-3);
+    margin-bottom: calc(var(--tabbar-h));
+    display: flex;
+    gap: var(--sp-2);
+  }
+  .reply-composer input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 8px var(--sp-3);
+    font-size: var(--fs-13);
+  }
+  .reply-composer .send {
+    background: var(--accent);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title" style="font-size:var(--fs-14);">t/language</div>
+  <div class="actions">
+    <button class="icon-btn">🔎</button>
+    <button class="icon-btn">⋯</button>
+  </div>
+</header>
+
+<div class="topic-strip">
+  <div class="icn">📚</div>
+  <div style="flex:1; min-width:0;">
+    <h1>t/language</h1>
+    <div class="sub">512 members · 38 online</div>
+  </div>
+  <button class="btn">✓ Joined</button>
+</div>
+
+<main class="mobile-body">
+
+  <!-- OP -->
+  <div class="thread-op">
+    <div class="op-meta">
+      <span class="avatar avatar-sm c5">MK</span>
+      <span style="font-weight:600; color: var(--text);">u/meera</span>
+      <span class="flair mod">Mod</span>
+      <span>· 8h · London</span>
+    </div>
+    <div class="op-title">Preserving our mother tongue with Gen Z kids — what's working for your family?</div>
+    <div class="op-body">
+      My two are 9 and 12. Weekend language school lasted about 18 months before the groans set in.
+      <br><br>
+      Looking for stories of what stuck — podcasts, summer trips, cousins on WhatsApp, tutors on Zoom, song lyrics, movies without subtitles?
+      <br><br>
+      Trying to stop treating it like a curriculum and more like a relationship with the language.
+    </div>
+    <div class="op-actions">
+      <span><button style="color:var(--upvote)">▲</button> 87</span>
+      <span>💬 142</span>
+      <span>↗ Share</span>
+      <span>⭐ Save</span>
+      <span style="margin-left:auto">⚠</span>
+    </div>
+  </div>
+
+  <div class="comments-h">
+    <b>142 comments</b>
+    <span class="sort">Sort: Best ▾</span>
+  </div>
+
+  <div class="comment-list">
+
+    <div class="comment" data-depth="0">
+      <div class="comment-head">
+        <span class="avatar avatar-sm c6">RV</span>
+        <span class="name">u/ravi</span>
+        <span class="flair elder">Elder</span>
+        <span class="time">· 7h</span>
+      </div>
+      <div class="comment-body">
+        Short answer: cousins. Long answer: we sent ours to my sister's house in Pune for 6 weeks two summers in a row. Came back speaking Marathi like the neighborhood kids. Nothing in the Zoom world beats the real thing for 6 weeks straight.
+      </div>
+      <div class="comment-actions">
+        <span><button class="up active">▲</button> 124</span>
+        <span>💬 Reply</span>
+        <span>⭐</span>
+        <span style="margin-left:auto">⋯</span>
+      </div>
+    </div>
+
+    <div class="comment" data-depth="1">
+      <div class="comment-head">
+        <span class="avatar avatar-sm c5">MK</span>
+        <span class="name">u/meera</span>
+        <span class="flair mod">OP</span>
+        <span class="time">· 6h</span>
+      </div>
+      <div class="comment-body">
+        This is exactly what I'm wrestling with. 6 weeks feels long at 9 but I'm starting to think it's the only thing that actually moves the needle.
+      </div>
+      <div class="comment-actions">
+        <span><button class="up">▲</button> 38</span>
+        <span>💬 Reply</span>
+        <span>⭐</span>
+      </div>
+    </div>
+
+    <div class="comment" data-depth="2">
+      <div class="comment-head">
+        <span class="avatar avatar-sm c6">RV</span>
+        <span class="name">u/ravi</span>
+        <span class="flair elder">Elder</span>
+        <span class="time">· 6h</span>
+      </div>
+      <div class="comment-body">
+        The first two weeks were brutal. Third week something flipped. Worth it.
+      </div>
+      <div class="comment-actions">
+        <span><button class="up">▲</button> 22</span>
+        <span>💬 Reply</span>
+        <span>⭐</span>
+      </div>
+    </div>
+
+    <div class="collapse-more">→ Continue this thread (4 more replies)</div>
+
+    <div class="comment" data-depth="0">
+      <div class="comment-head">
+        <span class="avatar avatar-sm c2">AK</span>
+        <span class="name">u/aditya</span>
+        <span class="time">· 7h</span>
+      </div>
+      <div class="comment-body">
+        We do "Tamil-only dinners" once a week. Kids hated it for two months, now they actually ask to do it. The trick was making mistakes also funny — we all laugh when we get the word wrong, including us.
+      </div>
+      <div class="comment-actions">
+        <span><button class="up">▲</button> 71</span>
+        <span>💬 23</span>
+        <span>⭐</span>
+        <span style="margin-left:auto">⋯</span>
+      </div>
+    </div>
+
+    <div class="comment" data-depth="1">
+      <div class="comment-head">
+        <span class="avatar avatar-sm c4">KP</span>
+        <span class="name">u/kavya</span>
+        <span class="time">· 5h</span>
+      </div>
+      <div class="comment-body">
+        Going to steal this. Did you start with one dinner or jump to full week?
+      </div>
+      <div class="comment-actions">
+        <span><button class="up">▲</button> 9</span>
+        <span>💬 Reply</span>
+      </div>
+    </div>
+
+    <div class="collapse-more">→ 21 more replies in this thread</div>
+
+    <div class="comment" data-depth="0">
+      <div class="comment-head">
+        <span class="avatar avatar-sm c3">RS</span>
+        <span class="name">u/roshni</span>
+        <span class="flair verified">✓</span>
+        <span class="time">· 6h</span>
+      </div>
+      <div class="comment-body">
+        Honest answer — YouTube cartoons in the language. My kids would rather watch a middling dubbed show than a brilliant English one if I set it up that way. No shame in using the algorithm against itself.
+      </div>
+      <div class="comment-actions">
+        <span><button class="up">▲</button> 54</span>
+        <span>💬 11</span>
+        <span>⭐</span>
+        <span style="margin-left:auto">⋯</span>
+      </div>
+    </div>
+
+    <div class="comment" data-depth="0">
+      <div class="comment-head">
+        <span class="avatar avatar-sm c1">PI</span>
+        <span class="name">u/priya</span>
+        <span class="flair host">Host</span>
+        <span class="time">· 5h</span>
+      </div>
+      <div class="comment-body">
+        Song lyrics. Nothing else even comes close for us. The grammar is ancient and weird but the words are in their bones forever.
+      </div>
+      <div class="comment-actions">
+        <span><button class="up">▲</button> 47</span>
+        <span>💬 8</span>
+        <span>⭐</span>
+        <span style="margin-left:auto">⋯</span>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="reply-composer">
+  <input type="text" placeholder="Add a comment…">
+  <button class="send">➤</button>
+</div>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="forums.html" class="active"><span class="ico">💬</span>Forums</a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+</nav>
+
+</body>
+</html>

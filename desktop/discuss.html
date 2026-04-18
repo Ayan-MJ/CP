@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discuss — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .hub-head {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: var(--sp-3);
+    overflow: hidden;
+  }
+  .hub-head .top {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .hub-head .icn {
+    width: 48px; height: 48px; border-radius: var(--radius);
+    background: var(--accent-soft); color: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .hub-head h1 { margin: 0 0 2px 0; font-size: var(--fs-20); font-weight: 600; letter-spacing: -0.01em; }
+  .hub-head .desc { color: var(--text-muted); font-size: var(--fs-13); }
+  .hub-head .stat { text-align: center; font-size: var(--fs-11); color: var(--text-dim); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+  .hub-head .stat b { display: block; font-size: var(--fs-16); color: var(--text); text-transform: none; letter-spacing: normal; }
+  .hub-tabs {
+    display: flex;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .hub-tabs a {
+    padding: var(--sp-3) var(--sp-4);
+    color: var(--text-muted);
+    font-size: var(--fs-13);
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .hub-tabs a.active { color: var(--text); border-bottom-color: var(--accent); }
+  .hub-tabs a .count { color: var(--text-dim); font-weight: 400; }
+
+  .crumb {
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    padding: 0 var(--sp-3) var(--sp-2) var(--sp-3);
+  }
+  .crumb a { color: var(--accent); }
+
+  .res-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    border-bottom: 0;
+  }
+  .res-toolbar .sort-tabs button { font-size: var(--fs-12); }
+  .res-toolbar .view-toggle {
+    margin-left: auto;
+    display: flex;
+    gap: 2px;
+    background: var(--bg-sunken);
+    padding: 2px;
+    border-radius: var(--radius-sm);
+  }
+  .res-toolbar .view-toggle button {
+    padding: 3px 8px;
+    font-size: var(--fs-12);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .res-toolbar .view-toggle button.active { background: var(--bg-elev); color: var(--text); box-shadow: var(--shadow-sm); }
+
+  .res-list {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .res-row {
+    display: grid;
+    grid-template-columns: 44px 40px 1fr auto;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .res-row:last-child { border-bottom: 0; }
+  .res-row:hover { background: var(--bg-hover); }
+  .res-row.featured { background: #fffbeb; }
+  .res-row.featured:hover { background: #fef3c7; }
+  .res-row .vote { text-align: center; font-size: var(--fs-11); color: var(--text-dim); }
+  .res-row .vote .up { cursor: pointer; font-size: 14px; line-height: 1; }
+  .res-row .vote .up.active { color: var(--upvote); }
+  .res-row .vote .count { font-weight: 600; color: var(--text); margin: 2px 0; font-size: var(--fs-13); }
+  .res-row .ftype {
+    width: 40px; height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .ftype.pdf { background: #fee2e2; color: #991b1b; }
+  .ftype.doc { background: #dbeafe; color: #1e40af; }
+  .ftype.link { background: #dcfce7; color: #166534; }
+  .ftype.video { background: #fae8ff; color: #86198f; }
+  .ftype.tmpl { background: #fef3c7; color: #92400e; }
+  .ftype.sheet { background: #ccfbf1; color: #115e59; }
+  .res-row .title {
+    font-size: var(--fs-14);
+    font-weight: 600;
+    margin-bottom: 3px;
+    letter-spacing: -0.005em;
+  }
+  .res-row .title a { color: var(--text); }
+  .res-row .title a:hover { color: var(--accent); }
+  .res-row .desc { color: var(--text-muted); font-size: var(--fs-13); line-height: 1.45; margin-bottom: 6px; }
+  .res-row .meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: var(--fs-12); color: var(--text-dim);
+  }
+  .res-row .meta a { color: var(--text-muted); font-weight: 500; }
+  .res-row .tags { display: inline-flex; gap: 4px; margin-left: 2px; }
+  .res-row .tag {
+    background: var(--bg-sunken);
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+  }
+  .res-row .side {
+    text-align: right;
+    font-size: var(--fs-11);
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .res-row .side .dl-btn {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--fs-12);
+    font-weight: 500;
+  }
+  .pin-label {
+    color: var(--flair-elder);
+    font-weight: 600;
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 4px;
+  }
+
+  .right-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    font-size: var(--fs-13);
+    margin-bottom: var(--sp-3);
+  }
+  .right-card h4 { margin: 0 0 var(--sp-2) 0; font-size: var(--fs-13); font-weight: 600; }
+  .contrib-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-12);
+  }
+  .contrib-row:last-child { border-bottom: 0; }
+  .contrib-row .name { flex: 1; color: var(--text); font-weight: 500; }
+  .contrib-row .score { color: var(--text-dim); font-size: var(--fs-11); }
+  .recent-row {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-12);
+  }
+  .recent-row:last-child { border-bottom: 0; }
+  .recent-row .t { color: var(--text); font-weight: 500; display: block; margin-bottom: 2px; }
+  .recent-row .m { color: var(--text-dim); font-size: 11px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="discuss.html" class="active">Discuss</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search threads, resources, people…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ Contribute</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="shell-3col">
+
+  <!-- LEFT RAIL -->
+  <aside>
+    <div class="rail">
+      <h3>Collections</h3>
+      <ul>
+        <li><a href="#">🌐 All resources</a></li>
+        <li><a href="#" class="active">🧭 Getting Started</a></li>
+        <li><a href="#">🛂 Immigration & Visa</a></li>
+        <li><a href="#">📚 Language Learning</a></li>
+        <li><a href="#">🍲 Recipes</a></li>
+        <li><a href="#">⚖ Legal Templates</a></li>
+        <li><a href="#">🏠 Housing</a></li>
+        <li><a href="#">🏥 Healthcare</a></li>
+        <li><a href="#">💼 Career</a></li>
+      </ul>
+      <h3>Filter by type</h3>
+      <ul>
+        <li><a href="#">📄 PDF (42)</a></li>
+        <li><a href="#">🔗 Links (88)</a></li>
+        <li><a href="#">📝 Templates (19)</a></li>
+        <li><a href="#">🎬 Video (14)</a></li>
+        <li><a href="#">📊 Spreadsheets (7)</a></li>
+      </ul>
+      <h3>My stuff</h3>
+      <ul>
+        <li><a href="#">⭐ Saved (23)</a></li>
+        <li><a href="#">📤 My contributions (4)</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- CENTER -->
+  <main>
+
+    <div class="hub-head">
+      <div class="top">
+        <div class="icn">💬</div>
+        <div style="flex:1; min-width:0;">
+          <h1>Discuss</h1>
+          <div class="desc">Long-form threads and a growing library of things worth keeping. Contributed by members, curated by the community.</div>
+        </div>
+        <div class="stat"><b>3.2k</b>Threads</div>
+        <div class="stat"><b>170</b>Resources</div>
+        <div class="stat"><b>124</b>Online</div>
+      </div>
+      <div class="hub-tabs">
+        <a href="forums.html">Threads <span class="count">3,214</span></a>
+        <a href="discuss.html" class="active">Resources <span class="count">170</span></a>
+        <a href="#">Collections <span class="count">9</span></a>
+        <a href="#">Contributors <span class="count">412</span></a>
+      </div>
+    </div>
+
+    <div class="crumb">
+      <a href="#">All resources</a> › <a href="#">Getting Started</a> › <b style="color:var(--text);">Newcomer essentials</b>
+    </div>
+
+    <div class="res-toolbar">
+      <div class="sort-tabs">
+        <button class="active">🔥 Most upvoted</button>
+        <button>✨ Newly added</button>
+        <button>⬇ Most downloaded</button>
+        <button>⭐ Staff picks</button>
+      </div>
+      <div class="view-toggle">
+        <button class="active">☰ List</button>
+        <button>▦ Grid</button>
+      </div>
+    </div>
+
+    <div class="res-list">
+
+      <article class="res-row featured">
+        <div class="vote">
+          <div class="up active">▲</div>
+          <div class="count">248</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype pdf">PDF</div>
+        <div>
+          <div class="title">
+            <span class="pin-label">📌 Pinned</span>
+            <a href="#">First 90 days in the US — a newcomer's checklist (SSN, banking, credit, healthcare)</a>
+          </div>
+          <div class="desc">The definitive handoff guide we wish we'd had. 14 pages, cross-linked to forms, updated Mar 2026.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c5">MK</span>
+            <a href="#">u/meera</a>
+            <span class="flair mod">Mod</span>
+            <span>· Updated 2w ago</span>
+            <span class="tags">
+              <span class="tag">onboarding</span>
+              <span class="tag">us</span>
+              <span class="tag">paperwork</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ⬇ 1,284 · ⭐ 412<br>
+          <a href="#" class="dl-btn">⬇ Download</a>
+        </div>
+      </article>
+
+      <article class="res-row featured">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">192</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype sheet">XLS</div>
+        <div>
+          <div class="title">
+            <span class="pin-label">📌 Pinned</span>
+            <a href="#">Cost-of-living comparison sheet — 38 metros, community-maintained</a>
+          </div>
+          <div class="desc">Crowd-sourced rent, groceries, Indian grocery proximity, temple access, school ratings. Forkable Google Sheet.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c2">NM</span>
+            <a href="#">u/neha</a>
+            <span class="flair mod">Mod</span>
+            <span>· 41 co-maintainers</span>
+            <span class="tags">
+              <span class="tag">housing</span>
+              <span class="tag">decisions</span>
+              <span class="tag">data</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ⬇ 864 · ⭐ 301<br>
+          <a href="#" class="dl-btn">↗ Open sheet</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">128</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype tmpl">TMPL</div>
+        <div>
+          <div class="title"><a href="#">Rental application cover letter — for folks without US credit history</a></div>
+          <div class="desc">Three variants: tech worker, grad student, visiting parent. Landlords in NYC, SF, Austin tested.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c4">SN</span>
+            <a href="#">u/shalini</a>
+            <span>· 5d ago</span>
+            <span class="tags">
+              <span class="tag">housing</span>
+              <span class="tag">template</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ⬇ 342 · ⭐ 89<br>
+          <a href="#" class="dl-btn">⬇ .docx</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">94</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype link">LINK</div>
+        <div>
+          <div class="title"><a href="#">USCIS H-1B processing times — live tracker built by members</a></div>
+          <div class="desc">Aggregates case data from 2,400+ community submissions. Filter by service center, priority date, category.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c2">AK</span>
+            <a href="#">u/aditya</a>
+            <span>· Updated daily</span>
+            <span class="tags">
+              <span class="tag">immigration</span>
+              <span class="tag">h1b</span>
+              <span class="tag">live</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ↗ 2,108 visits · ⭐ 188<br>
+          <a href="#" class="dl-btn">↗ Visit</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">73</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype video">VID</div>
+        <div>
+          <div class="title"><a href="#">Opening a bank account without SSN — screen recording walkthrough</a></div>
+          <div class="desc">12 min. Covers Chase, BofA, HDFC Global, and the trick to getting seen on day two of arrival.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c6">SG</span>
+            <a href="#">u/sanjay</a>
+            <span>· 1w ago</span>
+            <span class="tags">
+              <span class="tag">banking</span>
+              <span class="tag">howto</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ▶ 1,422 views · ⭐ 142<br>
+          <a href="#" class="dl-btn">▶ Watch</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">61</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype pdf">PDF</div>
+        <div>
+          <div class="title"><a href="#">Parent visiting visa: a documentation packet that actually worked (B-2, approved 2025)</a></div>
+          <div class="desc">Redacted but complete. Invitation letter, financial sponsor affidavit, itinerary template. Use as a reference, not a copy.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c3">DS</span>
+            <a href="#">u/deepa</a>
+            <span>· 2w ago</span>
+            <span class="tags">
+              <span class="tag">visa</span>
+              <span class="tag">family</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ⬇ 512 · ⭐ 121<br>
+          <a href="#" class="dl-btn">⬇ Download</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">54</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype doc">DOC</div>
+        <div>
+          <div class="title"><a href="#">How to talk to your parents about retirement planning in the US — a script in Tamil & English</a></div>
+          <div class="desc">Co-written by two financial advisors in the community. Side-by-side language so nothing gets lost.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c6">SG</span>
+            <a href="#">u/sanjay</a>
+            <span>· with u/priya</span>
+            <span class="tags">
+              <span class="tag">family</span>
+              <span class="tag">finance</span>
+              <span class="tag">bilingual</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ⬇ 188 · ⭐ 67<br>
+          <a href="#" class="dl-btn">⬇ Open</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">47</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype tmpl">TMPL</div>
+        <div>
+          <div class="title"><a href="#">Power of attorney template for managing property back home while abroad</a></div>
+          <div class="desc">India-specific. Reviewed by two lawyers in t/legal. Hindi + English. NOT legal advice — have yours verified locally.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c1">MP</span>
+            <a href="#">u/meera-patel</a>
+            <span class="flair verified">✓</span>
+            <span>· 3w ago</span>
+            <span class="tags">
+              <span class="tag">legal</span>
+              <span class="tag">india</span>
+              <span class="tag">property</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ⬇ 221 · ⭐ 54<br>
+          <a href="#" class="dl-btn">⬇ Download</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">38</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype link">LINK</div>
+        <div>
+          <div class="title"><a href="#">Map of Indian grocery stores within 20min of NJ/NY metro — member-verified</a></div>
+          <div class="desc">Includes hours, specialty items, whether they stock regional stuff (Kerala banana chips, Bengali panch phoron, etc).</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c4">RK</span>
+            <a href="#">u/raj</a>
+            <span>· 18 co-editors</span>
+            <span class="tags">
+              <span class="tag">food</span>
+              <span class="tag">local</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ↗ 942 visits · ⭐ 88<br>
+          <a href="#" class="dl-btn">↗ Map</a>
+        </div>
+      </article>
+
+      <article class="res-row">
+        <div class="vote">
+          <div class="up">▲</div>
+          <div class="count">29</div>
+          <div class="down">▼</div>
+        </div>
+        <div class="ftype pdf">PDF</div>
+        <div>
+          <div class="title"><a href="#">Gujarati script workbook for kids — print at home, 32 pages</a></div>
+          <div class="desc">Made by a teacher-parent for her own kids, cleared for community use. Game-ified: stickers, sound-match, tracing.</div>
+          <div class="meta">
+            <span>Contributed by</span>
+            <span class="avatar avatar-sm c5">TP</span>
+            <a href="#">u/tara</a>
+            <span>· 4w ago</span>
+            <span class="tags">
+              <span class="tag">language</span>
+              <span class="tag">kids</span>
+              <span class="tag">printable</span>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          ⬇ 312 · ⭐ 94<br>
+          <a href="#" class="dl-btn">⬇ Download</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center; padding: var(--sp-4); color: var(--text-dim); font-size: var(--fs-12);">
+      Showing 10 of 170 resources · <a href="#" style="color:var(--accent);">Load more →</a>
+    </div>
+
+  </main>
+
+  <!-- RIGHT RAIL -->
+  <aside>
+    <div class="right-card">
+      <h4>+ Contribute a resource</h4>
+      <div style="color:var(--text-muted); font-size:var(--fs-12); line-height:1.5; margin-bottom:var(--sp-2);">
+        Have a template, guide, or link that saved you time? Share it. Contributors keep the credit, the community keeps the knowledge.
+      </div>
+      <button class="btn btn-primary" style="width:100%;">+ Add resource</button>
+      <a href="#" style="display:block; margin-top:var(--sp-2); font-size:var(--fs-12); color:var(--text-muted);">Request a resource →</a>
+    </div>
+
+    <div class="right-card">
+      <h4>Top contributors · this month</h4>
+      <div class="contrib-row">
+        <span class="avatar avatar-sm c5">MK</span>
+        <span class="name">u/meera <span class="flair mod">Mod</span></span>
+        <span class="score">12 added · 2.1k ⬇</span>
+      </div>
+      <div class="contrib-row">
+        <span class="avatar avatar-sm c6">SG</span>
+        <span class="name">u/sanjay</span>
+        <span class="score">8 · 1.4k ⬇</span>
+      </div>
+      <div class="contrib-row">
+        <span class="avatar avatar-sm c2">NM</span>
+        <span class="name">u/neha <span class="flair mod">Mod</span></span>
+        <span class="score">6 · 1.2k ⬇</span>
+      </div>
+      <div class="contrib-row">
+        <span class="avatar avatar-sm c4">SN</span>
+        <span class="name">u/shalini</span>
+        <span class="score">5 · 682 ⬇</span>
+      </div>
+      <div class="contrib-row">
+        <span class="avatar avatar-sm c1">PI</span>
+        <span class="name">u/priya <span class="flair host">Host</span></span>
+        <span class="score">4 · 510 ⬇</span>
+      </div>
+      <a href="#" style="display:block; margin-top:var(--sp-2); font-size:var(--fs-12);">See full leaderboard →</a>
+    </div>
+
+    <div class="right-card">
+      <h4>Recently added</h4>
+      <div class="recent-row">
+        <span class="t">📄 Indian driving license → US transfer (state-by-state)</span>
+        <span class="m">u/aditya · 3h ago · Immigration</span>
+      </div>
+      <div class="recent-row">
+        <span class="t">🔗 Reddit megathread mirror: OPT → H1B strategy</span>
+        <span class="m">u/nikhil · 6h ago · Career</span>
+      </div>
+      <div class="recent-row">
+        <span class="t">📝 Wedding invite template — Indian + Western formats</span>
+        <span class="m">u/kavya · 1d ago · Templates</span>
+      </div>
+      <div class="recent-row">
+        <span class="t">🎬 Home puja setup — 9 min walkthrough</span>
+        <span class="m">u/ravi · 2d ago · Culture</span>
+      </div>
+    </div>
+
+    <div class="right-card">
+      <h4>Library guidelines</h4>
+      <ol style="list-style: decimal inside; padding-left: 0; margin: 0; font-size: var(--fs-12); line-height: 1.6; color: var(--text-muted);">
+        <li>Credit the contributor; don't strip names.</li>
+        <li>Templates aren't legal advice — say so.</li>
+        <li>Member-only resources stay member-only.</li>
+        <li>Flag anything stale — we'll re-verify.</li>
+      </ol>
+    </div>
+  </aside>
+
+</div>
+
+</body>
+</html>

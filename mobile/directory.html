@@ -99,6 +99,55 @@
     color: var(--text);
     font-weight: 500;
   }
+  .m-member-row .m-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .mode-tabs {
+    display: flex;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mode-tabs::-webkit-scrollbar { display: none; }
+  .mode-tabs a {
+    padding: 10px var(--sp-3);
+    color: var(--text-muted);
+    font-size: var(--fs-13);
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .mode-tabs a.active { color: var(--text); border-bottom-color: var(--accent); }
+  .mode-tabs a .c { color: var(--text-dim); font-weight: 400; font-size: 11px; margin-left: 2px; }
+
+  .flair.mentor { background: #ecfccb; color: #3f6212; }
+  .flair.seeking { background: #ffe4e6; color: #9f1239; }
+
+  .match {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: var(--radius-sm);
+  }
+
+  .your-ask {
+    background: #fefce8;
+    border-bottom: 1px solid #fef3c7;
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-12);
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .your-ask a { color: #92400e; font-weight: 600; text-decoration: underline; margin-left: auto; }
 </style>
 </head>
 <body>
@@ -111,124 +160,130 @@
   </div>
 </header>
 
+<div class="mode-tabs">
+  <a href="#">👥 Everyone <span class="c">412</span></a>
+  <a href="#" class="active">🧭 Mentorship <span class="c">86</span></a>
+  <a href="#">🆕 New <span class="c">24</span></a>
+  <a href="#">⭐ Saved</a>
+</div>
+
 <div class="m-search">
-  <input type="text" placeholder="Search people…">
-  <button class="btn-filter">⚙ Filter <span class="badge">2</span></button>
+  <input type="text" placeholder="Search mentors by expertise…">
+  <button class="btn-filter">⚙ Filter <span class="badge">3</span></button>
 </div>
 
 <div class="active-filters">
+  <span class="chip" style="background:#ecfccb; color:#3f6212;">🧭 Open to mentor <span class="x">✕</span></span>
   <span class="chip">Edison, NJ <span class="x">✕</span></span>
-  <span class="chip">2nd gen <span class="x">✕</span></span>
-  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Profession</span>
-  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Language</span>
-  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Interests</span>
+  <span class="chip">EN, ML <span class="x">✕</span></span>
+  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Expertise</span>
+  <span class="chip" style="background: var(--bg-sunken); color: var(--text-muted);">+ Stage</span>
+</div>
+
+<div class="your-ask">
+  🔍 <span>You're seeking: <b>Product design mentor</b></span>
+  <a href="profile.html">Edit →</a>
 </div>
 
 <div class="m-count">
-  <span>412 members</span>
-  <span>Sort: Activity ▾</span>
+  <span>86 mentors · sorted by match</span>
+  <span>Sort: Match ▾</span>
 </div>
 
 <main class="mobile-body">
 
   <div class="m-member-row">
-    <span class="avatar c1">PI</span>
-    <div>
-      <div class="name">Priya Iyer <span class="flair host">Host</span></div>
-      <div class="line2">Musician · Edison, NJ</div>
-      <div class="line3"><span class="presence"></span>Online · 14 mutuals</div>
-    </div>
-    <button class="m-btn">Message</button>
-  </div>
-
-  <div class="m-member-row">
-    <span class="avatar c3">RS</span>
-    <div>
-      <div class="name">Roshni Sharma <span class="flair verified">✓</span></div>
-      <div class="line2">Doctor · Edison, NJ</div>
-      <div class="line3"><span class="presence"></span>Online · 9 mutuals</div>
-    </div>
-    <button class="m-btn">Message</button>
-  </div>
-
-  <div class="m-member-row">
     <span class="avatar c4">KP</span>
     <div>
-      <div class="name">Kavya Pillai</div>
-      <div class="line2">Product Designer · Edison, NJ</div>
-      <div class="line3">🗣 EN, ML · 22 mutuals</div>
+      <div class="name">Kavya Pillai <span class="flair mentor">🧭 Mentor</span></div>
+      <div class="line2">Sr. Product Designer · 9 YOE</div>
+      <div class="line3">🧑‍🏫 Mentored 8 · <span class="match">94% match</span></div>
     </div>
-    <button class="m-btn">Message</button>
-  </div>
-
-  <div class="m-member-row">
-    <span class="avatar c5">AK</span>
-    <div>
-      <div class="name">Aditya Krishnan</div>
-      <div class="line2">Software Engineer · Edison</div>
-      <div class="line3"><span class="presence"></span>Online · 18 mutuals</div>
-    </div>
-    <button class="m-btn">Message</button>
+    <button class="m-btn primary">Request</button>
   </div>
 
   <div class="m-member-row">
     <span class="avatar c2">NM</span>
     <div>
-      <div class="name">Neha Menon <span class="flair mod">Mod</span></div>
-      <div class="line2">Journalist · Edison, NJ</div>
-      <div class="line3">🗣 EN, ML, ES · 31 mutuals</div>
+      <div class="name">Neha Menon <span class="flair mentor">🧭 Mentor</span> <span class="flair mod">Mod</span></div>
+      <div class="line2">Sr. Journalist · 12 YOE</div>
+      <div class="line3">🧑‍🏫 14 · Career pivots · <span class="match">88%</span></div>
     </div>
-    <button class="m-btn">Message</button>
-  </div>
-
-  <div class="m-member-row">
-    <span class="avatar c6">SG</span>
-    <div>
-      <div class="name">Sanjay Gupta</div>
-      <div class="line2">Financial Advisor · Edison</div>
-      <div class="line3">6 mutuals</div>
-    </div>
-    <button class="m-btn">Message</button>
+    <button class="m-btn primary">Request</button>
   </div>
 
   <div class="m-member-row">
     <span class="avatar c1">MP</span>
     <div>
-      <div class="name">Meera Patel</div>
-      <div class="line2">Lawyer · Edison, NJ</div>
-      <div class="line3">🗣 EN, GU · 12 mutuals</div>
+      <div class="name">Meera Patel <span class="flair mentor">🧭 Mentor</span></div>
+      <div class="line2">Partner, Patel Law · 16 YOE</div>
+      <div class="line3">🧑‍🏫 6 · Immigration, biz · <span class="match">81%</span></div>
     </div>
-    <button class="m-btn">Message</button>
+    <button class="m-btn primary">Request</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c6">SG</span>
+    <div>
+      <div class="name">Sanjay Gupta <span class="flair mentor">🧭 Mentor</span></div>
+      <div class="line2">Financial Advisor · 18 YOE</div>
+      <div class="line3">🧑‍🏫 11 · Retirement, tax · <span class="match">76%</span></div>
+    </div>
+    <button class="m-btn primary">Request</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c5">AK</span>
+    <div>
+      <div class="name">Aditya Krishnan <span class="flair mentor">🧭 Mentor</span></div>
+      <div class="line2">Staff SWE · 11 YOE</div>
+      <div class="line3">🧑‍🏫 4 · Infra, interviews · <span class="match">72%</span></div>
+    </div>
+    <button class="m-btn primary">Request</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c3">RS</span>
+    <div>
+      <div class="name">Roshni Sharma <span class="flair mentor">🧭 Mentor</span> <span class="flair verified">✓</span></div>
+      <div class="line2">Attending Physician · 10 YOE</div>
+      <div class="line3">🧑‍🏫 3 · Med school prep</div>
+    </div>
+    <button class="m-btn primary">Request</button>
   </div>
 
   <div class="m-member-row">
     <span class="avatar c3">DV</span>
     <div>
-      <div class="name">Dev Venkatesh</div>
-      <div class="line2">Teacher · Edison, NJ</div>
-      <div class="line3">🗣 EN, TA, FR · 4 mutuals</div>
+      <div class="name">Dev Venkatesh <span class="flair mentor">🧭 Mentor</span></div>
+      <div class="line2">Senior Teacher (HS) · 14 YOE</div>
+      <div class="line3">🧑‍🏫 5 · Teaching abroad</div>
     </div>
-    <button class="m-btn">Message</button>
+    <button class="m-btn primary">Request</button>
   </div>
 
-  <div class="m-member-row">
-    <span class="avatar c4">RK</span>
-    <div>
-      <div class="name">Raj Kumar</div>
-      <div class="line2">Chef · Edison, NJ</div>
-      <div class="line3">7 mutuals</div>
-    </div>
-    <button class="m-btn">Message</button>
+  <div style="padding: var(--sp-3); background: var(--bg); font-size: var(--fs-11); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); font-weight: 600;">
+    Seeking mentors
   </div>
 
   <div class="m-member-row">
     <span class="avatar c5">AN</span>
     <div>
-      <div class="name">Ananya Nair <span class="flair">New</span></div>
+      <div class="name">Ananya Nair <span class="flair seeking">🔍 Seeking</span></div>
       <div class="line2">Grad student · Rutgers</div>
-      <div class="line3">2 mutuals</div>
+      <div class="line3">Looking for: big tech SWE mentor</div>
     </div>
-    <button class="m-btn">Message</button>
+    <button class="m-btn">View</button>
+  </div>
+
+  <div class="m-member-row">
+    <span class="avatar c4">MP</span>
+    <div>
+      <div class="name">Miren Patel <span class="flair seeking">🔍 Seeking</span></div>
+      <div class="line2">Jr. Designer · 2 YOE</div>
+      <div class="line3">Looking for: Product design mentor</div>
+    </div>
+    <button class="m-btn">View</button>
   </div>
 
   <div style="text-align:center; padding: var(--sp-4); color: var(--text-dim); font-size: var(--fs-12);">
@@ -240,9 +295,10 @@
 <nav class="tabbar">
   <a href="feed.html"><span class="ico">🏠</span>Home</a>
   <a href="directory.html" class="active"><span class="ico">👥</span>Directory</a>
-  <a href="forums.html"><span class="ico">💬</span>Forums<span class="dot"></span></a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
   <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
   <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html"><span class="ico">🔁</span>Exchange</a>
 </nav>
 
 </body>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .hub-strip {
+    background: var(--bg-elev);
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .hub-strip .icn {
+    width: 36px; height: 36px;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: var(--radius);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .hub-strip h1 { font-size: var(--fs-16); margin: 0; font-weight: 600; }
+  .hub-strip .sub { font-size: var(--fs-11); color: var(--text-dim); margin-top: 1px; }
+
+  .seg-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--bg-sunken);
+    margin: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius);
+    padding: 3px;
+    gap: 2px;
+  }
+  .seg-tabs button {
+    padding: 6px 4px;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .seg-tabs button.active {
+    background: var(--bg-elev);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .safe-note {
+    background: #f0fdf4;
+    border-bottom: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 6px var(--sp-3);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .section-head {
+    padding: var(--sp-3) var(--sp-3) var(--sp-2) var(--sp-3);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    background: var(--bg);
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+  .section-head b { color: var(--text); font-size: var(--fs-13); text-transform: none; letter-spacing: normal; margin-right: 4px; }
+  .section-head .more { color: var(--accent); font-weight: 500; text-transform: none; letter-spacing: normal; }
+
+  .m-job {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3);
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: var(--sp-3);
+  }
+  .m-job:active { background: var(--bg-hover); }
+  .m-job .co-logo {
+    width: 36px; height: 36px; border-radius: var(--radius-sm);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+  }
+  .m-job .title { font-size: var(--fs-14); font-weight: 600; line-height: 1.3; margin-bottom: 2px; letter-spacing: -0.005em; }
+  .m-job .co-line { font-size: var(--fs-12); color: var(--text-muted); margin-bottom: 4px; }
+  .m-job .co-line b { color: var(--text); font-weight: 500; }
+  .m-job .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .m-job .tag { font-size: 10px; padding: 1px 6px; border-radius: var(--radius-sm); background: var(--bg-sunken); color: var(--text-muted); font-weight: 500; }
+  .m-job .tag.remote { background: #dcfce7; color: #166534; }
+  .m-job .tag.referral { background: #dbeafe; color: #1e40af; }
+  .m-job .tag.h1b { background: #fae8ff; color: #86198f; }
+  .m-job .foot { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-dim); }
+  .m-job .foot .pay { color: var(--text); font-weight: 600; }
+  .m-job .foot .spacer { flex: 1; }
+
+  .market-h-scroll {
+    display: flex;
+    gap: var(--sp-3);
+    padding: 0 var(--sp-3) var(--sp-3) var(--sp-3);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--bg-elev);
+    border-bottom: 8px solid var(--bg);
+  }
+  .market-h-scroll::-webkit-scrollbar { display: none; }
+  .m-listing {
+    flex: 0 0 160px;
+    background: var(--bg-elev);
+  }
+  .m-listing .ph {
+    background: var(--bg-sunken);
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim);
+    font-size: 11px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .m-listing .ph .badge {
+    position: absolute; top: 4px; left: 4px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 9px;
+    padding: 2px 5px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+  }
+  .m-listing .t { font-size: var(--fs-13); font-weight: 500; line-height: 1.3; margin-bottom: 2px; }
+  .m-listing .p { font-size: var(--fs-14); font-weight: 700; margin-bottom: 2px; }
+  .m-listing .p .old { text-decoration: line-through; color: var(--text-dim); font-weight: 400; font-size: 11px; margin-left: 4px; }
+  .m-listing .m { font-size: 10px; color: var(--text-dim); }
+
+  .market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+  .market-grid .m-listing {
+    background: var(--bg-elev);
+    padding: var(--sp-3);
+  }
+  .market-grid .m-listing .ph { margin-bottom: 6px; }
+
+  .referral-row {
+    background: var(--bg-elev);
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-13);
+  }
+  .referral-row .n { flex: 1; }
+  .referral-row .n b { font-weight: 600; }
+  .referral-row .n .co { color: var(--text-muted); font-size: var(--fs-12); display: block; margin-top: 1px; }
+  .referral-row button { padding: 5px 10px; font-size: 11px; border: 1px solid var(--accent); color: var(--accent); border-radius: var(--radius); background: var(--bg); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title" style="font-size:var(--fs-14);">Exchange</div>
+  <div class="actions">
+    <button class="icon-btn">🔎</button>
+    <button class="icon-btn">⚙</button>
+  </div>
+</header>
+
+<div class="hub-strip">
+  <div class="icn">🔁</div>
+  <div style="flex:1; min-width:0;">
+    <h1>Exchange</h1>
+    <div class="sub">284 jobs · 612 listings · 47 referrals</div>
+  </div>
+  <button class="btn btn-sm btn-primary" style="height:28px; padding:0 10px; font-size:var(--fs-12);">+ Post</button>
+</div>
+
+<div class="seg-tabs">
+  <button class="active">All</button>
+  <button>Jobs</button>
+  <button>Market</button>
+  <button>More</button>
+</div>
+
+<div class="filter-chips" style="border-top: 1px solid var(--border);">
+  <span class="chip active">📍 NJ/NY</span>
+  <span class="chip">💻 Remote</span>
+  <span class="chip">🤝 Referral</span>
+  <span class="chip">🛂 H-1B</span>
+  <span class="chip">🎁 Free</span>
+  <span class="chip">Under $50</span>
+</div>
+
+<div class="safe-note">
+  🛡 <b>Members-only.</b> Meet in public, verify before paying. <a href="#" style="color:inherit; text-decoration:underline;">Safety tips →</a>
+</div>
+
+<main class="mobile-body">
+
+  <div class="section-head">
+    <span><b>💼 Jobs</b> 284 open</span>
+    <a href="#" class="more">See all →</a>
+  </div>
+
+  <div class="m-job">
+    <div class="co-logo" style="background:#dbeafe; color:#1e40af;">S</div>
+    <div>
+      <div class="title">Senior Product Designer</div>
+      <div class="co-line"><b>Stripe</b> · SF / Remote · Full-time</div>
+      <div class="tags">
+        <span class="tag remote">💻 Remote</span>
+        <span class="tag referral">🤝 Referral</span>
+      </div>
+      <div class="foot">
+        <span class="pay">$180–240k</span>
+        <span class="spacer"></span>
+        <span class="avatar avatar-sm c4">KP</span>
+        <span>u/kavya · 2h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-job">
+    <div class="co-logo" style="background:#fef3c7; color:#92400e;">A</div>
+    <div>
+      <div class="title">Staff SWE, Infra</div>
+      <div class="co-line"><b>Anthropic</b> · SF / NYC · Full-time</div>
+      <div class="tags">
+        <span class="tag h1b">🛂 H-1B</span>
+        <span class="tag referral">🤝 Referral</span>
+      </div>
+      <div class="foot">
+        <span class="pay">$280–360k</span>
+        <span class="spacer"></span>
+        <span class="avatar avatar-sm c2">AK</span>
+        <span>u/aditya · 5h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-job">
+    <div class="co-logo" style="background:#dcfce7; color:#166534;">V</div>
+    <div>
+      <div class="title">Data Scientist — Health</div>
+      <div class="co-line"><b>Verily</b> · Remote (US)</div>
+      <div class="tags">
+        <span class="tag remote">💻 Remote</span>
+        <span class="tag h1b">🛂 H-1B</span>
+      </div>
+      <div class="foot">
+        <span class="pay">$160–210k</span>
+        <span class="spacer"></span>
+        <span class="avatar avatar-sm c3">RS</span>
+        <span>u/roshni · 1d</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-job">
+    <div class="co-logo" style="background:#fae8ff; color:#86198f;">F</div>
+    <div>
+      <div class="title">Freelance wedding photographer, July</div>
+      <div class="co-line">Private client · Edison, NJ · 2 days</div>
+      <div class="tags">
+        <span class="tag">Freelance</span>
+        <span class="tag">Weekend</span>
+      </div>
+      <div class="foot">
+        <span class="pay">$1.8k/day</span>
+        <span class="spacer"></span>
+        <span class="avatar avatar-sm c1">PI</span>
+        <span>u/priya · 1d</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span><b>🛍 Marketplace</b> Near you</span>
+    <a href="#" class="more">See all →</a>
+  </div>
+
+  <div class="market-h-scroll">
+    <div class="m-listing">
+      <div class="ph"><span class="badge">Like new</span>[ tanpura ]</div>
+      <div class="t">Electronic tanpura — Radel Milan</div>
+      <div class="p">$120 <span class="old">$240</span></div>
+      <div class="m">📍 Edison · u/priya</div>
+    </div>
+    <div class="m-listing">
+      <div class="ph"><span class="badge">Free</span>[ saree ]</div>
+      <div class="t">3 silk sarees, never worn</div>
+      <div class="p">Free</div>
+      <div class="m">📍 Jersey City · u/roshni</div>
+    </div>
+    <div class="m-listing">
+      <div class="ph">[ crib ]</div>
+      <div class="t">IKEA Sniglar crib + mattress</div>
+      <div class="p">$60</div>
+      <div class="m">📍 Princeton · u/neha</div>
+    </div>
+    <div class="m-listing">
+      <div class="ph"><span class="badge">Urgent</span>[ car ]</div>
+      <div class="t">2018 Honda Civic, 42k mi</div>
+      <div class="p">$14,800</div>
+      <div class="m">📍 Edison · u/raj</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span><b>🔁 Open referral asks</b></span>
+    <a href="#" class="more">Offer help →</a>
+  </div>
+
+  <div class="referral-row">
+    <span class="avatar avatar-sm c4">SN</span>
+    <div class="n">
+      <b>u/shalini</b> → Google (PM)
+      <span class="co">Has 6 YOE · any team · 2h</span>
+    </div>
+    <button>Help</button>
+  </div>
+
+  <div class="referral-row">
+    <span class="avatar avatar-sm c3">DV</span>
+    <div class="n">
+      <b>u/dev</b> → NYU teaching role
+      <span class="co">Adjunct · Econ · 5h</span>
+    </div>
+    <button>Help</button>
+  </div>
+
+  <div class="referral-row">
+    <span class="avatar avatar-sm c5">AN</span>
+    <div class="n">
+      <b>u/ananya</b> → any big tech (new grad)
+      <span class="co">Rutgers '26 · SWE · 1d</span>
+    </div>
+    <button>Help</button>
+  </div>
+
+  <div class="section-head">
+    <span><b>🛍 More from marketplace</b></span>
+    <a href="#" class="more">See all →</a>
+  </div>
+
+  <div class="market-grid">
+    <div class="m-listing">
+      <div class="ph">[ books ]</div>
+      <div class="t">Hindi/Tamil kids' book bundle</div>
+      <div class="p">$40</div>
+      <div class="m">📍 Edison · u/tara</div>
+    </div>
+    <div class="m-listing">
+      <div class="ph">[ table ]</div>
+      <div class="t">Dining table + 4 chairs</div>
+      <div class="p">$180</div>
+      <div class="m">📍 Metuchen · u/aditya</div>
+    </div>
+    <div class="m-listing">
+      <div class="ph">[ harmonium ]</div>
+      <div class="t">Harmonium — 3 reed, teak</div>
+      <div class="p">$340</div>
+      <div class="m">📍 Iselin · u/ravi</div>
+    </div>
+    <div class="m-listing">
+      <div class="ph"><span class="badge">Free</span>[ pots ]</div>
+      <div class="t">Pressure cooker + idli steamer</div>
+      <div class="p">Free</div>
+      <div class="m">📍 Edison · u/meera</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: var(--sp-4); color: var(--text-dim); font-size: var(--fs-12);">
+    <a href="#" style="color:var(--accent);">Load more →</a>
+  </div>
+
+</main>
+
+<a href="#" class="fab" title="Post">+</a>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html" class="active"><span class="ico">🔁</span>Exchange</a>
+</nav>
+
+</body>
+</html>

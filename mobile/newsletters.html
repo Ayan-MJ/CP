@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter Archive — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .hero {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3);
+  }
+  .hero .crumb { font-size: var(--fs-11); color: var(--text-muted); margin-bottom: 4px; }
+  .hero h1 { margin: 0 0 4px 0; font-size: var(--fs-20); font-weight: 700; letter-spacing: -0.01em; }
+  .hero .sub { font-size: var(--fs-12); color: var(--text-muted); line-height: 1.4; }
+  .hero .stats {
+    display: flex;
+    gap: var(--sp-3);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-11);
+    color: var(--text-muted);
+  }
+  .hero .stats b { color: var(--text); font-weight: 600; }
+
+  .pub-row {
+    display: flex;
+    gap: 6px;
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pub-row::-webkit-scrollbar { display: none; }
+  .pub-row .chip {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-12);
+    font-weight: 500;
+    white-space: nowrap;
+    background: var(--bg);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pub-row .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .pub-row .chip .sw { width: 8px; height: 8px; border-radius: var(--radius-pill); display: inline-block; }
+
+  .search-row {
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+  }
+  .search-row input {
+    flex: 1;
+    height: 32px;
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    background: var(--bg);
+  }
+  .search-row .sort {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  .featured {
+    margin: var(--sp-3);
+    background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .featured .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #92400e;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .featured h3 { margin: 0 0 4px 0; font-size: var(--fs-15); letter-spacing: -0.005em; font-weight: 700; line-height: 1.3; }
+  .featured .by { font-size: var(--fs-11); color: var(--text-muted); margin-bottom: 6px; }
+  .featured p { margin: 0 0 10px 0; font-size: var(--fs-12); color: var(--text); line-height: 1.5; }
+  .featured .btn-primary { width: 100%; }
+
+  .year-label {
+    padding: var(--sp-3) var(--sp-3) 4px;
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+  }
+
+  .m-issue {
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev);
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: var(--sp-3);
+  }
+  .m-issue:active { background: var(--bg-hover); }
+  .m-issue .when {
+    text-align: center;
+    border-right: 1px solid var(--border);
+    padding-right: 8px;
+  }
+  .m-issue .when .d {
+    font-size: var(--fs-18);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .m-issue .when .m {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+  .m-issue .title {
+    font-size: var(--fs-14);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .m-issue .title a { color: var(--text); }
+  .m-issue .snip {
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .m-issue .meta {
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .m-issue .meta b { color: var(--text-muted); font-weight: 500; }
+  .m-issue .meta .chip {
+    background: var(--bg-sunken);
+    color: var(--text-muted);
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    font-size: 10px;
+    font-weight: 500;
+  }
+  .m-issue .meta .chip.weekly { background: #dbeafe; color: #1e40af; }
+  .m-issue .meta .chip.events { background: #fef3c7; color: #92400e; }
+  .m-issue .meta .chip.jobs { background: #dcfce7; color: #166534; }
+  .m-issue .meta .chip.culture { background: #fae8ff; color: #86198f; }
+  .m-issue .meta .chip.elders { background: #ffe4e6; color: #9f1239; }
+
+  .sub-cta {
+    margin: var(--sp-3);
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .sub-cta h4 { margin: 0 0 4px 0; font-size: var(--fs-13); font-weight: 600; color: var(--accent); }
+  .sub-cta p { margin: 0 0 8px 0; font-size: var(--fs-12); color: var(--text); line-height: 1.4; }
+  .sub-cta a.btn-primary { width: 100%; }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title">Newsletter archive</div>
+  <div class="actions">
+    <button class="icon-btn">🔍</button>
+  </div>
+</header>
+
+<main class="mobile-body">
+
+  <div class="hero">
+    <div class="crumb">Settings › Email & Newsletters › Archive</div>
+    <h1>Newsletter archive</h1>
+    <div class="sub">Every issue we've sent since March 2023. Public — no login to read.</div>
+    <div class="stats">
+      <div><b>142</b> issues</div>
+      <div><b>5</b> active</div>
+      <div><b>38</b> writers</div>
+      <div><b>11k</b> subs</div>
+    </div>
+  </div>
+
+  <div class="pub-row">
+    <span class="chip active">All <b style="opacity:.7;font-weight:400;">142</b></span>
+    <span class="chip"><span class="sw" style="background:#1e40af;"></span> Weekly</span>
+    <span class="chip"><span class="sw" style="background:#92400e;"></span> Events</span>
+    <span class="chip"><span class="sw" style="background:#166534;"></span> Exchange</span>
+    <span class="chip"><span class="sw" style="background:#86198f;"></span> Culture</span>
+    <span class="chip"><span class="sw" style="background:#9f1239;"></span> Elders</span>
+  </div>
+
+  <div class="search-row">
+    <input type="text" placeholder="Search issues, authors, topics…">
+    <button class="sort">Newest ▾</button>
+  </div>
+
+  <div class="featured">
+    <div class="label">⭐ Editor's pick · Apr 2026</div>
+    <h3>"What we lost, what we carried" — our 3rd anniversary letter</h3>
+    <div class="by">By Anita Krishnamurthy · 18-min read</div>
+    <p>Three years of threads, marriages, visa decisions, and the seven people we've lost. Tender, long, worth the time.</p>
+    <a href="#" class="btn btn-primary">Read letter →</a>
+  </div>
+
+  <div class="year-label">April 2026</div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">17</div><div class="m">Apr</div></div>
+    <div>
+      <div class="title"><a href="#">Vol. 98 — Diwali planning, two new chapters, and a long recipe thread</a></div>
+      <div class="snip">Edison potluck calendar is out. Seattle & Austin join. The "authentic dal" debate gets a synthesis.</div>
+      <div class="meta"><span class="chip weekly">Weekly</span> <b>Mods</b> · 6 min · 3.2k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">14</div><div class="m">Apr</div></div>
+    <div>
+      <div class="title"><a href="#">April events: Baisakhi, Tamil New Year, indie film night in Princeton</a></div>
+      <div class="snip">Eight events in 11 days. Highlight: members-only "All That Breathes" screening, Princeton Garden.</div>
+      <div class="meta"><span class="chip events">Events</span> <b>Nikhil S.</b> · 4 min · 2.1k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">10</div><div class="m">Apr</div></div>
+    <div>
+      <div class="title"><a href="#">Exchange digest #41 — 7 referrals, a $450 tanpura, tax-season resources</a></div>
+      <div class="snip">Stripe and Anthropic referrals open. Sanjay's Q2 tax cheat sheet got pinned. Tanpura still available.</div>
+      <div class="meta"><span class="chip jobs">Exchange</span> <b>Auto</b> · 3 min · 1.8k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">07</div><div class="m">Apr</div></div>
+    <div>
+      <div class="title"><a href="#">Vol. 97 — Board election results, new mentorship matching, a goodbye</a></div>
+      <div class="snip">Three new mods. Mentor matcher now accepts "first-gen." Tribute to Rameshji, who ran Sunday chai meet for 11 years.</div>
+      <div class="meta"><span class="chip weekly">Weekly</span> <b>Mods</b> · 7 min · 3.4k opens</div>
+    </div>
+  </div>
+
+  <div class="year-label">March 2026</div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">31</div><div class="m">Mar</div></div>
+    <div>
+      <div class="title"><a href="#">Vol. 96 — Holi recaps from 14 chapters, mentor stories, policy update</a></div>
+      <div class="snip">Photos from NJ, TX, CA, London. Two mentor pairs hit 1-year. New DM rate-limit is live.</div>
+      <div class="meta"><span class="chip weekly">Weekly</span> <b>Mods</b> · 8 min · 3.1k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">28</div><div class="m">Mar</div></div>
+    <div>
+      <div class="title"><a href="#">Culture: "The mother tongue at 40" — re-learning Tamil as an adult</a></div>
+      <div class="snip">Kavya Pillai on what it took to hold an hour-long phone call with her grandmother in Tamil after 20 years.</div>
+      <div class="meta"><span class="chip culture">Culture</span> <b>Kavya P.</b> · 22 min · 2.8k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">24</div><div class="m">Mar</div></div>
+    <div>
+      <div class="title"><a href="#">Vol. 95 — Visa bulletin debrief, housing market, and a wedding</a></div>
+      <div class="snip">Meera Patel on the April visa bulletin. Edison & Plano housing. Ravi & Aditi, who met in the 2024 chai meet.</div>
+      <div class="meta"><span class="chip weekly">Weekly</span> <b>Mods</b> · 6 min · 3.0k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">17</div><div class="m">Mar</div></div>
+    <div>
+      <div class="title"><a href="#">Vol. 94 — 3-year anniversary, quiet edition</a></div>
+      <div class="snip">No newsletter today. Read Anita's anniversary letter instead. Back next Monday.</div>
+      <div class="meta"><span class="chip weekly">Weekly</span> <b>Anita K.</b> · 2 min · 2.6k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">14</div><div class="m">Mar</div></div>
+    <div>
+      <div class="title"><a href="#">Elders' corner #11 — "Letters I never sent home"</a></div>
+      <div class="snip">Four pieces from the 60+ circle: Sudha auntie on saving, Ramesh uncle on cricket and grief, Vimla auntie on cooking for one.</div>
+      <div class="meta"><span class="chip elders">Elders</span> <b>Anita K.</b> · 15 min · 1.4k opens · 61% open</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">10</div><div class="m">Mar</div></div>
+    <div>
+      <div class="title"><a href="#">Events: 12 Holi gatherings + classical music at Symphony Space</a></div>
+      <div class="snip">Every Holi event by distance. Rare Hindustani vocal recital in NYC on the 22nd — Priya Iyer opening.</div>
+      <div class="meta"><span class="chip events">Events</span> <b>Nikhil S.</b> · 5 min · 2.4k opens</div>
+    </div>
+  </div>
+
+  <div class="m-issue">
+    <div class="when"><div class="d">03</div><div class="m">Mar</div></div>
+    <div>
+      <div class="title"><a href="#">Vol. 93 — Tax season survival, a mentor AMA, 4 new members</a></div>
+      <div class="snip">Tax season thread now 340 comments deep. Dr. Roshni Sharma's med-school AMA live through Friday.</div>
+      <div class="meta"><span class="chip weekly">Weekly</span> <b>Mods</b> · 5 min · 2.9k opens</div>
+    </div>
+  </div>
+
+  <div class="sub-cta">
+    <h4>📬 Manage what you get</h4>
+    <p>Subscribe, unsubscribe, or change frequency. Unsubscribes are instant.</p>
+    <a href="settings.html" class="btn btn-primary btn-sm">Go to email settings</a>
+  </div>
+
+  <div style="text-align:center; padding: var(--sp-3) var(--sp-3) var(--sp-4); color: var(--text-dim); font-size: var(--fs-12);">
+    <a href="#" style="color: var(--accent); font-weight: 500;">Load more →</a>
+    <div style="margin-top: 4px; font-size: var(--fs-11);">11 of 142 · back to Mar 2023</div>
+  </div>
+
+</main>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html"><span class="ico">🔁</span>Exchange</a>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Poll — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .m-compose-top {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 8px var(--sp-2);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .m-compose-top .x { padding: 6px 10px; font-size: 18px; color: var(--text-muted); }
+  .m-compose-top .title {
+    font-size: var(--fs-14);
+    font-weight: 600;
+    flex: 1;
+  }
+  .m-compose-top .draft {
+    font-size: 10px;
+    color: var(--success);
+    margin-right: 8px;
+  }
+  .m-compose-top .publish {
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: var(--fs-12);
+    font-weight: 600;
+  }
+
+  .type-tabs {
+    display: flex;
+    padding: 0;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .type-tabs::-webkit-scrollbar { display: none; }
+  .type-tabs button {
+    padding: 10px 14px;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .type-tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+  .type-tabs button .new {
+    background: var(--accent);
+    color: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: var(--radius-pill);
+  }
+
+  .sect {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3);
+  }
+  .sect h3 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  .title-input {
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    font-size: var(--fs-18);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    background: transparent;
+    outline: 0;
+    font-family: inherit;
+  }
+  .intro-input {
+    width: 100%;
+    padding: 8px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-13);
+    line-height: 1.5;
+    resize: none;
+    min-height: 60px;
+    background: transparent;
+    outline: 0;
+    font-family: inherit;
+  }
+  .intro-input::placeholder { color: var(--text-dim); }
+
+  .tag-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .tag-input .chip {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-11);
+    font-weight: 500;
+  }
+  .tag-input .add {
+    background: var(--bg-sunken);
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-11);
+    font-weight: 500;
+  }
+
+  /* Question block */
+  .q {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .q-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: var(--bg-sunken);
+    border-bottom: 1px solid var(--border);
+  }
+  .q-head .num {
+    width: 20px; height: 20px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-head .type {
+    padding: 3px 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-11);
+    font-weight: 500;
+    color: var(--text);
+  }
+  .q-head .req {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .q-head .req .t {
+    position: relative;
+    width: 26px; height: 14px;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+  }
+  .q-head .req .t::after {
+    content: '';
+    position: absolute;
+    left: 1px; top: 1px;
+    width: 10px; height: 10px;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    transition: left 0.15s;
+  }
+  .q-head .req .t.on { background: var(--accent); border-color: var(--accent); }
+  .q-head .req .t.on::after { left: 13px; }
+  .q-head .del { color: var(--text-dim); padding: 2px 4px; font-size: 12px; }
+
+  .q-body { padding: 10px; }
+  .q-text {
+    width: 100%;
+    padding: 6px 0;
+    border: 0;
+    font-size: var(--fs-14);
+    font-weight: 500;
+    background: transparent;
+    outline: 0;
+    margin-bottom: 4px;
+  }
+  .q-help {
+    width: 100%;
+    padding: 4px 0 8px;
+    border: 0;
+    font-size: var(--fs-11);
+    color: var(--text-muted);
+    background: transparent;
+    outline: 0;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 8px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 4px;
+  }
+  .opt .b {
+    width: 14px; height: 14px;
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+  .opt .b.sq { border-radius: 3px; }
+  .opt input {
+    flex: 1;
+    border: 0;
+    font-size: var(--fs-13);
+    background: transparent;
+    outline: 0;
+  }
+  .opt .x { color: var(--text-dim); padding: 0 4px; font-size: 12px; }
+  .add-opt {
+    display: flex;
+    gap: 10px;
+    font-size: var(--fs-11);
+    padding: 4px 0;
+  }
+  .add-opt a { color: var(--accent); font-weight: 500; }
+
+  .scale {
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .scale .n {
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg);
+  }
+  .scale .n.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 2px 0;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  .free {
+    padding: 10px;
+    background: var(--bg-elev);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-11);
+    color: var(--text-muted);
+    font-style: italic;
+    min-height: 40px;
+  }
+
+  .add-q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .add-q-grid button {
+    padding: 10px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  /* settings rows */
+  .set-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .set-row:last-child { border-bottom: 0; }
+  .set-row .body { flex: 1; }
+  .set-row .label { font-size: var(--fs-13); font-weight: 500; margin-bottom: 2px; }
+  .set-row .desc { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+  .set-row select {
+    padding: 6px 8px;
+    font-size: var(--fs-12);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    max-width: 130px;
+    font-weight: 500;
+  }
+  .toggle {
+    position: relative;
+    width: 36px; height: 20px;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    left: 1px; top: 1px;
+    width: 16px; height: 16px;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    transition: left 0.15s;
+  }
+  .toggle.on { background: var(--accent); border-color: var(--accent); }
+  .toggle.on::after { left: 17px; }
+
+  /* live preview */
+  .preview-wrap {
+    background: var(--bg);
+    padding: var(--sp-3);
+  }
+  .preview-wrap h3 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .preview-wrap h3 .t {
+    margin-left: auto;
+    background: var(--bg-sunken);
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .pv-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    font-size: var(--fs-12);
+  }
+  .pv-card .meta {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .pv-card .meta .pill {
+    background: var(--accent);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .pv-card .title {
+    font-size: var(--fs-13);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .pv-q {
+    padding-top: 8px;
+    margin-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .pv-q .q { border: 0; margin: 0; background: transparent; padding: 0; }
+  .pv-q .qt { font-size: var(--fs-12); font-weight: 500; margin-bottom: 3px; }
+  .pv-q .po {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 3px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .pv-q .po .d {
+    width: 8px; height: 8px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+  }
+  .pv-foot {
+    padding-top: 8px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  .tip {
+    background: #fefce8;
+    border: 1px solid #fef3c7;
+    border-radius: var(--radius);
+    padding: 10px;
+    font-size: 11px;
+    color: #713f12;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+  .tip b { color: #713f12; }
+</style>
+</head>
+<body>
+
+<header class="m-compose-top">
+  <button class="x">✕</button>
+  <div class="title">New poll</div>
+  <span class="draft">✓ Saved</span>
+  <button class="publish">Publish</button>
+</header>
+
+<div class="type-tabs">
+  <button>📝 Text</button>
+  <button>🔗 Link</button>
+  <button class="active">📊 Poll <span class="new">NEW</span></button>
+  <button>📅 Event</button>
+  <button>📄 Resource</button>
+</div>
+
+<main class="mobile-body">
+
+  <!-- BASICS -->
+  <div class="sect">
+    <h3>Basics</h3>
+    <input type="text" class="title-input" value="What's holding back your kids from using their mother tongue at home?">
+    <textarea class="intro-input" placeholder="Context (optional)…">My two are 9 and 12. Weekend school stopped working a year ago. Collecting what other families have tried.</textarea>
+    <div class="tag-input">
+      <span class="chip">t/language ✕</span>
+      <span class="chip">t/parenting ✕</span>
+      <span class="chip">t/diaspora ✕</span>
+      <span class="add">+ Tag</span>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="sect">
+    <h3>Questions · 3 · ~45 sec</h3>
+
+    <!-- Q1 single -->
+    <div class="q">
+      <div class="q-head">
+        <span class="num">1</span>
+        <span class="type">◉ Single</span>
+        <span class="req"><span class="t on"></span> Required</span>
+        <button class="del">✕</button>
+      </div>
+      <div class="q-body">
+        <input type="text" class="q-text" value="What's the main barrier in your household?">
+        <input type="text" class="q-help" value="Pick the one that's biggest right now.">
+
+        <div class="opt"><span class="b"></span><input type="text" value="Kids don't want to speak it"><span class="x">✕</span></div>
+        <div class="opt"><span class="b"></span><input type="text" value="One parent doesn't speak it fluently"><span class="x">✕</span></div>
+        <div class="opt"><span class="b"></span><input type="text" value="Peer group is all English"><span class="x">✕</span></div>
+        <div class="opt"><span class="b"></span><input type="text" value="No good learning materials"><span class="x">✕</span></div>
+        <div class="opt"><span class="b"></span><input type="text" value="Grandparents are far away"><span class="x">✕</span></div>
+        <div class="add-opt">
+          <a href="#">+ Option</a>
+          <a href="#">+ Other</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 multi -->
+    <div class="q">
+      <div class="q-head">
+        <span class="num">2</span>
+        <span class="type">☑ Multi</span>
+        <span class="req"><span class="t"></span> Required</span>
+        <button class="del">✕</button>
+      </div>
+      <div class="q-body">
+        <input type="text" class="q-text" value="What have you tried? (pick up to 4)">
+        <input type="text" class="q-help" value="Select all that applied, even briefly.">
+
+        <div class="opt"><span class="b sq"></span><input type="text" value="Weekend language school"><span class="x">✕</span></div>
+        <div class="opt"><span class="b sq"></span><input type="text" value="1-on-1 tutor (in-person)"><span class="x">✕</span></div>
+        <div class="opt"><span class="b sq"></span><input type="text" value="Tutor on Zoom"><span class="x">✕</span></div>
+        <div class="opt"><span class="b sq"></span><input type="text" value="Summer trips to India"><span class="x">✕</span></div>
+        <div class="opt"><span class="b sq"></span><input type="text" value="Movies, shows, streaming"><span class="x">✕</span></div>
+        <div class="opt"><span class="b sq"></span><input type="text" value="Apps (flashcards, Duolingo)"><span class="x">✕</span></div>
+        <div class="add-opt">
+          <a href="#">+ Option</a>
+          <a href="#">Max: <b>4 ▾</b></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 scale -->
+    <div class="q">
+      <div class="q-head">
+        <span class="num">3</span>
+        <span class="type">⚖ Scale</span>
+        <span class="req"><span class="t on"></span> Required</span>
+        <button class="del">✕</button>
+      </div>
+      <div class="q-body">
+        <input type="text" class="q-text" value="Confidence they'll carry it into adulthood?">
+        <input type="text" class="q-help" value="Gut feeling, not a test.">
+
+        <div class="scale">
+          <div class="n">1</div>
+          <div class="n">2</div>
+          <div class="n on">3</div>
+          <div class="n">4</div>
+          <div class="n">5</div>
+        </div>
+        <div class="scale-labels">
+          <span>Not at all</span>
+          <span>Very</span>
+        </div>
+        <div class="add-opt" style="margin-top:6px;">
+          <a href="#">Range <b>1–5 ▾</b></a>
+          <a href="#">Labels ▾</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 text (ghosted) -->
+    <div class="q" style="opacity: 0.75;">
+      <div class="q-head">
+        <span class="num" style="background: var(--text-dim);">4</span>
+        <span class="type">📝 Short text</span>
+        <span class="req"><span class="t"></span> Required</span>
+        <button class="del">✕</button>
+      </div>
+      <div class="q-body">
+        <input type="text" class="q-text" value="One thing you wish you'd done earlier?">
+        <input type="text" class="q-help" value="Max 200 characters.">
+        <div class="free">"Respondents see a short-text field here."</div>
+      </div>
+    </div>
+
+    <div class="add-q-grid">
+      <button>◉ Single</button>
+      <button>☑ Multi</button>
+      <button>⚖ Scale</button>
+      <button>📝 Text</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="sect">
+    <h3>Survey settings</h3>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Audience</div>
+        <div class="desc">Who can see and vote.</div>
+      </div>
+      <select><option selected>t/parenting</option><option>Everyone</option><option>My chapter</option></select>
+    </div>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Open for</div>
+        <div class="desc">Closes Apr 26, 8pm ET.</div>
+      </div>
+      <select><option>24 hrs</option><option>3 days</option><option selected>1 week</option><option>No deadline</option></select>
+    </div>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Show results</div>
+        <div class="desc">When voters see totals.</div>
+      </div>
+      <select><option>Immediately</option><option selected>After voting</option><option>On close</option><option>Never</option></select>
+    </div>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Who sees individual responses</div>
+        <div class="desc">Full anonymity = aggregate only.</div>
+      </div>
+      <select><option>Only me</option><option>Me + mods</option><option selected>Aggregate</option></select>
+    </div>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Allow anonymous replies</div>
+        <div class="desc">Reply without name attached.</div>
+      </div>
+      <div class="toggle on"></div>
+    </div>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Comments open</div>
+        <div class="desc">Discussion thread alongside.</div>
+      </div>
+      <div class="toggle on"></div>
+    </div>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Email digest on close</div>
+        <div class="desc">CSV + summary to your inbox.</div>
+      </div>
+      <div class="toggle on"></div>
+    </div>
+
+    <div class="set-row">
+      <div class="body">
+        <div class="label">Request pin in topic</div>
+        <div class="desc">Needs mod approval.</div>
+      </div>
+      <div class="toggle"></div>
+    </div>
+  </div>
+
+  <!-- LIVE PREVIEW -->
+  <div class="preview-wrap">
+    <h3>🔍 Live preview <span class="t">in-feed</span></h3>
+    <div class="pv-card">
+      <div class="meta">
+        <span class="pill">POLL</span>
+        <span>t/language · t/parenting · just now</span>
+      </div>
+      <div class="title">What's holding back your kids from using their mother tongue at home?</div>
+      <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">My two are 9 and 12. Weekend school stopped working a year ago…</div>
+
+      <div class="pv-q">
+        <div class="qt">1. Main barrier? <span style="color: var(--danger);">*</span></div>
+        <div class="po"><span class="d"></span> Kids don't want to speak it</div>
+        <div class="po"><span class="d"></span> One parent doesn't speak it fluently</div>
+        <div class="po" style="color: var(--text-dim);">+ 3 more</div>
+      </div>
+
+      <div class="pv-q">
+        <div class="qt">2. What have you tried?</div>
+        <div class="po" style="color: var(--text-dim);">☑ 6 options · multi</div>
+      </div>
+
+      <div class="pv-q">
+        <div class="qt">3. Confidence level? <span style="color: var(--danger);">*</span></div>
+        <div class="po" style="color: var(--text-dim);">⚖ Scale 1–5</div>
+      </div>
+
+      <div class="pv-foot">🕒 Closes in 7 days · 🔒 Aggregate only · 💬 Comments open</div>
+    </div>
+
+    <div class="tip">
+      <b>💡 Tip:</b> Keep it under 5 questions. Put required questions first — people drop off. For sensitive topics, hide individual responses.
+    </div>
+  </div>
+
+  <div style="padding: var(--sp-3); background: var(--bg-elev); border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.5;">
+    Est. response <b style="color: var(--text);">~45s</b> · reach <b style="color: var(--text);">~3.2k</b> parents · auto-close <b style="color: var(--text);">Apr 26</b>
+  </div>
+
+  <div style="padding: var(--sp-3); background: var(--bg); display: flex; gap: 6px;">
+    <button class="btn btn-sm" style="flex:1;">Preview as reader</button>
+    <button class="btn btn-sm" style="flex:1;">Save draft</button>
+  </div>
+
+  <div style="padding: 0 var(--sp-3) var(--sp-4); background: var(--bg); font-size: 10px; color: var(--text-dim); text-align: center; line-height: 1.6;">
+    Community survey guidelines: no PII collection in free text, no recruiting without mod tag. Full rules in <a href="#" style="color: var(--accent);">/rules/surveys</a>.
+  </div>
+
+</main>
+
+</body>
+</html>

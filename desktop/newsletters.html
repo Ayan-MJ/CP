@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Newsletter Archive — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .archive-shell {
+    display: grid;
+    grid-template-columns: 240px 1fr 300px;
+    gap: var(--sp-4);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+
+  .a-side {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    position: sticky;
+    top: calc(var(--nav-h-desktop) + var(--sp-4));
+  }
+  .a-side h2 {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 var(--sp-2) 0;
+    padding: 0 var(--sp-2);
+  }
+  .a-side .section { margin-bottom: var(--sp-3); }
+  .a-side a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px var(--sp-2);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    color: var(--text);
+    margin-bottom: 1px;
+  }
+  .a-side a:hover { background: var(--bg-hover); text-decoration: none; }
+  .a-side a.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .a-side a .c {
+    margin-left: auto;
+    font-size: var(--fs-11);
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+  .a-side a.active .c { color: var(--accent); }
+  .a-side a .sw {
+    width: 10px; height: 10px; border-radius: var(--radius-pill);
+    display: inline-block;
+  }
+
+  .a-main { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+  .a-hero {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+  }
+  .a-hero .crumb { font-size: var(--fs-12); color: var(--text-muted); margin-bottom: var(--sp-2); }
+  .a-hero .crumb a { color: var(--text-muted); }
+  .a-hero h1 { margin: 0 0 4px 0; font-size: var(--fs-22); font-weight: 700; letter-spacing: -0.01em; }
+  .a-hero .sub { font-size: var(--fs-13); color: var(--text-muted); line-height: 1.5; margin-bottom: var(--sp-3); }
+  .a-hero .stats {
+    display: flex;
+    gap: var(--sp-4);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+  }
+  .a-hero .stats b { color: var(--text); font-weight: 600; }
+
+  .toolbar {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-2) var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .toolbar input.search {
+    flex: 1;
+    height: 32px;
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+  }
+  .toolbar .sort, .toolbar .view {
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .toolbar .divider { width: 1px; height: 18px; background: var(--border); }
+
+  .year-label {
+    padding: var(--sp-3) var(--sp-2) 4px;
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+  }
+
+  .issue {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3) var(--sp-4);
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: var(--sp-4);
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .issue:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+  .issue .when {
+    border-right: 1px solid var(--border);
+    padding-right: var(--sp-3);
+  }
+  .issue .when .d {
+    font-size: var(--fs-18);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .issue .when .m {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .issue .body .title {
+    font-size: var(--fs-15);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin-bottom: 2px;
+  }
+  .issue .body .title a { color: var(--text); }
+  .issue .body .snip {
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .issue .body .meta {
+    margin-top: 6px;
+    font-size: var(--fs-12);
+    color: var(--text-dim);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .issue .body .meta b { color: var(--text-muted); font-weight: 500; }
+  .issue .body .meta .chip {
+    background: var(--bg-sunken);
+    color: var(--text-muted);
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .issue .body .meta .chip.weekly { background: #dbeafe; color: #1e40af; }
+  .issue .body .meta .chip.events { background: #fef3c7; color: #92400e; }
+  .issue .body .meta .chip.jobs { background: #dcfce7; color: #166534; }
+  .issue .body .meta .chip.culture { background: #fae8ff; color: #86198f; }
+  .issue .action {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+  }
+  .issue .action .btn { white-space: nowrap; }
+  .issue .action .opens { font-size: 11px; color: var(--text-dim); }
+
+  .featured {
+    background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--sp-4);
+    align-items: center;
+    margin-bottom: var(--sp-3);
+  }
+  .featured .label {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #92400e;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .featured h3 { margin: 0 0 4px 0; font-size: var(--fs-18); letter-spacing: -0.01em; font-weight: 700; }
+  .featured .by { font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 8px; }
+  .featured .p { font-size: var(--fs-13); color: var(--text); line-height: 1.5; }
+
+  .a-right .side-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+  .a-right .side-card h3 {
+    font-size: var(--fs-12);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 var(--sp-2) 0;
+  }
+  .a-right .contrib {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-13);
+  }
+  .a-right .contrib:last-child { border-bottom: 0; }
+  .a-right .contrib .avatar { width: 26px; height: 26px; font-size: 11px; }
+  .a-right .contrib .who { flex: 1; }
+  .a-right .contrib .who .n { font-weight: 500; }
+  .a-right .contrib .who .r { font-size: var(--fs-11); color: var(--text-muted); }
+  .a-right .contrib .count { font-size: var(--fs-11); color: var(--text-dim); font-weight: 500; }
+
+  .sub-cta {
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+  .sub-cta h4 { margin: 0 0 4px 0; font-size: var(--fs-14); font-weight: 600; color: var(--accent); }
+  .sub-cta p { margin: 0 0 var(--sp-2) 0; font-size: var(--fs-12); color: var(--text); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="discuss.html">Discuss</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="archive-shell">
+
+  <!-- LEFT: newsletter picker -->
+  <aside class="a-side">
+    <div class="section">
+      <h2>Publications</h2>
+      <a href="#" class="active"><span class="sw" style="background:#1e40af;"></span> All newsletters <span class="c">142</span></a>
+      <a href="#"><span class="sw" style="background:#1e40af;"></span> The Weekly <span class="c">98</span></a>
+      <a href="#"><span class="sw" style="background:#92400e;"></span> Events near you <span class="c">52</span></a>
+      <a href="#"><span class="sw" style="background:#166534;"></span> Exchange digest <span class="c">41</span></a>
+      <a href="#"><span class="sw" style="background:#86198f;"></span> Culture & Language <span class="c">14</span></a>
+      <a href="#"><span class="sw" style="background:#9f1239;"></span> Elders' corner <span class="c">11</span></a>
+    </div>
+
+    <div class="section">
+      <h2>Year</h2>
+      <a href="#" class="active">All years <span class="c">142</span></a>
+      <a href="#">2026 <span class="c">16</span></a>
+      <a href="#">2025 <span class="c">52</span></a>
+      <a href="#">2024 <span class="c">48</span></a>
+      <a href="#">2023 <span class="c">26</span></a>
+    </div>
+
+    <div class="section">
+      <h2>Special</h2>
+      <a href="#"><span>⭐</span> Editor's picks</a>
+      <a href="#"><span>🏆</span> Most shared</a>
+      <a href="#"><span>🕯️</span> Tributes & memorials</a>
+    </div>
+
+    <hr class="hr">
+    <div style="font-size: var(--fs-11); color: var(--text-muted); padding: 0 var(--sp-2); line-height: 1.5;">
+      Want to write an issue? Drop a pitch in <a href="#" style="color: var(--accent);">#newsletter-pitches</a> or DM a mod.
+    </div>
+  </aside>
+
+  <!-- CENTER: archive list -->
+  <div class="a-main">
+
+    <div class="a-hero">
+      <div class="crumb"><a href="settings.html">Settings</a> › <a href="settings.html">Email & Newsletters</a> › <b>Archive</b></div>
+      <h1>Newsletter archive</h1>
+      <div class="sub">Every issue we've sent, back to the community's founding letter in March 2023. Public — no login needed to read.</div>
+      <div class="stats">
+        <div><b>142</b> issues</div>
+        <div><b>5</b> active newsletters</div>
+        <div><b>38</b> contributors</div>
+        <div><b>11k</b> total subscribers</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search" placeholder="Search issues by title, author, topic…">
+      <span class="divider"></span>
+      <span class="sort">Sort: Newest ▾</span>
+      <span class="divider"></span>
+      <span class="view">View: List ▾</span>
+    </div>
+
+    <div class="featured">
+      <div>
+        <div class="label">⭐ Editor's pick · April 2026</div>
+        <h3>"What we lost, what we carried" — our 3rd anniversary letter</h3>
+        <div class="by">By Anita Krishnamurthy (founding mod) · Culture & Language · 18-min read</div>
+        <div class="p">Three years in, Anita looks at the threads, marriages, visa decisions, and friendships that came out of the community — and the seven people we've lost along the way. Long, tender, worth the time.</div>
+      </div>
+      <a href="#" class="btn btn-primary">Read letter →</a>
+    </div>
+
+    <div class="year-label">April 2026</div>
+
+    <div class="issue">
+      <div class="when"><div class="d">17</div><div class="m">Apr</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Vol. 98 — Diwali planning kickoff, two new chapters, and a very long recipe thread</a></div>
+        <div class="snip">The Edison potluck calendar is out, we welcome the Seattle & Austin chapters, and the 600-comment "authentic dal" debate gets a proper synthesis from Meera Patel.</div>
+        <div class="meta"><span class="chip weekly">The Weekly</span> <b>Rotating mods</b> · 6-min read · <span>📖 3.2k opens</span> · <span>💬 48 replies</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">38% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">14</div><div class="m">Apr</div></div>
+      <div class="body">
+        <div class="title"><a href="#">April events: Baisakhi, Tamil New Year, and an Indie Film night in Princeton</a></div>
+        <div class="snip">Eight community events in 11 days. The highlight: a members-only screening of "All That Breathes" at the Princeton Garden Theater, hosted by the film club.</div>
+        <div class="meta"><span class="chip events">Events near you</span> <b>Nikhil S.</b> · 4-min read · <span>📖 2.1k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">41% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">10</div><div class="m">Apr</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Exchange digest #41 — 7 open referrals, a tanpura for $450, and tax-season resources</a></div>
+        <div class="snip">Stripe and Anthropic have senior eng referrals open. Sanjay Gupta's Q2 tax deadlines cheat sheet got pinned. The tanpura is still available.</div>
+        <div class="meta"><span class="chip jobs">Exchange digest</span> <b>Auto-compiled</b> · 3-min read · <span>📖 1.8k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">34% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">07</div><div class="m">Apr</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Vol. 97 — Board election results, new mentorship matching, and a goodbye</a></div>
+        <div class="snip">Congrats to the three new mods. The mentor matcher now accepts "first-gen" as a filter. And a tribute to Rameshji, who ran the Sunday chai meet for 11 years.</div>
+        <div class="meta"><span class="chip weekly">The Weekly</span> <b>Rotating mods</b> · 7-min read · <span>📖 3.4k opens</span> · <span>💬 112 replies</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">41% open rate</span></div>
+    </div>
+
+    <div class="year-label">March 2026</div>
+
+    <div class="issue">
+      <div class="when"><div class="d">31</div><div class="m">Mar</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Vol. 96 — Holi recaps from 14 chapters, mentor stories, and a policy update</a></div>
+        <div class="snip">Photos and write-ups from Holi events across NJ, TX, CA, and London. Two mentor pairs hit their 1-year anniversary. And the new DM rate-limit is live.</div>
+        <div class="meta"><span class="chip weekly">The Weekly</span> <b>Rotating mods</b> · 8-min read · <span>📖 3.1k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">37% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">28</div><div class="m">Mar</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Culture letter: "The mother tongue at 40" — on re-learning Tamil as an adult</a></div>
+        <div class="snip">Essay by Kavya Pillai on what it took to hold an hour-long phone call with her grandmother in Tamil after 20 years of losing it. Includes her resource list.</div>
+        <div class="meta"><span class="chip culture">Culture & Language</span> <b>Kavya Pillai</b> · 22-min read · <span>📖 2.8k opens</span> · <span>💬 187 replies</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">52% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">24</div><div class="m">Mar</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Vol. 95 — Visa bulletin debrief, housing market notes, and a wedding</a></div>
+        <div class="snip">Meera Patel's read on the April visa bulletin. Housing prices in Edison and Plano. And congratulations to Ravi & Aditi, who met in the chai meet in 2024.</div>
+        <div class="meta"><span class="chip weekly">The Weekly</span> <b>Rotating mods</b> · 6-min read · <span>📖 3.0k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">39% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">17</div><div class="m">Mar</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Vol. 94 — 3-year community anniversary, quiet edition</a></div>
+        <div class="snip">No newsletter today — we're just pointing you at Anita's anniversary letter and taking the week off. Back next Monday.</div>
+        <div class="meta"><span class="chip weekly">The Weekly</span> <b>Anita K.</b> · 2-min read · <span>📖 2.6k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">35% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">14</div><div class="m">Mar</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Elders' corner #11 — "Letters I never sent home"</a></div>
+        <div class="snip">Four pieces from the 60+ circle: Sudha auntie on saving for grandchildren, Ramesh uncle on cricket and grief, Vimla auntie on cooking for one, and a poem from Harish uncle.</div>
+        <div class="meta"><span class="chip" style="background:#ffe4e6; color:#9f1239;">Elders' corner</span> <b>Curated by Anita K.</b> · 15-min read · <span>📖 1.4k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">61% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">10</div><div class="m">Mar</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Events: 12 Holi gatherings, plus a classical music evening at Symphony Space</a></div>
+        <div class="snip">Everything Holi, sorted by distance. Plus a rare Hindustani vocal recital in NYC on the 22nd — Priya Iyer is opening.</div>
+        <div class="meta"><span class="chip events">Events near you</span> <b>Nikhil S.</b> · 5-min read · <span>📖 2.4k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">43% open rate</span></div>
+    </div>
+
+    <div class="issue">
+      <div class="when"><div class="d">03</div><div class="m">Mar</div></div>
+      <div class="body">
+        <div class="title"><a href="#">Vol. 93 — Tax season survival thread, a mentor AMA, and 4 new members</a></div>
+        <div class="snip">Links to the tax season thread (now 340 comments deep). Dr. Roshni Sharma's med-school AMA is live through Friday.</div>
+        <div class="meta"><span class="chip weekly">The Weekly</span> <b>Rotating mods</b> · 5-min read · <span>📖 2.9k opens</span></div>
+      </div>
+      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">36% open rate</span></div>
+    </div>
+
+    <div style="text-align:center; padding: var(--sp-4); color: var(--text-dim); font-size: var(--fs-13);">
+      <a href="#" style="color: var(--accent); font-weight: 500;">Load more issues →</a>
+      <div style="margin-top: 4px; font-size: var(--fs-11);">Showing 11 of 142. Archive goes back to March 2023.</div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <aside class="a-right">
+
+    <div class="sub-cta">
+      <h4>📬 Not subscribed?</h4>
+      <p>Manage what you get and how often. Cancel anytime — unsubscribes are instant.</p>
+      <a href="settings.html" class="btn btn-primary btn-sm" style="width:100%;">Subscribe preferences</a>
+    </div>
+
+    <div class="side-card">
+      <h3>Top contributors</h3>
+      <div class="contrib">
+        <span class="avatar avatar-sm c3">AK</span>
+        <div class="who"><div class="n">Anita Krishnamurthy</div><div class="r">Founding mod</div></div>
+        <div class="count">38 issues</div>
+      </div>
+      <div class="contrib">
+        <span class="avatar avatar-sm c2">NS</span>
+        <div class="who"><div class="n">Nikhil Sharma</div><div class="r">Events lead</div></div>
+        <div class="count">52 issues</div>
+      </div>
+      <div class="contrib">
+        <span class="avatar avatar-sm c4">KP</span>
+        <div class="who"><div class="n">Kavya Pillai</div><div class="r">Culture lead</div></div>
+        <div class="count">9 issues</div>
+      </div>
+      <div class="contrib">
+        <span class="avatar avatar-sm c1">MP</span>
+        <div class="who"><div class="n">Meera Patel</div><div class="r">Legal columnist</div></div>
+        <div class="count">11 issues</div>
+      </div>
+      <div class="contrib">
+        <span class="avatar avatar-sm c5">SG</span>
+        <div class="who"><div class="n">Sanjay Gupta</div><div class="r">Finance columnist</div></div>
+        <div class="count">7 issues</div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h3>Most-read this year</h3>
+      <div style="font-size: var(--fs-13); line-height: 1.6;">
+        <div style="padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <b style="color: var(--text);">1.</b> <a href="#">"The mother tongue at 40"</a>
+          <div style="font-size: var(--fs-11); color: var(--text-dim);">Kavya Pillai · 14.2k reads</div>
+        </div>
+        <div style="padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <b style="color: var(--text);">2.</b> <a href="#">What we lost, what we carried</a>
+          <div style="font-size: var(--fs-11); color: var(--text-dim);">Anita K. · 11.8k reads</div>
+        </div>
+        <div style="padding: 6px 0; border-bottom: 1px solid var(--border);">
+          <b style="color: var(--text);">3.</b> <a href="#">Tax season survival: Q&A</a>
+          <div style="font-size: var(--fs-11); color: var(--text-dim);">Sanjay Gupta · 9.4k reads</div>
+        </div>
+        <div style="padding: 6px 0;">
+          <b style="color: var(--text);">4.</b> <a href="#">H-1B decisions in a downturn</a>
+          <div style="font-size: var(--fs-11); color: var(--text-dim);">Meera Patel · 8.7k reads</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h3>RSS & export</h3>
+      <div style="font-size: var(--fs-12); color: var(--text-muted); line-height: 1.5; margin-bottom: 8px;">
+        Prefer your own reader? Every newsletter has an RSS feed. You can also export your full subscription as OPML.
+      </div>
+      <a href="#" class="btn btn-sm" style="width:100%; margin-bottom: 4px;">📡 Get RSS feeds</a>
+      <a href="#" class="btn btn-sm" style="width:100%;">⬇ Export OPML</a>
+    </div>
+
+  </aside>
+
+</div>
+
+</body>
+</html>

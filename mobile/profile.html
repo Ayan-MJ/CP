@@ -134,6 +134,97 @@
   }
   .m-tabs a.active { color: var(--text); border-bottom-color: var(--accent); }
   .m-tabs a .count { color: var(--text-dim); font-weight: 400; margin-left: 3px; }
+
+  .flair.mentor { background: #ecfccb; color: #3f6212; }
+  .flair.seeking { background: #ffe4e6; color: #9f1239; }
+
+  .m-mentor {
+    background: linear-gradient(180deg, #fefce8 0%, var(--bg-elev) 100%);
+    border-bottom: 8px solid var(--bg);
+    padding: var(--sp-3);
+  }
+  .m-mentor .mm-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid #fef3c7;
+    border-radius: var(--radius);
+    padding: 3px;
+    gap: 2px;
+    margin-bottom: var(--sp-3);
+  }
+  .m-mentor .mm-tabs button {
+    padding: 6px;
+    font-size: var(--fs-12);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .m-mentor .mm-tabs button.active {
+    background: var(--bg-elev);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .m-mentor .head {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #92400e;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .m-mentor .status {
+    font-size: var(--fs-14);
+    font-weight: 600;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .m-mentor .detail {
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .m-mentor .chips {
+    display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 6px;
+  }
+  .m-mentor .chips span {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .m-mentor .stats {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: var(--sp-2);
+    display: flex;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+  }
+  .m-mentor .stats b { color: var(--text); }
+  .m-mentor .cta {
+    display: flex;
+    gap: 6px;
+  }
+  .m-mentor .cta button {
+    flex: 1;
+    padding: 7px;
+    font-size: var(--fs-13);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .m-mentor .cta button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
 </style>
 </head>
 <body>
@@ -158,6 +249,7 @@
   </div>
   <div class="flairs">
     <span class="flair host">🎤 Event Host</span>
+    <span class="flair mentor">🧭 Mentor</span>
     <span class="flair verified">✓ Verified</span>
     <span class="flair">📍 Edison, NJ</span>
     <span class="flair">2nd gen</span>
@@ -183,9 +275,37 @@
   <span class="more">About · Links · Endorsements →</span>
 </div>
 
+<div class="m-mentor">
+  <div class="mm-tabs">
+    <button class="active">🧭 Offering</button>
+    <button>🔍 Seeking</button>
+  </div>
+  <div class="head">Offering mentorship · 1 slot left</div>
+  <div class="status">Hindustani vocal · event hosting · teaching adults</div>
+  <div class="detail">
+    "Happy to help classical-music learners who grew up in the diaspora and feel lost walking back into the tradition. Also mentor first-time event hosts."
+  </div>
+  <div class="chips">
+    <span>🎵 Hindustani vocal</span>
+    <span>🎤 Event hosting</span>
+    <span>🎓 Teaching adults</span>
+    <span>🗣 EN, TA, HI</span>
+  </div>
+  <div class="stats">
+    <span>🧑‍🏫 <b>11 mentored</b></span>
+    <span>⭐ <b>5.0</b> · 9 reviews</span>
+    <span>⏱ <b>~3 day</b> reply</span>
+  </div>
+  <div class="cta">
+    <button class="primary">Request mentorship</button>
+    <button>Reviews (9)</button>
+  </div>
+</div>
+
 <div class="m-tabs">
   <a href="#" class="active">Posts <span class="count">47</span></a>
   <a href="#">Comments <span class="count">312</span></a>
+  <a href="#">Mentorship <span class="count">11</span></a>
   <a href="#">Events <span class="count">8</span></a>
   <a href="#">Saved</a>
   <a href="#">About</a>
@@ -311,9 +431,10 @@
 <nav class="tabbar">
   <a href="feed.html"><span class="ico">🏠</span>Home</a>
   <a href="directory.html"><span class="ico">👥</span>Directory</a>
-  <a href="forums.html"><span class="ico">💬</span>Forums<span class="dot"></span></a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
   <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
   <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html"><span class="ico">🔁</span>Exchange</a>
 </nav>
 
 </body>

@@ -57,6 +57,119 @@
   .mutual-strip .stack { display: flex; }
   .mutual-strip .stack .avatar { margin-left: -6px; border: 2px solid var(--bg-elev); }
   .mutual-strip .stack .avatar:first-child { margin-left: 0; }
+
+  .mode-bar {
+    display: flex;
+    gap: 2px;
+    padding: var(--sp-2) var(--sp-3) 0 var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+  .mode-bar a {
+    padding: 6px var(--sp-3);
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .mode-bar a.active { color: var(--text); border-bottom-color: var(--accent); }
+  .mode-bar a .c { color: var(--text-dim); font-weight: 400; }
+
+  .flair.mentor {
+    background: #ecfccb;
+    color: #3f6212;
+  }
+  .flair.seeking {
+    background: #ffe4e6;
+    color: #9f1239;
+  }
+
+  .member-row .match-score {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.03em;
+    margin-left: 4px;
+  }
+
+  .mentorship-block {
+    margin-top: var(--sp-4);
+    padding: var(--sp-3);
+    background: linear-gradient(180deg, #fefce8 0%, var(--bg-elev) 100%);
+    border: 1px solid #fef3c7;
+    border-radius: var(--radius);
+  }
+  .mentorship-block .m-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #92400e;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .mentorship-block .m-status {
+    font-size: var(--fs-14);
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .mentorship-block .m-detail {
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: var(--sp-2);
+  }
+  .mentorship-block .m-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: var(--sp-2);
+  }
+  .mentorship-block .m-chips span {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .mentorship-block .m-stats {
+    display: flex;
+    gap: var(--sp-3);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: var(--sp-2);
+  }
+  .mentorship-block .m-stats b { color: var(--text); }
+  .mentorship-block .m-cta {
+    display: flex;
+    gap: var(--sp-2);
+  }
+  .mentorship-block .m-cta button {
+    flex: 1;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: var(--fs-13);
+    font-weight: 500;
+  }
+  .mentorship-block .m-cta button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
 </style>
 </head>
 <body>
@@ -66,9 +179,10 @@
   <div class="nav-tabs">
     <a href="feed.html">Home</a>
     <a href="directory.html" class="active">Directory</a>
-    <a href="forums.html">Forums</a>
+    <a href="discuss.html">Discuss</a>
     <a href="chat.html">Chat</a>
     <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
   </div>
   <div class="search">
     <input type="text" placeholder="Search people, threads, events…   ⌘K">
@@ -83,122 +197,161 @@
 <div class="dir">
 
   <div class="dir-left">
+    <div class="mode-bar">
+      <a href="#">👥 Everyone <span class="c">412</span></a>
+      <a href="#" class="active">🧭 Mentorship <span class="c">86</span></a>
+      <a href="#">🆕 New members <span class="c">24</span></a>
+      <a href="#">⭐ Saved <span class="c">12</span></a>
+    </div>
     <div class="dir-search">
-      <input type="text" placeholder="Search by name, profession, city…">
+      <input type="text" placeholder="Search by name, expertise, city…">
     </div>
     <div class="facets">
+      <span class="facet active" style="background:#ecfccb; color:#3f6212; border-color:#ecfccb;">🧭 Open to mentor <span class="x">✕</span></span>
       <span class="facet active">City: Edison, NJ <span class="x">✕</span></span>
-      <span class="facet active">Generation: 2nd <span class="x">✕</span></span>
-      <span class="facet">+ Profession</span>
+      <span class="facet">+ Expertise area</span>
+      <span class="facet">+ Career stage</span>
       <span class="facet">+ Language</span>
-      <span class="facet">+ Interests</span>
-      <span class="facet">+ Chapter</span>
+      <span class="facet">+ Time commitment</span>
     </div>
     <div class="dir-results-meta">
-      <span>412 members · sorted by activity</span>
-      <span>Saved search: "NJ 2nd gen"</span>
+      <span>86 mentors available · sorted by match score</span>
+      <span>Your profile: <a href="profile.html">Seeking mentor in Design ↗</a></span>
     </div>
 
     <div class="member-row active">
-      <span class="avatar c1">PI</span>
-      <div>
-        <div class="name">Priya Iyer <span class="flair host">Host</span></div>
-        <div class="line2">Musician · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Tamil · 14 mutuals</div>
-      </div>
-      <button class="btn btn-sm">Message</button>
-    </div>
-    <div class="member-row">
-      <span class="avatar c3">RS</span>
-      <div>
-        <div class="name">Roshni Sharma <span class="flair verified">✓</span></div>
-        <div class="line2">Doctor · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Hindi, Punjabi · 9 mutuals</div>
-      </div>
-      <button class="btn btn-sm">Message</button>
-    </div>
-    <div class="member-row">
       <span class="avatar c4">KP</span>
       <div>
-        <div class="name">Kavya Pillai</div>
-        <div class="line2">Product Designer · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Malayalam · 22 mutuals</div>
+        <div class="name">Kavya Pillai <span class="flair mentor">🧭 Mentor</span> <span class="match-score">94% match</span></div>
+        <div class="line2">Sr. Product Designer · 9 YOE · Edison, NJ</div>
+        <div class="line3">🧑‍🏫 Mentored 8 · 🗣 English, Malayalam · 22 mutuals</div>
       </div>
-      <button class="btn btn-sm">Message</button>
-    </div>
-    <div class="member-row">
-      <span class="avatar c5">AK</span>
-      <div>
-        <div class="name">Aditya Krishnan</div>
-        <div class="line2">Software Engineer · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Tamil · 18 mutuals</div>
-      </div>
-      <button class="btn btn-sm">Message</button>
+      <button class="btn btn-primary btn-sm">Request</button>
     </div>
     <div class="member-row">
       <span class="avatar c2">NM</span>
       <div>
-        <div class="name">Neha Menon <span class="flair mod">Mod</span></div>
-        <div class="line2">Journalist · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Malayalam, Spanish · 31 mutuals</div>
+        <div class="name">Neha Menon <span class="flair mentor">🧭 Mentor</span> <span class="flair mod">Mod</span> <span class="match-score">88% match</span></div>
+        <div class="line2">Sr. Journalist · 12 YOE · Edison, NJ</div>
+        <div class="line3">🧑‍🏫 Mentored 14 · Also: career pivots · 31 mutuals</div>
       </div>
-      <button class="btn btn-sm">Message</button>
-    </div>
-    <div class="member-row">
-      <span class="avatar c6">SG</span>
-      <div>
-        <div class="name">Sanjay Gupta</div>
-        <div class="line2">Financial Advisor · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Hindi · 6 mutuals</div>
-      </div>
-      <button class="btn btn-sm">Message</button>
+      <button class="btn btn-primary btn-sm">Request</button>
     </div>
     <div class="member-row">
       <span class="avatar c1">MP</span>
       <div>
-        <div class="name">Meera Patel</div>
-        <div class="line2">Lawyer · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Gujarati · 12 mutuals</div>
+        <div class="name">Meera Patel <span class="flair mentor">🧭 Mentor</span> <span class="match-score">81% match</span></div>
+        <div class="line2">Partner, Patel Law · 16 YOE · Edison, NJ</div>
+        <div class="line3">🧑‍🏫 Mentored 6 · Immigration, entrepreneurship · 12 mutuals</div>
       </div>
-      <button class="btn btn-sm">Message</button>
+      <button class="btn btn-primary btn-sm">Request</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c6">SG</span>
+      <div>
+        <div class="name">Sanjay Gupta <span class="flair mentor">🧭 Mentor</span> <span class="match-score">76% match</span></div>
+        <div class="line2">Financial Advisor · 18 YOE · Edison, NJ</div>
+        <div class="line3">🧑‍🏫 Mentored 11 · Retirement, tax planning · 6 mutuals</div>
+      </div>
+      <button class="btn btn-primary btn-sm">Request</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c5">AK</span>
+      <div>
+        <div class="name">Aditya Krishnan <span class="flair mentor">🧭 Mentor</span> <span class="match-score">72% match</span></div>
+        <div class="line2">Staff Software Engineer · 11 YOE · Edison, NJ</div>
+        <div class="line3">🧑‍🏫 Mentored 4 · Infra, interviews · 18 mutuals</div>
+      </div>
+      <button class="btn btn-primary btn-sm">Request</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c3">RS</span>
+      <div>
+        <div class="name">Roshni Sharma <span class="flair mentor">🧭 Mentor</span> <span class="flair verified">✓</span></div>
+        <div class="line2">Attending Physician · 10 YOE · Edison, NJ</div>
+        <div class="line3">🧑‍🏫 Mentored 3 · Medical school, residency prep · 9 mutuals</div>
+      </div>
+      <button class="btn btn-primary btn-sm">Request</button>
     </div>
     <div class="member-row">
       <span class="avatar c3">DV</span>
       <div>
-        <div class="name">Dev Venkatesh</div>
-        <div class="line2">Teacher · Edison, NJ · 2nd gen</div>
-        <div class="line3">🗣 English, Tamil, French · 4 mutuals</div>
+        <div class="name">Dev Venkatesh <span class="flair mentor">🧭 Mentor</span></div>
+        <div class="line2">Senior Teacher (HS) · 14 YOE · Edison, NJ</div>
+        <div class="line3">🧑‍🏫 Mentored 5 · Teaching abroad, TEFL · 4 mutuals</div>
       </div>
-      <button class="btn btn-sm">Message</button>
+      <button class="btn btn-primary btn-sm">Request</button>
+    </div>
+    <div class="member-row" style="background: #fafafa; border-top: 8px solid var(--bg);">
+      <span class="avatar c5">AN</span>
+      <div>
+        <div class="name">Ananya Nair <span class="flair seeking">🔍 Seeking</span></div>
+        <div class="line2">Grad student · Rutgers · New grad</div>
+        <div class="line3">🔎 Looking for: any big tech SWE mentor · 2 mutuals</div>
+      </div>
+      <button class="btn btn-sm">View</button>
+    </div>
+    <div class="member-row">
+      <span class="avatar c4">MP</span>
+      <div>
+        <div class="name">Miren Patel <span class="flair seeking">🔍 Seeking</span></div>
+        <div class="line2">Jr. Designer · 2 YOE · Jersey City</div>
+        <div class="line3">🔎 Looking for: Product design mentor · 3 mutuals</div>
+      </div>
+      <button class="btn btn-sm">View</button>
     </div>
   </div>
 
   <!-- PREVIEW PANE -->
   <div class="dir-right profile-preview">
     <div class="hero">
-      <span class="avatar avatar-lg c1">PI</span>
+      <span class="avatar avatar-lg c4">KP</span>
       <div style="flex:1">
-        <h2 class="name-lg">Priya Iyer</h2>
-        <div class="headline">Musician (Hindustani vocal) · Edison, NJ · 2nd generation</div>
+        <h2 class="name-lg">Kavya Pillai</h2>
+        <div class="headline">Sr. Product Designer · Edison, NJ · 2nd generation</div>
         <div class="flairs">
-          <span class="flair host">Event Host</span>
+          <span class="flair mentor">🧭 Open to mentor</span>
           <span class="flair verified">✓ Verified</span>
-          <span class="flair">Joined 2024</span>
+          <span class="flair">9 YOE</span>
         </div>
       </div>
       <div class="ctas">
-        <button class="btn btn-primary">Message</button>
-        <button class="btn">Follow</button>
+        <button class="btn btn-primary">Request mentorship</button>
+        <button class="btn">Message</button>
         <button class="btn">⋯</button>
+      </div>
+    </div>
+
+    <div class="mentorship-block">
+      <div class="m-head">🧭 Mentorship · 94% match with you</div>
+      <div class="m-status">Open to mentor · 1 slot left this quarter</div>
+      <div class="m-detail">
+        "Happy to help designers moving from visual/graphic work into product, or early-career PDs figuring out how to scope ambiguity. 30 min every 2 weeks works well for me."
+      </div>
+      <div class="m-chips">
+        <span>🎯 Product design</span>
+        <span>💼 Career transitions</span>
+        <span>📁 Portfolio review</span>
+        <span>🏢 Big tech interview prep</span>
+        <span>🗣 EN, ML</span>
+      </div>
+      <div class="m-stats">
+        <span>🧑‍🏫 Mentored <b>8 people</b></span>
+        <span>⭐ <b>4.9/5</b> from 7 reviews</span>
+        <span>⏱ ~2 weeks response</span>
+      </div>
+      <div class="m-cta">
+        <button class="primary">Send mentorship request</button>
+        <button>See reviews (7)</button>
       </div>
     </div>
 
     <dl class="info-grid">
       <dt>Pronouns</dt><dd>she / her</dd>
-      <dt>Native region</dt><dd>Chennai, Tamil Nadu</dd>
-      <dt>Languages</dt><dd>English, Tamil, conversational Hindi</dd>
-      <dt>Profession</dt><dd>Musician & music teacher (Hindustani vocal)</dd>
-      <dt>Interests</dt><dd>Classical music · Poetry · Cooking · Teaching</dd>
+      <dt>Native region</dt><dd>Kochi, Kerala</dd>
+      <dt>Languages</dt><dd>English, Malayalam</dd>
+      <dt>Profession</dt><dd>Senior Product Designer @ a fintech</dd>
+      <dt>Interests</dt><dd>Design systems · Illustration · Weekend baking</dd>
       <dt>Chapters</dt><dd>Edison, NJ · NYC metro</dd>
       <dt>Visibility</dt><dd>Members only</dd>
     </dl>
@@ -206,24 +359,24 @@
     <div style="margin-top:var(--sp-4);">
       <div class="dim" style="font-size:var(--fs-11); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; margin-bottom:var(--sp-2);">Recent activity</div>
       <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0; border-bottom:1px solid var(--border);">
-        Posted <b style="color:var(--text)">"Hosting a gathering this Saturday"</b> in t/music · 2h
+        Answered <b style="color:var(--text)">"Going to steal this. Did you start with one dinner or jump to full week?"</b> · 5h
       </div>
       <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0; border-bottom:1px solid var(--border);">
-        Hosting <b style="color:var(--text)">Classical music evening</b> · Sat Apr 19
+        Completed mentorship with <b style="color:var(--text)">u/miren</b> · Left review 5⭐ · 1w
       </div>
       <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0;">
-        Commented on <b style="color:var(--text)">"Preserving our mother tongue with Gen Z"</b> · 1d
+        RSVP'd <b style="color:var(--text)">Young professionals mixer</b> · Sat Apr 19
       </div>
     </div>
 
     <div class="mutual-strip">
       <span class="stack">
         <span class="avatar avatar-sm c2">AM</span>
-        <span class="avatar avatar-sm c3">RS</span>
-        <span class="avatar avatar-sm c5">NM</span>
+        <span class="avatar avatar-sm c5">MK</span>
+        <span class="avatar avatar-sm c1">PI</span>
       </span>
-      <span><b style="color:var(--text)">14 mutual connections</b> including Roshni, Neha, and 12 others</span>
-      <a href="#" style="margin-left:auto; font-size:var(--fs-12);">View full profile →</a>
+      <span><b style="color:var(--text)">22 mutual connections</b> including Meera, Priya, and 20 others</span>
+      <a href="profile.html" style="margin-left:auto; font-size:var(--fs-12);">View full profile →</a>
     </div>
   </div>
 

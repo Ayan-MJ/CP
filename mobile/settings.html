@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .s-crumb {
+    padding: 10px var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .s-crumb b { color: var(--text); font-weight: 500; }
+
+  .s-hdr {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .s-hdr h2 { margin: 0 0 2px 0; font-size: var(--fs-18); font-weight: 700; letter-spacing: -0.01em; }
+  .s-hdr .sub { font-size: var(--fs-12); color: var(--text-muted); line-height: 1.4; }
+
+  .email-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--sp-2) var(--sp-3);
+    background: #f0fdf4;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-12);
+  }
+  .email-banner .em { font-weight: 500; color: var(--text); }
+  .email-banner .v { color: var(--success); font-weight: 500; }
+  .email-banner .change { margin-left: auto; color: var(--accent); font-weight: 500; }
+
+  .sect-label {
+    padding: var(--sp-3) var(--sp-3) 6px;
+    font-size: var(--fs-11);
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  .s-row {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .s-row:active { background: var(--bg-hover); }
+  .s-row .body { flex: 1; }
+  .s-row .label { font-size: var(--fs-14); font-weight: 500; margin-bottom: 2px; }
+  .s-row .desc { font-size: var(--fs-11); color: var(--text-muted); line-height: 1.35; }
+  .s-row .chev { color: var(--text-dim); }
+
+  .toggle {
+    position: relative;
+    width: 40px; height: 22px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    left: 2px; top: 2px;
+    width: 18px; height: 18px;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    transition: left 0.15s;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle.on::after { left: 20px; }
+
+  .nl {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: var(--sp-3);
+  }
+  .nl .icn {
+    width: 36px; height: 36px; border-radius: var(--radius);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .nl .icn.weekly { background: #dbeafe; color: #1e40af; }
+  .nl .icn.events { background: #fef3c7; color: #92400e; }
+  .nl .icn.jobs { background: #dcfce7; color: #166534; }
+  .nl .icn.culture { background: #fae8ff; color: #86198f; }
+  .nl .icn.elders { background: #ffe4e6; color: #9f1239; }
+  .nl .title { font-size: var(--fs-13); font-weight: 600; }
+  .nl .desc { font-size: var(--fs-11); color: var(--text-muted); line-height: 1.35; margin-top: 2px; margin-bottom: 8px; }
+  .nl .meta { font-size: 10px; color: var(--text-dim); margin-top: 6px; }
+  .nl .meta b { color: var(--text); font-weight: 500; }
+  .freq {
+    display: inline-flex;
+    gap: 2px;
+    background: var(--bg-sunken);
+    padding: 3px;
+    border-radius: var(--radius);
+  }
+  .freq button {
+    padding: 4px 10px;
+    font-size: var(--fs-11);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+  }
+  .freq button.active {
+    background: var(--bg-elev);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .archive-peek {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  .archive-peek .body { flex: 1; }
+  .archive-peek .t { font-size: var(--fs-13); font-weight: 600; }
+  .archive-peek .m { font-size: var(--fs-11); color: var(--text-muted); margin-top: 1px; }
+  .archive-peek .go {
+    font-size: var(--fs-12);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .danger { color: var(--danger); }
+
+  .section-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-14);
+    color: var(--text);
+  }
+  .section-links a .ico {
+    width: 22px; display: inline-flex; justify-content: center;
+  }
+  .section-links a .chev { margin-left: auto; color: var(--text-dim); }
+  .section-links a .bg-dot {
+    width: 6px; height: 6px; border-radius: var(--radius-pill);
+    background: var(--danger);
+    margin-left: auto;
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title">Email & Newsletters</div>
+  <div class="actions">
+    <button class="icon-btn">?</button>
+  </div>
+</header>
+
+<div class="s-crumb">
+  <span>Settings</span> <span>›</span> <b>Email & Newsletters</b>
+</div>
+
+<main class="mobile-body">
+
+  <div class="s-hdr">
+    <h2>Email & Newsletters</h2>
+    <div class="sub">What we send, how often, and to where. Unsubscribes are honored instantly.</div>
+  </div>
+
+  <div class="email-banner">
+    <span>📧</span>
+    <span class="em">priya.iyer@gmail.com</span>
+    <span class="v">✓</span>
+    <a href="#" class="change">Change</a>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">Use a separate email for newsletters</div>
+      <div class="desc">Send digests to a different inbox than security emails.</div>
+    </div>
+    <button class="btn btn-sm">+ Add</button>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">Send as plain text</div>
+      <div class="desc">Strip HTML styling. Friendly with screen readers & e-ink.</div>
+    </div>
+    <div class="toggle"></div>
+  </div>
+
+  <div class="sect-label">Newsletters</div>
+
+  <div class="nl">
+    <div class="icn weekly">📬</div>
+    <div>
+      <div class="title">The Weekly</div>
+      <div class="desc">Top posts, events, and a letter from a rotating mod. ~6-min read.</div>
+      <div class="freq">
+        <button class="active">Weekly</button>
+        <button>Biweekly</button>
+        <button>Off</button>
+      </div>
+      <div class="meta"><b>Subscribed</b> · 8.4k readers</div>
+    </div>
+  </div>
+
+  <div class="nl">
+    <div class="icn events">📅</div>
+    <div>
+      <div class="title">Events near you</div>
+      <div class="desc">Thursdays. Happenings in your chapter + 2-hr radius.</div>
+      <div class="freq">
+        <button class="active">Weekly</button>
+        <button>Monthly</button>
+        <button>Off</button>
+      </div>
+      <div class="meta"><b>Subscribed</b> · 5.1k readers</div>
+    </div>
+  </div>
+
+  <div class="nl">
+    <div class="icn jobs">💼</div>
+    <div>
+      <div class="title">Exchange digest</div>
+      <div class="desc">Jobs, referrals, marketplace — filtered to your location.</div>
+      <div class="freq">
+        <button>Daily</button>
+        <button class="active">Weekly</button>
+        <button>Off</button>
+      </div>
+      <div class="meta"><b>Subscribed</b> · 3.8k readers</div>
+    </div>
+  </div>
+
+  <div class="nl">
+    <div class="icn culture">🎭</div>
+    <div>
+      <div class="title">Culture & Language letter</div>
+      <div class="desc">Monthly long-form from a community member.</div>
+      <div class="freq">
+        <button class="active">Monthly</button>
+        <button>Off</button>
+      </div>
+      <div class="meta"><b>Subscribed</b> · 2.2k readers</div>
+    </div>
+  </div>
+
+  <div class="nl">
+    <div class="icn elders">🧓</div>
+    <div>
+      <div class="title">Elders' corner</div>
+      <div class="desc">Stories from 60+ members. Read-only — no replies.</div>
+      <div class="freq">
+        <button>Monthly</button>
+        <button class="active">Off</button>
+      </div>
+      <div class="meta">Not subscribed · 1.4k readers</div>
+    </div>
+  </div>
+
+  <a href="newsletters.html" class="archive-peek">
+    <span>📚</span>
+    <div class="body">
+      <div class="t">Newsletter archive</div>
+      <div class="m">All 142 past issues, searchable on the web.</div>
+    </div>
+    <span class="go">Browse →</span>
+  </a>
+
+  <div class="sect-label">Notification emails</div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">Replies to your posts</div>
+      <div class="desc">Real-time. Mentions always send.</div>
+    </div>
+    <div class="toggle on"></div>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">New mentorship requests</div>
+      <div class="desc">Within 15 min. Accept/decline from email.</div>
+    </div>
+    <div class="toggle on"></div>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">Messages from strangers</div>
+      <div class="desc">Bundled daily at 8am local.</div>
+    </div>
+    <div class="toggle on"></div>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">Event reminders</div>
+      <div class="desc">1 day and 1 hour before.</div>
+    </div>
+    <div class="toggle on"></div>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">RSVPs on events you host</div>
+      <div class="desc">Bundled once daily.</div>
+    </div>
+    <div class="toggle"></div>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">Product updates</div>
+      <div class="desc">Monthly at most.</div>
+    </div>
+    <div class="toggle on"></div>
+  </div>
+
+  <div class="sect-label">All settings</div>
+
+  <div class="section-links">
+    <a href="#"><span class="ico">👤</span> Profile <span class="chev">›</span></a>
+    <a href="#"><span class="ico">🔔</span> Notifications <span class="chev">›</span></a>
+    <a href="#"><span class="ico">🔒</span> Privacy & visibility <span class="chev">›</span></a>
+    <a href="#"><span class="ico">🚫</span> Blocked & muted <span class="chev">›</span></a>
+    <a href="#"><span class="ico">🧭</span> Mentorship settings <span class="bg-dot"></span><span class="chev">›</span></a>
+    <a href="#"><span class="ico">🎨</span> Appearance <span class="chev">›</span></a>
+    <a href="#"><span class="ico">🌐</span> Language <span class="chev">›</span></a>
+    <a href="#"><span class="ico">🔑</span> Security & login <span class="chev">›</span></a>
+    <a href="#"><span class="ico">💾</span> Data export <span class="chev">›</span></a>
+  </div>
+
+  <div class="sect-label">Take a break</div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label">📭 Pause all emails for 30 days</div>
+      <div class="desc">We'll hold everything except security alerts.</div>
+    </div>
+    <button class="btn btn-sm">Pause</button>
+  </div>
+
+  <div class="s-row">
+    <div class="body">
+      <div class="label danger">Unsubscribe from everything</div>
+      <div class="desc">Security emails still send. Nothing else.</div>
+    </div>
+    <button class="btn btn-sm" style="color: var(--danger); border-color: var(--danger);">All off</button>
+  </div>
+
+  <div style="padding: var(--sp-4) var(--sp-3); color: var(--text-dim); font-size: var(--fs-11); text-align: center;">
+    Signed in as Priya Iyer · v0.14.2
+  </div>
+
+</main>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html"><span class="ico">🔁</span>Exchange</a>
+</nav>
+
+</body>
+</html>

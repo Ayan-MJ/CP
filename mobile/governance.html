@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { background: var(--bg); }
+
+  .g-hero {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .g-hero h1 {
+    margin: 0 0 4px 0;
+    font-size: var(--fs-20);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .g-hero .lede { font-size: var(--fs-12); color: var(--text-muted); line-height: 1.5; }
+  .g-hero .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .g-hero .stat { text-align: center; }
+  .g-hero .stat b { display: block; font-size: var(--fs-15); font-weight: 700; letter-spacing: -0.005em; }
+  .g-hero .stat span { font-size: 10px; color: var(--text-muted); }
+
+  /* Voting weight strip */
+  .weight-strip {
+    background: linear-gradient(135deg, var(--accent-soft) 0%, #fef9c3 100%);
+    border-bottom: 1px solid #bfdbfe;
+    padding: 10px var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .weight-strip .big {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+  }
+  .weight-strip .body { flex: 1; font-size: 11px; color: var(--text); line-height: 1.4; }
+  .weight-strip .body b { color: var(--text); font-weight: 600; }
+  .weight-strip a { color: var(--accent); font-size: 11px; font-weight: 500; flex-shrink: 0; }
+
+  /* Filter chip row */
+  .filter-row {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 8px var(--sp-3);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-row .chip {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--text);
+    background: var(--bg);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .filter-row .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .filter-row .chip .c { font-size: 10px; opacity: 0.85; font-weight: 600; }
+  .filter-row .chip .dot { width: 6px; height: 6px; border-radius: var(--radius-pill); display: inline-block; }
+
+  /* Status tab row */
+  .tab-row {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    padding: 0 var(--sp-3);
+  }
+  .tab-row a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    font-size: var(--fs-13);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+  }
+  .tab-row a.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-row a .c { font-size: 10px; color: var(--text-dim); margin-left: 2px; }
+  .tab-row a.active .c { color: var(--accent); }
+
+  /* Proposal card */
+  .prop {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3);
+  }
+  .prop.featured {
+    border-left: 3px solid var(--accent);
+  }
+  .prop .meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .prop .type-chip {
+    padding: 2px 6px;
+    border-radius: var(--radius);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .prop .type-chip.election { background: #fff7ed; color: #c2410c; }
+  .prop .type-chip.rule { background: #fae8ff; color: #86198f; }
+  .prop .type-chip.chapter { background: #dbeafe; color: #1e40af; }
+  .prop .type-chip.budget { background: #dcfce7; color: #166534; }
+  .prop .type-chip.general { background: var(--bg-sunken); color: var(--text-muted); }
+
+  .prop .status-chip {
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    font-size: 9px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .prop .status-chip .d {
+    width: 5px; height: 5px; border-radius: var(--radius-pill);
+    display: inline-block;
+  }
+  .prop .status-chip.open { background: #dcfce7; color: #166534; }
+  .prop .status-chip.open .d { background: #16a34a; }
+  .prop .status-chip.closing { background: #fef3c7; color: #92400e; }
+  .prop .status-chip.closing .d { background: #d97706; }
+
+  .prop h2 {
+    margin: 0 0 6px 0;
+    font-size: var(--fs-14);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+  .prop h2 a { color: var(--text); }
+
+  .prop .by {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .prop .by a { color: var(--accent); }
+
+  .prop .summary {
+    font-size: var(--fs-12);
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .prop .summary b { font-weight: 600; }
+
+  .vote-grid {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+  .vote-bar {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    overflow: hidden;
+  }
+  .vote-bar.yes { background: #16a34a; }
+  .vote-bar.no { background: #dc2626; }
+  .vote-bar.abstain { background: #64748b; }
+
+  .quorum {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-top: 1px dashed var(--border);
+    margin-bottom: 8px;
+  }
+  .quorum .track {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    position: relative;
+  }
+  .quorum .fill { height: 100%; background: var(--success); border-radius: var(--radius-pill); }
+  .quorum .marker {
+    position: absolute;
+    top: -2px;
+    width: 2px;
+    height: 8px;
+    background: var(--text);
+  }
+  .quorum b { color: var(--text); font-family: var(--font-mono); }
+
+  /* Inline vote buttons */
+  .vote-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .vote-btns button {
+    padding: 9px 8px;
+    font-size: var(--fs-13);
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: var(--radius);
+  }
+  .vote-btns .yes { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .vote-btns .no { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .vote-btns .abstain { background: var(--bg); color: var(--text); border-color: var(--border); }
+
+  .my-vote-bar {
+    padding: 6px 10px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: var(--radius);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .my-vote-bar.pending {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .my-vote-bar a { color: inherit; text-decoration: underline; font-size: 10px; }
+
+  .foot-row {
+    display: flex;
+    gap: var(--sp-3);
+    font-size: 11px;
+    color: var(--text-muted);
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .foot-row a { color: var(--text-muted); }
+  .foot-row .spacer { flex: 1; }
+
+  /* Candidate grid */
+  .cand-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .cand-grid .cand {
+    padding: 6px 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+  }
+  .cand-grid .cand .avatar { margin: 0 auto 4px; }
+  .cand-grid .cand .n { font-size: 10px; font-weight: 600; line-height: 1.2; }
+  .cand-grid .cand .r { font-size: 9px; color: var(--text-muted); margin-top: 1px; }
+
+  /* CTA button group */
+  .new-prop-cta {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+  }
+  .new-prop-cta .btn { flex: 1; }
+
+  /* Recently decided */
+  .past-list {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .past-list .h3 {
+    padding: var(--sp-3) var(--sp-3) 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+  }
+  .past-row {
+    display: flex;
+    gap: 10px;
+    padding: 10px var(--sp-3);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-12);
+  }
+  .past-row .result {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    height: 16px;
+    align-self: flex-start;
+  }
+  .past-row .result.passed { background: #dcfce7; color: #166534; }
+  .past-row .result.failed { background: #fee2e2; color: #991b1b; }
+  .past-row .body { flex: 1; line-height: 1.4; }
+  .past-row .body .t { color: var(--text); font-weight: 500; font-size: var(--fs-12); }
+  .past-row .body .t a { color: var(--text); }
+  .past-row .body .w { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+
+  .how-it-works {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .how-it-works h3 {
+    margin: 0 0 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+  }
+  .how-it-works ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .how-it-works a {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title">Governance</div>
+  <div class="actions">
+    <button class="icon-btn">🔔</button>
+    <button class="icon-btn">＋</button>
+  </div>
+</header>
+
+<main class="mobile-body">
+
+  <div class="g-hero">
+    <h1>Proposals & votes</h1>
+    <div class="lede">How we make decisions together. <span class="tier-badge verified" style="font-size: 9px;">🪪 Verified</span>+ can vote. See <a href="rules.html#s7" style="color: var(--accent);">CoC §7</a> for the full process.</div>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>open</span></div>
+      <div class="stat"><b>84</b><span>archive</span></div>
+      <div class="stat"><b>1.2k</b><span>voters</span></div>
+      <div class="stat"><b>42%</b><span>turnout</span></div>
+    </div>
+  </div>
+
+  <div class="weight-strip">
+    <div class="big">1.0×</div>
+    <div class="body">
+      <b>Your weight</b> — you're <span class="tier-badge trusted" style="font-size: 9px;">🟣 Trusted</span>. Can propose, co-sponsor, vote on all types.
+    </div>
+    <a href="#">Why?</a>
+  </div>
+
+  <div class="filter-row">
+    <div class="chip active">📜 All <span class="c">7</span></div>
+    <div class="chip"><span class="dot" style="background:#c2410c;"></span>Election <span class="c">1</span></div>
+    <div class="chip"><span class="dot" style="background:#86198f;"></span>Rule <span class="c">3</span></div>
+    <div class="chip"><span class="dot" style="background:#1e40af;"></span>Chapter <span class="c">1</span></div>
+    <div class="chip"><span class="dot" style="background:#166534;"></span>Budget <span class="c">1</span></div>
+    <div class="chip"><span class="dot" style="background:var(--text-dim);"></span>General <span class="c">1</span></div>
+  </div>
+
+  <div class="tab-row">
+    <a href="#" class="active">Open <span class="c">7</span></a>
+    <a href="#">Passed <span class="c">62</span></a>
+    <a href="#">Failed <span class="c">22</span></a>
+    <a href="#">Mine <span class="c">2</span></a>
+  </div>
+
+  <!-- P1: Featured rule change, closing soon -->
+  <div class="prop featured">
+    <div class="meta">
+      <span class="type-chip rule">Rule change</span>
+      <span class="status-chip closing"><span class="d"></span> 18h left</span>
+      <span>#087</span>
+    </div>
+    <h2><a href="#">Require mentor-seeker match confirmation before first 1-on-1 DM</a></h2>
+    <div class="by">
+      <span class="avatar avatar-sm c1">MP</span>
+      <a href="#">u/meera</a>
+      <span class="tier-badge trusted" style="font-size: 9px;">🟣 Trusted</span>
+      · +3 co-sponsors
+    </div>
+    <div class="summary">
+      <b>Problem:</b> reports of inappropriate first-DMs from matched mentors. <b>Proposal:</b> scripted scope confirmation (topic, cadence, duration) before DM unlocks. Under 30s.
+    </div>
+
+    <div class="vote-grid">
+      <div class="vote-bar yes" style="flex: 71;">71%</div>
+      <div class="vote-bar no" style="flex: 21;">21%</div>
+      <div class="vote-bar abstain" style="flex: 8;">8%</div>
+    </div>
+
+    <div class="quorum">
+      <span>Quorum</span>
+      <div class="track">
+        <div class="fill" style="width: 100%;"></div>
+        <div class="marker" style="left: 16.6%;"></div>
+      </div>
+      <b>1,191</b> / 200
+    </div>
+
+    <div class="vote-btns">
+      <button class="yes">✓ Yes</button>
+      <button class="no">✕ No</button>
+      <button class="abstain">Abstain</button>
+    </div>
+
+    <div class="foot-row">
+      <a href="#">💬 142 comments</a>
+      <a href="#">📄 Full text</a>
+      <span class="spacer"></span>
+      <a href="#">⭐</a>
+      <a href="#">↗</a>
+    </div>
+  </div>
+
+  <!-- P2: Mod election -->
+  <div class="prop">
+    <div class="meta">
+      <span class="type-chip election">Mod election</span>
+      <span class="status-chip open"><span class="d"></span> 5d left</span>
+      <span>#086</span>
+    </div>
+    <h2><a href="#">Elect 2 new mods for 2026 — 4 candidates</a></h2>
+    <div class="by">
+      <span class="avatar avatar-sm c3">AK</span>
+      <a href="#">Anita K.</a>
+      <span class="tier-badge mod" style="font-size: 9px;">🛡 Mod</span>
+      · auto-sponsored
+    </div>
+    <div class="summary">
+      Two seats. Rank these 4 — instant-runoff. Tap any candidate for Q&A.
+    </div>
+
+    <div class="cand-grid">
+      <div class="cand">
+        <span class="avatar c4">KP</span>
+        <div class="n">Kavya P.</div>
+        <div class="r">Culture</div>
+      </div>
+      <div class="cand">
+        <span class="avatar c6">SG</span>
+        <div class="n">Sanjay G.</div>
+        <div class="r">Finance</div>
+      </div>
+      <div class="cand">
+        <span class="avatar c2">RS</span>
+        <div class="n">Ravi S.</div>
+        <div class="r">Chapters</div>
+      </div>
+      <div class="cand">
+        <span class="avatar c1">TM</span>
+        <div class="n">Tanya M.</div>
+        <div class="r">Mod exp.</div>
+      </div>
+    </div>
+
+    <div class="quorum">
+      <span>Ballots</span>
+      <div class="track">
+        <div class="fill" style="width: 63%;"></div>
+        <div class="marker" style="left: 16.6%;"></div>
+      </div>
+      <b>783</b> / 1,200
+    </div>
+
+    <div class="my-vote-bar pending">
+      <span>🗳 Rank your ballot</span>
+      <a href="#">Start →</a>
+    </div>
+
+    <div class="foot-row">
+      <a href="#">💬 89 Q&A</a>
+      <a href="#">👁 Turnout</a>
+      <span class="spacer"></span>
+      <a href="#">Remind me</a>
+    </div>
+  </div>
+
+  <!-- P3: Chapter (voted already) -->
+  <div class="prop">
+    <div class="meta">
+      <span class="type-chip chapter">New chapter</span>
+      <span class="status-chip open"><span class="d"></span> 3d left</span>
+      <span>#085</span>
+    </div>
+    <h2><a href="#">Approve "Boston / Cambridge" as an official chapter</a></h2>
+    <div class="by">
+      <span class="avatar avatar-sm c5">DP</span>
+      <a href="#">Dipika P.</a>
+      <span class="tier-badge trusted" style="font-size: 9px;">🟣 Trusted</span>
+    </div>
+    <div class="summary">
+      62 members list Boston/Cambridge. Make it official, Dipika as 6-month interim lead. No budget ask.
+    </div>
+
+    <div class="vote-grid">
+      <div class="vote-bar yes" style="flex: 82;">82%</div>
+      <div class="vote-bar no" style="flex: 9;">9%</div>
+      <div class="vote-bar abstain" style="flex: 9;">9%</div>
+    </div>
+
+    <div class="quorum">
+      <span>Quorum</span>
+      <div class="track">
+        <div class="fill" style="width: 100%;"></div>
+        <div class="marker" style="left: 16.6%;"></div>
+      </div>
+      <b>502</b> / 200 ✓
+    </div>
+
+    <div class="my-vote-bar">
+      <span>✓ You voted Yes · 3 days ago</span>
+      <a href="#">Change</a>
+    </div>
+
+    <div class="foot-row">
+      <a href="#">💬 34 comments</a>
+      <a href="#">📍 See members</a>
+    </div>
+  </div>
+
+  <!-- P4: Budget -->
+  <div class="prop">
+    <div class="meta">
+      <span class="type-chip budget">Budget</span>
+      <span class="status-chip open"><span class="d"></span> 5d left</span>
+      <span>#084</span>
+    </div>
+    <h2><a href="#">Allocate $4,200 from community fund → Diwali event insurance</a></h2>
+    <div class="by">
+      <span class="avatar avatar-sm c2">NS</span>
+      <a href="#">Nikhil S.</a>
+      <span class="tier-badge mod" style="font-size: 9px;">🛡 Mod</span>
+    </div>
+    <div class="summary">
+      14 chapters planning Diwali events (Oct–Nov). Pool buys insurance cheaper than per-chapter. Fund balance after: $11,800. <a href="#" style="color: var(--accent);">Ledger →</a>
+    </div>
+
+    <div class="vote-grid">
+      <div class="vote-bar yes" style="flex: 58;">58%</div>
+      <div class="vote-bar no" style="flex: 32;">32%</div>
+      <div class="vote-bar abstain" style="flex: 10;">10%</div>
+    </div>
+
+    <div class="quorum">
+      <span>Quorum</span>
+      <div class="track">
+        <div class="fill" style="width: 94%;"></div>
+        <div class="marker" style="left: 16.6%;"></div>
+      </div>
+      <b>376</b> / 200 ✓
+    </div>
+
+    <div class="vote-btns">
+      <button class="yes">✓ Yes</button>
+      <button class="no">✕ No</button>
+      <button class="abstain">Abstain</button>
+    </div>
+
+    <div class="foot-row">
+      <a href="#">💬 76 — active debate</a>
+      <a href="#">📊 Ledger</a>
+    </div>
+  </div>
+
+  <!-- P5: Rule change in sponsor phase -->
+  <div class="prop">
+    <div class="meta">
+      <span class="type-chip rule">Rule change</span>
+      <span class="status-chip open"><span class="d"></span> Sponsor: 2d</span>
+      <span>#083</span>
+    </div>
+    <h2><a href="#">Add "declare AI assistance on long-form posts" to CoC §4</a></h2>
+    <div class="by">
+      <span class="avatar avatar-sm c4">AM</span>
+      <a href="#">Arjun M.</a>
+      · ⚠ needs 1 more co-sponsor
+    </div>
+    <div class="summary" style="margin-bottom: 8px;">
+      Any post &gt; 500 words using an LLM must include an "AI-assisted" label. Extends the v3.2 rule with specifics. <a href="#" style="color: var(--accent);">Redline →</a>
+    </div>
+    <div class="foot-row" style="border-top: 0; padding-top: 0;">
+      <span style="color: var(--text-muted);">✍ 2 / 3 co-sponsors</span>
+      <span class="spacer"></span>
+      <a href="#" style="color: var(--accent); font-weight: 600;">Co-sponsor →</a>
+    </div>
+  </div>
+
+  <div style="text-align: center; padding: var(--sp-3); background: var(--bg-elev); border-bottom: 1px solid var(--border);">
+    <a href="#" style="color: var(--accent); font-size: var(--fs-13); font-weight: 500;">Show 2 more open proposals →</a>
+  </div>
+
+  <!-- New proposal CTA -->
+  <div class="new-prop-cta">
+    <button class="btn btn-primary">＋ New proposal</button>
+    <button class="btn">Co-sponsor</button>
+  </div>
+
+  <!-- Recently decided -->
+  <div class="past-list">
+    <div class="h3">Recently decided</div>
+    <div class="past-row">
+      <span class="result passed">passed</span>
+      <div class="body">
+        <div class="t"><a href="#">Plain-text email option in newsletter</a></div>
+        <div class="w">88% yes · Apr 7 · #082</div>
+      </div>
+    </div>
+    <div class="past-row">
+      <span class="result passed">passed</span>
+      <div class="body">
+        <div class="t"><a href="#">Lower Exchange posting threshold (45d → 30d)</a></div>
+        <div class="w">62% yes · Mar 29 · #081</div>
+      </div>
+    </div>
+    <div class="past-row">
+      <span class="result failed">failed</span>
+      <div class="body">
+        <div class="t"><a href="#">Allow sponsored posts from member-owned businesses</a></div>
+        <div class="w">34% yes · Mar 18 · #080 — close vote</div>
+      </div>
+    </div>
+    <div class="past-row">
+      <span class="result passed">passed</span>
+      <div class="body">
+        <div class="t"><a href="#">Require mod actions log to be public</a></div>
+        <div class="w">94% yes · Mar 2 · #079</div>
+      </div>
+    </div>
+    <div class="past-row">
+      <span class="result failed">failed</span>
+      <div class="body">
+        <div class="t"><a href="#">Cap chapter size at 500 members</a></div>
+        <div class="w">12% yes · Feb 22 · #078</div>
+      </div>
+    </div>
+    <div style="text-align: center; padding: 12px; border-top: 1px solid var(--border);">
+      <a href="#" style="color: var(--accent); font-size: 11px; font-weight: 500;">Full archive (84) →</a>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="how-it-works">
+    <h3>How governance works</h3>
+    <ol>
+      <li>A <b>Trusted+</b> member drafts a proposal.</li>
+      <li>3 co-sponsors → reaches the ballot.</li>
+      <li>7-day vote, 200+ voters required.</li>
+      <li>Simple majority → passes.</li>
+      <li>Mods implement within 14 days.</li>
+    </ol>
+    <a href="rules.html#s7">Full process in CoC §7 →</a>
+  </div>
+
+  <div style="padding: var(--sp-4) var(--sp-3); font-size: 10px; color: var(--text-dim); text-align: center; line-height: 1.6;">
+    2 open proposals need your vote — we'll nudge you 24h before each closes.
+  </div>
+
+</main>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html"><span class="ico">🔁</span>Exchange</a>
+</nav>
+
+</body>
+</html>

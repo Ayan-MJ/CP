@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Code of Conduct — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .rules-shell {
+    display: grid;
+    grid-template-columns: 240px 1fr 280px;
+    gap: var(--sp-4);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+
+  .toc {
+    position: sticky;
+    top: calc(var(--nav-h-desktop) + var(--sp-4));
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .toc h3 {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 var(--sp-2) 0;
+    padding: 0 var(--sp-2);
+  }
+  .toc a {
+    display: flex;
+    gap: 8px;
+    padding: 6px var(--sp-2);
+    font-size: var(--fs-13);
+    color: var(--text);
+    border-radius: var(--radius);
+    line-height: 1.3;
+  }
+  .toc a:hover { background: var(--bg-hover); text-decoration: none; }
+  .toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .toc a .num { color: var(--text-dim); font-weight: 500; width: 18px; flex-shrink: 0; }
+  .toc a.active .num { color: var(--accent); }
+
+  .rules-main {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .rules-hero {
+    padding: var(--sp-4);
+    border-bottom: 1px solid var(--border);
+  }
+  .rules-hero .crumb { font-size: var(--fs-12); color: var(--text-muted); margin-bottom: 8px; }
+  .rules-hero h1 {
+    margin: 0 0 6px 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .rules-hero .lede {
+    font-size: var(--fs-15);
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 640px;
+  }
+  .rules-hero .meta {
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: var(--sp-3);
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .rules-hero .meta b { color: var(--text); font-weight: 600; }
+  .rules-hero .version {
+    padding: 2px 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: var(--fs-11);
+  }
+
+  .rules-intro {
+    background: #f0fdf4;
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--fs-13);
+    color: #14532d;
+    line-height: 1.6;
+  }
+  .rules-intro b { color: #14532d; font-weight: 600; }
+
+  .section {
+    padding: var(--sp-4);
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: 0; }
+  .section .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-3);
+  }
+  .section .section-head .n {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-dim);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .section .section-head h2 {
+    margin: 0;
+    font-size: var(--fs-20);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section .section-head .subt {
+    margin-top: 4px;
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .section .rule-body { font-size: var(--fs-14); line-height: 1.6; color: var(--text); }
+  .section .rule-body p { margin: 0 0 12px 0; }
+  .section .rule-body ul { margin: 0 0 12px 0; padding-left: 22px; }
+  .section .rule-body li { margin-bottom: 6px; line-height: 1.55; }
+  .section .rule-body b { font-weight: 600; }
+
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+    margin: var(--sp-3) 0;
+  }
+  .do-dont .col {
+    padding: var(--sp-3);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .do-dont .col.do { background: #f0fdf4; border-color: #bbf7d0; }
+  .do-dont .col.dont { background: #fef2f2; border-color: #fecaca; }
+  .do-dont .col h4 {
+    margin: 0 0 8px 0;
+    font-size: var(--fs-12);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .do-dont .col.do h4 { color: #14532d; }
+  .do-dont .col.dont h4 { color: #7f1d1d; }
+  .do-dont .col ul { margin: 0; padding-left: 18px; font-size: var(--fs-13); line-height: 1.5; }
+  .do-dont .col li { margin-bottom: 4px; }
+
+  .callout {
+    background: var(--bg-sunken);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    margin: var(--sp-3) 0;
+    font-size: var(--fs-13);
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .callout b { color: var(--text); font-weight: 600; }
+
+  .escalation-grid {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: var(--sp-3);
+    font-size: var(--fs-13);
+  }
+  .escalation-grid > div {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+  .escalation-grid > div:nth-last-child(-n+3) { border-bottom: 0; }
+  .escalation-grid .head {
+    background: var(--bg-sunken);
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+  }
+  .escalation-grid .stage {
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+  }
+
+  .rules-footer {
+    padding: var(--sp-4);
+    background: var(--bg-sunken);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+  .rules-footer .body h3 { margin: 0 0 4px 0; font-size: var(--fs-16); font-weight: 700; letter-spacing: -0.005em; }
+  .rules-footer .body p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); line-height: 1.5; max-width: 440px; }
+  .rules-footer .btn-group { margin-left: auto; display: flex; gap: 8px; flex-shrink: 0; }
+
+  /* Right rail */
+  .rules-right {
+    position: sticky;
+    top: calc(var(--nav-h-desktop) + var(--sp-4));
+  }
+  .rail-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+  .rail-card h3 {
+    font-size: var(--fs-12);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 var(--sp-2) 0;
+  }
+  .rail-card .change {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: var(--fs-12);
+  }
+  .rail-card .change:last-child { border-bottom: 0; }
+  .rail-card .change .when { color: var(--text-dim); font-size: var(--fs-11); }
+  .rail-card .change .what { color: var(--text); margin-top: 2px; line-height: 1.4; }
+  .rail-card .change .what a { color: var(--accent); }
+  .rail-card.cta { background: var(--accent-soft); border-color: #bfdbfe; }
+  .rail-card.cta h3 { color: var(--accent); }
+  .rail-card.cta p { font-size: var(--fs-13); color: var(--text); line-height: 1.5; margin: 0 0 var(--sp-2) 0; }
+
+  .contact-list { font-size: var(--fs-13); line-height: 1.7; }
+  .contact-list .row { display: flex; gap: 8px; align-items: center; }
+  .contact-list .row .ic { width: 18px; text-align: center; }
+  .contact-list .row a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="discuss.html">Discuss</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="rules-shell">
+
+  <!-- TOC -->
+  <aside class="toc">
+    <h3>Sections</h3>
+    <a href="#s1" class="active"><span class="num">1.</span>Respect & dignity</a>
+    <a href="#s2"><span class="num">2.</span>Safety & privacy</a>
+    <a href="#s3"><span class="num">3.</span>Cultural sensitivity</a>
+    <a href="#s4"><span class="num">4.</span>Content boundaries</a>
+    <a href="#s5"><span class="num">5.</span>Commerce in Exchange</a>
+    <a href="#s6"><span class="num">6.</span>Mod escalation</a>
+    <a href="#s7"><span class="num">7.</span>Changes to the code</a>
+    <hr class="hr">
+    <a href="governance.html" style="color: var(--accent); font-weight: 500; font-size: var(--fs-12);">→ Propose a rule change</a>
+    <a href="#" style="color: var(--text-muted); font-size: var(--fs-12);">⬇ Download as PDF</a>
+    <a href="#" style="color: var(--text-muted); font-size: var(--fs-12);">📜 View history</a>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="rules-main">
+
+    <div class="rules-hero">
+      <div class="crumb"><a href="feed.html">Home</a> › <b>Code of Conduct</b></div>
+      <h1>Code of Conduct</h1>
+      <div class="lede">The rules we agree to when we join. Short enough to read in 5 minutes. Every member accepts these at signup; mods enforce them on everyone equally.</div>
+      <div class="meta">
+        <span class="version">v3.2</span>
+        <span>Last updated: <b>Feb 14, 2026</b></span>
+        <span>Ratified by: <b>Community vote 2024-11</b></span>
+        <span>In effect for: <b>3 years, 1 month</b></span>
+        <span>Reading time: <b>~5 min</b></span>
+      </div>
+    </div>
+
+    <div class="rules-intro">
+      <b>Why we have these:</b> this community exists for the South Asian diaspora — across languages, religions, regions, classes, and generations. That breadth only works if everyone is safe, heard, and treated with dignity. These seven sections are the floor, not the ceiling. Treat each other better than the rules require.
+    </div>
+
+    <!-- S1 -->
+    <section class="section" id="s1">
+      <div class="section-head">
+        <span class="n">01</span>
+        <div>
+          <h2>Respect & dignity</h2>
+          <div class="subt">Disagree vigorously, attack ideas — never the person.</div>
+        </div>
+      </div>
+      <div class="rule-body">
+        <p>The number-one rule. You can disagree with anyone here — strongly, repeatedly, in public. What you cannot do is demean, dehumanize, or threaten them.</p>
+        <ul>
+          <li><b>No slurs, no harassment, no targeted hate.</b> Includes caste, religion, region, language, sexuality, gender, body, ability, immigration status.</li>
+          <li><b>No pile-ons.</b> If someone's already been corrected, don't add your voice to the dogpile. Mods will thank you for your restraint, not your heroism.</li>
+          <li><b>No outing.</b> Don't reveal someone's sexuality, HIV status, caste, mental health, or immigration status without their consent — even when you think it's relevant.</li>
+          <li><b>No deadnaming.</b> Use the name and pronouns someone uses here.</li>
+        </ul>
+        <div class="callout">
+          <b>Good faith clause:</b> if you're not sure whether something crosses the line, assume the person on the other end is someone you'd want to keep in the community. Pause, rephrase, or DM a mod before posting.
+        </div>
+      </div>
+    </section>
+
+    <!-- S2 -->
+    <section class="section" id="s2">
+      <div class="section-head">
+        <span class="n">02</span>
+        <div>
+          <h2>Safety & privacy</h2>
+          <div class="subt">Our members' visas, jobs, marriages, and families are on the line. Act like it.</div>
+        </div>
+      </div>
+      <div class="rule-body">
+        <p>This community talks about things that can get people deported, fired, disowned, or divorced. Screenshots travel. Once it's out, it's out.</p>
+        <div class="do-dont">
+          <div class="col do">
+            <h4>✓ Do</h4>
+            <ul>
+              <li>Ask before quoting someone outside the community</li>
+              <li>Use the "connections only" privacy tier for sensitive asks</li>
+              <li>Report DMs that feel off — mods won't require proof</li>
+              <li>Verify asks for money through a second channel</li>
+            </ul>
+          </div>
+          <div class="col dont">
+            <h4>✕ Don't</h4>
+            <ul>
+              <li>Screenshot private posts into Twitter/WhatsApp</li>
+              <li>Share someone's visa status, employer, or salary without consent</li>
+              <li>DM minors (under 18). Period.</li>
+              <li>Collect emails, phone numbers, or PII via polls or forms</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 -->
+    <section class="section" id="s3">
+      <div class="section-head">
+        <span class="n">03</span>
+        <div>
+          <h2>Cultural sensitivity</h2>
+          <div class="subt">The diaspora isn't a monolith. Neither are we.</div>
+        </div>
+      </div>
+      <div class="rule-body">
+        <p>Members here come from 30+ linguistic communities, four major religions, and families that haven't spoken in 400 years. Disagreement about history, food, language, and religion is expected — and welcome. What isn't welcome:</p>
+        <ul>
+          <li><b>No proselytizing.</b> Share your faith and practice; don't evangelize or convert.</li>
+          <li><b>No caste triumphalism.</b> Pride in heritage ≠ ranking other communities beneath yours.</li>
+          <li><b>No regional chauvinism.</b> "Your Hindi/Tamil/Bengali is wrong" is not a contribution.</li>
+          <li><b>Translate when you can.</b> Posts in mother tongues are great — short English gloss helps others join.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- S4 -->
+    <section class="section" id="s4">
+      <div class="section-head">
+        <span class="n">04</span>
+        <div>
+          <h2>Content boundaries</h2>
+          <div class="subt">What you can and can't post.</div>
+        </div>
+      </div>
+      <div class="rule-body">
+        <ul>
+          <li><b>No NSFW.</b> This isn't the venue. Not in posts, not in avatars, not in DMs to strangers.</li>
+          <li><b>No AI-generated slop as original content.</b> If you used an LLM to draft a post, that's fine — label it. Don't pass generated content as your own story.</li>
+          <li><b>No astroturfing.</b> Don't create alt accounts to upvote yourself or a business.</li>
+          <li><b>Political takes are welcome, campaigns are not.</b> You can discuss politics; you cannot use the platform to drive donations, canvass, or recruit volunteers.</li>
+          <li><b>Original reporting requires verification.</b> If you witnessed something newsworthy, flag it for a mod before posting as fact.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- S5 -->
+    <section class="section" id="s5">
+      <div class="section-head">
+        <span class="n">05</span>
+        <div>
+          <h2>Commerce in Exchange</h2>
+          <div class="subt">Jobs, referrals, marketplace — how money moves here.</div>
+        </div>
+      </div>
+      <div class="rule-body">
+        <ul>
+          <li><b>Posting in Exchange requires <span class="tier-badge contributor"><span class="ic">🔵</span>Contributor</span> tier or higher.</b> This is gating, not paywalling.</li>
+          <li><b>Declare referral fees.</b> If you'll earn money from someone taking a job or product you post, say so.</li>
+          <li><b>No MLMs. No crypto pumping. No "guaranteed returns."</b> Instant ban, no appeal.</li>
+          <li><b>No discrimination in job posts.</b> "Only Indians" / "only Hindus" / "only Tamil-speaking" in public listings = removed. You can be specific in your DMs.</li>
+          <li><b>Platform takes no cut.</b> Private transactions are between buyer and seller; we don't mediate disputes, we just ban bad actors.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- S6 -->
+    <section class="section" id="s6">
+      <div class="section-head">
+        <span class="n">06</span>
+        <div>
+          <h2>Mod escalation</h2>
+          <div class="subt">How we enforce. Every action is logged and reviewable.</div>
+        </div>
+      </div>
+      <div class="rule-body">
+        <p>Mods act on <b>behavior</b>, not <b>opinion</b>. Every enforcement action is logged in the public <a href="mod.html" style="color: var(--accent);">mod actions log</a> with the reason.</p>
+        <div class="escalation-grid">
+          <div class="head">Stage</div>
+          <div class="head">Trigger</div>
+          <div class="head">Action</div>
+
+          <div class="stage">1</div>
+          <div>First violation, ambiguous</div>
+          <div>Private note from a mod. No record.</div>
+
+          <div class="stage">2</div>
+          <div>Clear violation, or repeat</div>
+          <div>Warning + post removed. 7-day cool-off on posting.</div>
+
+          <div class="stage">3</div>
+          <div>Severe or 3+ warnings</div>
+          <div>30-day suspension. Tier downgrade to Verified.</div>
+
+          <div class="stage">4</div>
+          <div>Harassment, doxxing, threats, CSAM</div>
+          <div>Immediate permanent ban. Law enforcement where required.</div>
+        </div>
+        <p style="margin-top: var(--sp-3);"><b>Appeals:</b> every ban and suspension can be appealed once, within 30 days, via <a href="#" style="color: var(--accent);">/appeals</a>. A second, uninvolved mod reviews. Their decision is final.</p>
+      </div>
+    </section>
+
+    <!-- S7 -->
+    <section class="section" id="s7">
+      <div class="section-head">
+        <span class="n">07</span>
+        <div>
+          <h2>Changes to the code</h2>
+          <div class="subt">You can change these rules. Here's how.</div>
+        </div>
+      </div>
+      <div class="rule-body">
+        <p>This document isn't stone. It's the best we have so far, and it will be wrong sometimes. If a rule feels unfair or is missing something, here are your options:</p>
+        <ul>
+          <li><b>Propose a change</b> → open a governance proposal at <a href="governance.html" style="color: var(--accent);">/governance</a>. Needs 3 co-sponsors at <span class="tier-badge trusted">🟣 Trusted</span>+ to reach a vote.</li>
+          <li><b>Ratification</b> → simple majority of votes, minimum 200 voters, open for 7 days. Mods don't vote on rules about mods.</li>
+          <li><b>Emergency changes</b> → mods can push a temporary patch (max 30 days) if there's an active harm. Must be ratified or expire.</li>
+          <li><b>Archive</b> → every past version of this code lives at <a href="#" style="color: var(--accent);">/rules/history</a>, with the vote that ratified it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="rules-footer">
+      <div class="body">
+        <h3>Disagree with a rule? Good.</h3>
+        <p>Debate is the point. Open a proposal in governance — we'd rather argue in the open than watch a rule slowly lose legitimacy.</p>
+      </div>
+      <div class="btn-group">
+        <a href="mod.html" class="btn">Message mods</a>
+        <a href="governance.html" class="btn btn-primary">Propose a change →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT RAIL -->
+  <aside class="rules-right">
+
+    <div class="rail-card cta">
+      <h3>📜 Reading this for the first time?</h3>
+      <p>If you just joined via an invite, you've already accepted these. If you're browsing before applying, start here.</p>
+      <a href="onboard.html" class="btn btn-primary btn-sm" style="width:100%;">Apply to join →</a>
+    </div>
+
+    <div class="rail-card">
+      <h3>Recent changes</h3>
+      <div class="change">
+        <div class="when">v3.2 · Feb 14, 2026</div>
+        <div class="what">Added AI-generated content rule (§4). <a href="#">See proposal</a></div>
+      </div>
+      <div class="change">
+        <div class="when">v3.1 · Oct 3, 2025</div>
+        <div class="what">Clarified commerce tier gating (§5). <a href="#">See proposal</a></div>
+      </div>
+      <div class="change">
+        <div class="when">v3.0 · Jun 18, 2025</div>
+        <div class="what">Major rewrite — split safety and cultural sensitivity. <a href="#">See proposal</a></div>
+      </div>
+      <div class="change">
+        <div class="when">v2.4 · Feb 22, 2025</div>
+        <div class="what">Added §6 escalation ladder. <a href="#">See proposal</a></div>
+      </div>
+    </div>
+
+    <div class="rail-card">
+      <h3>Contact a mod</h3>
+      <div class="contact-list">
+        <div class="row"><span class="ic">🚨</span> <b>Immediate safety</b></div>
+        <div class="row" style="font-size: var(--fs-11); color: var(--text-muted); margin-left: 24px; line-height: 1.4; padding-bottom: 4px;">Harassment, doxxing, threats — reply&lt;1hr, 24/7.</div>
+        <div class="row" style="margin-left: 24px;"><a href="#">→ Emergency mod mail</a></div>
+        <div class="row" style="margin-top: 8px;"><span class="ic">⚠</span> Report a post</div>
+        <div class="row" style="margin-left: 24px;"><a href="#">→ From any post's ⚠ button</a></div>
+        <div class="row" style="margin-top: 8px;"><span class="ic">💬</span> General mod mail</div>
+        <div class="row" style="margin-left: 24px;"><a href="mod.html">→ Open thread</a></div>
+        <div class="row" style="margin-top: 8px;"><span class="ic">📮</span> Appeal a ban</div>
+        <div class="row" style="margin-left: 24px;"><a href="#">→ /appeals</a></div>
+      </div>
+    </div>
+
+    <div class="rail-card">
+      <h3>Mods on duty</h3>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+        <span class="avatar avatar-sm c3" title="Anita K.">AK</span>
+        <span class="avatar avatar-sm c5" title="Neha M.">NM</span>
+        <span class="avatar avatar-sm c1" title="Meera P.">MP</span>
+        <span class="avatar avatar-sm c2" title="Arjun R.">AR</span>
+        <span class="avatar avatar-sm c4" title="Kavya P.">KP</span>
+      </div>
+      <div style="font-size: var(--fs-12); color: var(--text-muted); line-height: 1.5;">
+        5 mods online now · avg response <b style="color: var(--text);">22 min</b> during US/EU hours.
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+</body>
+</html>

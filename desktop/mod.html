@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mod Dashboard — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { background: var(--bg); }
+
+  /* Mod-mode banner */
+  .mod-banner {
+    background: #c2410c;
+    color: #fff;
+    padding: 8px var(--sp-4);
+    font-size: var(--fs-12);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .mod-banner .dot {
+    width: 8px; height: 8px;
+    border-radius: var(--radius-pill);
+    background: #fef3c7;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .mod-banner b { font-weight: 700; }
+  .mod-banner a { color: #fef3c7; text-decoration: underline; margin-left: auto; font-size: 11px; }
+
+  .mod-shell {
+    display: grid;
+    grid-template-columns: 240px 1fr 300px;
+    gap: var(--sp-4);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+
+  /* Left — nav + queues */
+  .m-side {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    position: sticky;
+    top: calc(var(--nav-h-desktop) + var(--sp-4));
+  }
+  .m-side h3 {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    padding: 0 var(--sp-2);
+  }
+  .m-side .section { margin-bottom: var(--sp-3); }
+  .m-side a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px var(--sp-2);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    color: var(--text);
+    margin-bottom: 1px;
+  }
+  .m-side a:hover { background: var(--bg-hover); text-decoration: none; }
+  .m-side a.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .m-side a .ico { width: 16px; }
+  .m-side a .c {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--bg-sunken);
+    color: var(--text-muted);
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+  }
+  .m-side a.urgent .c { background: #fee2e2; color: #991b1b; }
+  .m-side a.active .c { background: var(--accent); color: #fff; }
+
+  /* Main */
+  .m-main { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+  /* Top stats strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-3);
+  }
+  .stat-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .stat-card .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .stat-card .val {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-family: var(--font-mono);
+    line-height: 1.05;
+  }
+  .stat-card .val.urgent { color: #dc2626; }
+  .stat-card .trend {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .stat-card .trend.good { color: #16a34a; }
+  .stat-card .trend.bad { color: #dc2626; }
+
+  /* Tabs */
+  .m-tabs {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    display: flex;
+    border-bottom: 0;
+  }
+  .m-tabs a {
+    padding: 12px 16px;
+    font-size: var(--fs-13);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .m-tabs a:hover { color: var(--text); text-decoration: none; background: var(--bg-hover); }
+  .m-tabs a.active { color: var(--text); border-bottom-color: var(--accent); background: var(--bg-elev); }
+  .m-tabs a .c {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-sunken);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .m-tabs a.active .c { background: var(--accent); color: #fff; }
+  .m-tabs a.urgent .c { background: #fee2e2; color: #991b1b; }
+  .m-tabs .filter {
+    margin-left: auto;
+    padding: 10px 14px;
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .m-tabs + .queue { border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
+
+  /* Queue */
+  .queue {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  /* Report row */
+  .rep {
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3) var(--sp-4);
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: var(--sp-3);
+  }
+  .rep:last-child { border-bottom: 0; }
+  .rep.urgent { background: #fef2f2; border-left: 3px solid #dc2626; }
+  .rep .main-col .meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: var(--fs-11);
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .rep .reason {
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .rep .reason.harass { background: #fee2e2; color: #991b1b; }
+  .rep .reason.privacy { background: #fae8ff; color: #86198f; }
+  .rep .reason.spam { background: #fef3c7; color: #92400e; }
+  .rep .reason.offtopic { background: var(--bg-sunken); color: var(--text-muted); }
+  .rep .reason.coc { background: #dbeafe; color: #1e40af; }
+
+  .rep .preview {
+    padding: var(--sp-3);
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+  .rep .preview .by {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .rep .preview .by a { color: var(--text); font-weight: 500; }
+  .rep .preview .body { color: var(--text); }
+  .rep .preview .body .redacted {
+    background: #fee2e2;
+    color: #7f1d1d;
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  .rep .reporters {
+    font-size: 11px;
+    color: var(--text-muted);
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .rep .reporters b { color: var(--text); font-weight: 600; }
+  .rep .reporters .r-note {
+    background: var(--bg-sunken);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-style: italic;
+  }
+
+  .rep .ctx-col {
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    font-size: 11px;
+  }
+  .rep .ctx-col .hdr {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .rep .ctx-col .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    color: var(--text-muted);
+  }
+  .rep .ctx-col .row b { color: var(--text); font-weight: 600; }
+  .rep .ctx-col .row.warning b { color: #dc2626; }
+
+  .rep .actions {
+    display: flex;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+  .rep .actions button {
+    padding: 6px 12px;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    color: var(--text);
+  }
+  .rep .actions button.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; font-weight: 600; }
+  .rep .actions button.remove { background: #fee2e2; color: #991b1b; border-color: #fca5a5; font-weight: 600; }
+  .rep .actions button.ban { background: #dc2626; color: #fff; border-color: #dc2626; font-weight: 600; }
+  .rep .actions button.dismiss { background: var(--bg); color: var(--text-muted); }
+  .rep .actions .spacer { flex: 1; }
+  .rep .actions .assigned {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .rep .actions .assigned b { color: var(--text); }
+
+  /* Right rail */
+  .m-right .rail-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+  .m-right h3 {
+    font-size: var(--fs-12);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 var(--sp-2) 0;
+  }
+
+  .on-duty .mod-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: var(--fs-13);
+    border-bottom: 1px dashed var(--border);
+  }
+  .on-duty .mod-row:last-child { border: 0; }
+  .on-duty .mod-row .name { flex: 1; font-weight: 500; }
+  .on-duty .mod-row .status {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: var(--radius-pill);
+  }
+  .on-duty .mod-row .status.online { background: #dcfce7; color: #166534; }
+  .on-duty .mod-row .status.away { background: var(--bg-sunken); color: var(--text-muted); }
+  .on-duty .mod-row .handled { font-size: 10px; color: var(--text-muted); }
+
+  .log-item {
+    display: flex;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .log-item:last-child { border: 0; }
+  .log-item .ico { flex-shrink: 0; width: 18px; }
+  .log-item .body { line-height: 1.4; flex: 1; }
+  .log-item .body b { color: var(--text); font-weight: 500; }
+  .log-item .body .when { color: var(--text-dim); font-size: 10px; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="discuss.html">Discuss</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search reports, users, actions…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ Mod action</button>
+    <button class="icon-btn">🔔<span class="badge">12</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="mod-banner">
+  <span class="dot"></span>
+  <span><b>Mod mode</b> · You're viewing internal tooling · visible to 7 mods only · every action here is logged to the public actions feed</span>
+  <a href="#">Exit mod mode →</a>
+</div>
+
+<div class="mod-shell">
+
+  <!-- LEFT -->
+  <aside class="m-side">
+    <div class="section">
+      <h3>Queue</h3>
+      <a href="#" class="active urgent"><span class="ico">🚨</span>Reports <span class="c">12</span></a>
+      <a href="#"><span class="ico">✋</span>Applications <span class="c">8</span></a>
+      <a href="#"><span class="ico">✉</span>Mod mail <span class="c">4</span></a>
+      <a href="#"><span class="ico">🏷</span>Flagged posts <span class="c">6</span></a>
+      <a href="#"><span class="ico">📜</span>Appeals <span class="c">2</span></a>
+    </div>
+    <div class="section">
+      <h3>History</h3>
+      <a href="#"><span class="ico">📋</span>Actions log</a>
+      <a href="#"><span class="ico">📊</span>Weekly report</a>
+      <a href="#"><span class="ico">⚖</span>Warned users <span class="c">14</span></a>
+      <a href="#"><span class="ico">🔨</span>Banned users <span class="c">31</span></a>
+    </div>
+    <div class="section">
+      <h3>Tools</h3>
+      <a href="#"><span class="ico">🔎</span>User lookup</a>
+      <a href="#"><span class="ico">🧾</span>Mod macros</a>
+      <a href="#"><span class="ico">📐</span>Escalation policy</a>
+      <a href="rules.html"><span class="ico">📘</span>Code of conduct</a>
+    </div>
+    <hr class="hr">
+    <div style="font-size: 11px; color: var(--text-muted); padding: 0 var(--sp-2); line-height: 1.5;">
+      All mod actions are public. Members can see every decision, reason, and the mod who made it. <a href="#" style="color: var(--accent);">Why transparent?</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="m-main">
+
+    <!-- Stats strip -->
+    <div class="stats-strip">
+      <div class="stat-card">
+        <div class="label">Open reports</div>
+        <div class="val urgent">12</div>
+        <div class="trend bad">↑ 4 since yesterday</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Avg response</div>
+        <div class="val">2h 18m</div>
+        <div class="trend good">↓ 46m vs last week</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Pending apps</div>
+        <div class="val">8</div>
+        <div class="trend">3 have full vouches</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Actions this week</div>
+        <div class="val">34</div>
+        <div class="trend">7 warnings · 4 removals · 1 ban</div>
+      </div>
+    </div>
+
+    <!-- Tabs + queue -->
+    <div>
+      <div class="m-tabs">
+        <a href="#" class="active urgent">🚨 Reports <span class="c">12</span></a>
+        <a href="#">✋ Applications <span class="c">8</span></a>
+        <a href="#">✉ Mod mail <span class="c">4</span></a>
+        <a href="#">📋 Actions log</a>
+        <div class="filter">Filter: <b>All · Unassigned ▾</b></div>
+      </div>
+
+      <div class="queue">
+
+        <!-- Report 1: Urgent harassment -->
+        <div class="rep urgent">
+          <div class="main-col">
+            <div class="meta">
+              <span class="reason harass">Harassment</span>
+              <span style="color: #dc2626; font-weight: 600;">● URGENT</span>
+              <span>Report #2847</span>
+              <span>· opened 34 min ago</span>
+              <span>· 3 separate reporters</span>
+            </div>
+            <div style="font-size: var(--fs-14); font-weight: 600; margin-bottom: 2px;">
+              Comment by <a href="#" style="color: var(--text);">u/deleted_user_4421</a>
+              on thread <a href="#" style="color: var(--accent);">"Caste in Bay Area dating scene — what's changed?"</a>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);">in <a href="#" style="color: var(--text-muted);">t/relationships</a> · 2 hours old</div>
+
+            <div class="preview">
+              <div class="by">
+                <span class="avatar avatar-sm c6">??</span>
+                <a href="#">u/deleted_user_4421</a>
+                <span class="tier-badge verified" style="font-size: 9px;">🪪 Verified</span>
+                <span style="color: var(--text-dim);">· 2h ago · 14 replies</span>
+              </div>
+              <div class="body">
+                "honestly ppl from <span class="redacted">[slur — caste]</span> backgrounds are just… you know how they are. don't even pretend it's 2026. and OP if ur one of those <span class="redacted">[slur — regional]</span>, ofc no one wants to date you, lmao"
+              </div>
+            </div>
+
+            <div class="reporters">
+              Reported by
+              <span class="avatar avatar-sm c1">PI</span><b>Priya I.</b>
+              <span class="avatar avatar-sm c4">KP</span><b>Kavya P.</b>
+              <span class="avatar avatar-sm c5">DP</span><b>Dipika P.</b>
+              · reason cited: <b>CoC §1 Respect</b>
+              <span class="r-note">"This is a slur plus a targeted regional one. Should be gone yesterday."</span>
+            </div>
+          </div>
+
+          <div class="ctx-col">
+            <div class="hdr">User context</div>
+            <div class="row"><span>Joined</span><b>11 days ago</b></div>
+            <div class="row warning"><span>Prior warnings</span><b>2 (both §1)</b></div>
+            <div class="row warning"><span>Reports against</span><b>5 · last 30d</b></div>
+            <div class="row"><span>Tier</span><b>🪪 Verified</b></div>
+            <div class="row"><span>Vouched by</span><b>unknown@ (app)</b></div>
+            <div class="row"><span>IP/device flags</span><b style="color:#dc2626;">matches banned #2104</b></div>
+            <hr class="hr" style="margin: 8px 0;">
+            <a href="#" style="color: var(--accent); font-size: 11px; font-weight: 500;">Open full history →</a>
+          </div>
+
+          <div class="actions">
+            <button class="remove">🗑 Remove + 7-day suspend</button>
+            <button class="ban">🔨 Permanent ban</button>
+            <button class="warn">⚠ Warn user</button>
+            <button>💬 DM before action</button>
+            <button class="dismiss">Dismiss (no violation)</button>
+            <div class="spacer"></div>
+            <div class="assigned">Assigned to: <b>@anita_k</b> · <a href="#" style="color: var(--accent);">Take over</a></div>
+          </div>
+        </div>
+
+        <!-- Report 2: Privacy -->
+        <div class="rep">
+          <div class="main-col">
+            <div class="meta">
+              <span class="reason privacy">Privacy</span>
+              <span>Report #2846</span>
+              <span>· opened 2h 14m ago</span>
+              <span>· 1 reporter (subject)</span>
+            </div>
+            <div style="font-size: var(--fs-14); font-weight: 600; margin-bottom: 2px;">
+              Post by <a href="#" style="color: var(--text);">u/techbro_sf</a>
+              in <a href="#" style="color: var(--accent);">t/career</a>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);">title: "interviewed someone from this community — details inside"</div>
+
+            <div class="preview">
+              <div class="by">
+                <span class="avatar avatar-sm c3">TB</span>
+                <a href="#">u/techbro_sf</a>
+                <span class="tier-badge contributor" style="font-size: 9px;">🔵 Contributor</span>
+                <span style="color: var(--text-dim);">· 2h ago</span>
+              </div>
+              <div class="body">
+                "Just interviewed <span class="redacted">[full name]</span> from this community at <span class="redacted">[employer]</span>. Decent but wasn't a fit. Kinda awkward ngl — anyone else had this happen where u recognize someone from here at work?"
+              </div>
+            </div>
+
+            <div class="reporters">
+              Reported by <span class="avatar avatar-sm c2">NS</span><b>Nikhil S. (subject of post)</b>
+              · reason: <b>CoC §2 Safety</b> — named + employer disclosed
+              <span class="r-note">"I didn't consent to this. Please remove. I did not tell anyone about the interview."</span>
+            </div>
+          </div>
+
+          <div class="ctx-col">
+            <div class="hdr">User context</div>
+            <div class="row"><span>Joined</span><b>4 months ago</b></div>
+            <div class="row"><span>Prior warnings</span><b>0</b></div>
+            <div class="row"><span>Reports against</span><b>1 (now)</b></div>
+            <div class="row"><span>Tier</span><b>🔵 Contributor</b></div>
+            <div class="row"><span>Posts in t/career</span><b>18</b></div>
+            <div class="row"><span>Generally</span><b>constructive</b></div>
+            <hr class="hr" style="margin: 8px 0;">
+            <a href="#" style="color: var(--accent); font-size: 11px; font-weight: 500;">Thread history →</a>
+          </div>
+
+          <div class="actions">
+            <button class="remove">🗑 Remove post</button>
+            <button class="warn">⚠ Warn + educate on §2</button>
+            <button>💬 Ask to edit</button>
+            <button>✉ DM reporter (update)</button>
+            <button class="dismiss">Dismiss</button>
+            <div class="spacer"></div>
+            <div class="assigned">Unassigned · <a href="#" style="color: var(--accent);">Take</a></div>
+          </div>
+        </div>
+
+        <!-- Report 3: Spam / MLM -->
+        <div class="rep">
+          <div class="main-col">
+            <div class="meta">
+              <span class="reason spam">Spam / MLM</span>
+              <span>Report #2845</span>
+              <span>· opened yesterday</span>
+              <span>· auto-flagged + 2 manual reports</span>
+            </div>
+            <div style="font-size: var(--fs-14); font-weight: 600; margin-bottom: 2px;">
+              3 posts across <a href="#" style="color: var(--accent);">Exchange</a> from <a href="#" style="color: var(--text);">u/wellness_didi</a>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);">linked to an external MLM — "join my team", no disclosure</div>
+
+            <div class="preview">
+              <div class="by">
+                <span class="avatar avatar-sm c4">WD</span>
+                <a href="#">u/wellness_didi</a>
+                <span class="tier-badge contributor" style="font-size: 9px;">🔵 Contributor</span>
+                <span style="color: var(--text-dim);">· yesterday · 3 posts in 1h</span>
+              </div>
+              <div class="body">
+                "Aunties of the diaspora — tired of 9-5? DM me for side income opportunity. I made $3k last month working 2 hrs/day. <b>[Herbalife-like product URL]</b>. Serious inquiries only 🌸"
+              </div>
+            </div>
+
+            <div class="reporters">
+              Auto-flagged (link matches <b>MLM blocklist</b>) · confirmed by <span class="avatar avatar-sm c1">MP</span>Meera P., <span class="avatar avatar-sm c5">RS</span>Ravi S.
+              · reason: <b>CoC §5 Commerce</b>
+            </div>
+          </div>
+
+          <div class="ctx-col">
+            <div class="hdr">User context</div>
+            <div class="row"><span>Joined</span><b>2 months ago</b></div>
+            <div class="row"><span>Prior warnings</span><b>0</b></div>
+            <div class="row warning"><span>Reports against</span><b>3 · today</b></div>
+            <div class="row"><span>Tier</span><b>🔵 Contributor</b></div>
+            <div class="row"><span>Activity</span><b>mostly Exchange posts</b></div>
+          </div>
+
+          <div class="actions">
+            <button class="remove">🗑 Remove all 3 posts</button>
+            <button class="warn">⚠ Warn + link to §5</button>
+            <button>⏸ 30-day Exchange ban</button>
+            <button class="ban">🔨 Permanent ban</button>
+            <button class="dismiss">Dismiss</button>
+            <div class="spacer"></div>
+            <div class="assigned">Assigned to: <b>@ravi_s</b></div>
+          </div>
+        </div>
+
+        <!-- Report 4: Off-topic -->
+        <div class="rep">
+          <div class="main-col">
+            <div class="meta">
+              <span class="reason offtopic">Off-topic</span>
+              <span>Report #2844</span>
+              <span>· opened yesterday</span>
+              <span>· low priority</span>
+            </div>
+            <div style="font-size: var(--fs-14); font-weight: 600; margin-bottom: 2px;">
+              Post in <a href="#" style="color: var(--accent);">t/language</a> — a debate about national border politics
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);">Title: "the linguistic history of Sindh proves…"</div>
+
+            <div class="reporters">
+              Reported by <span class="avatar avatar-sm c2">SG</span><b>Sanjay G.</b>, 2 others
+              · reason: <b>Wrong forum</b> — should be in t/politics or t/history
+              <span class="r-note">"Not about language, 400 comments of geopolitics."</span>
+            </div>
+          </div>
+
+          <div class="ctx-col">
+            <div class="hdr">User context</div>
+            <div class="row"><span>Poster</span><b>Jay P.</b></div>
+            <div class="row"><span>Tier</span><b>🟣 Trusted</b></div>
+            <div class="row"><span>Prior warnings</span><b>0</b></div>
+            <div class="row"><span>Acting in good faith?</span><b>yes (likely)</b></div>
+          </div>
+
+          <div class="actions">
+            <button>📦 Move to t/politics</button>
+            <button>💬 DM to relocate</button>
+            <button>📌 Lock new comments</button>
+            <button class="dismiss">Dismiss</button>
+            <div class="spacer"></div>
+            <div class="assigned">Unassigned</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Below queue: batch & next -->
+    <div style="padding: 12px var(--sp-4); background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); display: flex; gap: var(--sp-3); align-items: center; font-size: var(--fs-12); color: var(--text-muted);">
+      <span>Showing 4 of 12 · 8 older + spam/CoC-adjacent</span>
+      <button class="btn btn-sm" style="margin-left: auto;">Batch dismiss spam flags</button>
+      <a href="#" style="color: var(--accent); font-weight: 500;">Show all 12 →</a>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <aside class="m-right">
+
+    <div class="rail-card">
+      <h3>🛡 Mod team on duty</h3>
+      <div class="on-duty">
+        <div class="mod-row">
+          <span class="avatar avatar-sm c3">AK</span>
+          <div class="name">Anita K.</div>
+          <span class="status online">online</span>
+        </div>
+        <div class="mod-row">
+          <span class="avatar avatar-sm c2">NS</span>
+          <div class="name">Nikhil S.</div>
+          <span class="status online">online</span>
+        </div>
+        <div class="mod-row">
+          <span class="avatar avatar-sm c5">RS</span>
+          <div class="name">Ravi S.</div>
+          <span class="status away">away · 14m</span>
+        </div>
+        <div class="mod-row">
+          <span class="avatar avatar-sm c1">PM</span>
+          <div class="name">Priyanka M.</div>
+          <span class="status away">off duty</span>
+        </div>
+      </div>
+      <div style="padding-top: 10px; border-top: 1px dashed var(--border); margin-top: 6px; font-size: 11px; color: var(--text-muted);">
+        Mods serve 12-month elected terms. Next election: <a href="governance.html" style="color: var(--accent);">Proposal #086</a>, closes Apr 24.
+      </div>
+    </div>
+
+    <div class="rail-card">
+      <h3>This week handled</h3>
+      <div style="font-size: var(--fs-13); line-height: 1.8;">
+        <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Anita K.</span><b>11</b></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Nikhil S.</span><b>9</b></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Ravi S.</span><b>7</b></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Priyanka M.</span><b>4</b></div>
+        <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-muted);">Raj T.</span><b>3</b></div>
+      </div>
+    </div>
+
+    <div class="rail-card">
+      <h3>📋 Recent mod actions <span style="font-weight: 500; text-transform: none; font-size: 10px; color: var(--text-muted);">(public)</span></h3>
+      <div class="log-item">
+        <div class="ico">🗑</div>
+        <div class="body">
+          <b>@ravi_s</b> removed a post in Exchange for <b>§5 Commerce</b>.
+          <div class="when">1h ago · #2838 · <a href="#" style="color: var(--accent);">reason →</a></div>
+        </div>
+      </div>
+      <div class="log-item">
+        <div class="ico">⚠</div>
+        <div class="body">
+          <b>@anita_k</b> warned <b>u/new_to_here</b> — dogpiling on a religion thread.
+          <div class="when">3h ago · #2834</div>
+        </div>
+      </div>
+      <div class="log-item">
+        <div class="ico">✓</div>
+        <div class="body">
+          <b>@nikhil_s</b> approved application from <b>Ananya R.</b> (3 vouches).
+          <div class="when">5h ago · app #2212</div>
+        </div>
+      </div>
+      <div class="log-item">
+        <div class="ico">🔨</div>
+        <div class="body">
+          <b>@priyanka_m</b> permanently banned <b>u/spam_army_47</b> (stage 4 after evasion).
+          <div class="when">yesterday · #2829</div>
+        </div>
+      </div>
+      <div class="log-item">
+        <div class="ico">📌</div>
+        <div class="body">
+          <b>@anita_k</b> locked comments on a Diwali-budget thread (getting heated).
+          <div class="when">yesterday · #2827</div>
+        </div>
+      </div>
+      <a href="#" style="font-size: 11px; color: var(--accent); font-weight: 500; display: block; margin-top: 6px;">Full public log →</a>
+    </div>
+
+    <div class="rail-card" style="background: #fffbeb; border-color: #fde68a;">
+      <h3 style="color: #92400e;">🧭 Reminders for this session</h3>
+      <ul style="padding-left: 18px; margin: 0; font-size: 11px; color: #713f12; line-height: 1.6;">
+        <li>Always cite the CoC section in the action reason.</li>
+        <li>Stage-escalate (note → warning → suspend → ban). Skip stages only for safety.</li>
+        <li>DM the reporter when case closes.</li>
+        <li>Disagreements → bring to <a href="#" style="color: #92400e; font-weight: 600; text-decoration: underline;">mod mail</a>, not DMs.</li>
+      </ul>
+    </div>
+
+  </aside>
+</div>
+
+</body>
+</html>

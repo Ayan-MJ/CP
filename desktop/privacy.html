@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy & visibility — Settings</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .settings-shell {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: var(--sp-4);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+
+  .s-side {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    position: sticky;
+    top: calc(var(--nav-h-desktop) + var(--sp-4));
+  }
+  .s-side h2 {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 var(--sp-2) 0;
+    padding: 0 var(--sp-2);
+  }
+  .s-side a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px var(--sp-2);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    color: var(--text);
+    margin-bottom: 1px;
+  }
+  .s-side a:hover { background: var(--bg-hover); text-decoration: none; }
+  .s-side a.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .s-side a .dot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--danger); margin-left: auto; }
+  .s-side .s-section { margin-bottom: var(--sp-3); }
+
+  .s-main { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+  .s-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .s-head {
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .s-head h2 { margin: 0; font-size: var(--fs-16); font-weight: 600; letter-spacing: -0.005em; }
+  .s-head .sub { margin-top: 2px; color: var(--text-muted); font-size: var(--fs-12); }
+  .s-head .icn {
+    width: 32px; height: 32px; border-radius: var(--radius);
+    background: var(--accent-soft); color: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .s-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .s-row:last-child { border-bottom: 0; }
+  .s-row .label { font-size: var(--fs-14); font-weight: 500; color: var(--text); }
+  .s-row .desc { font-size: var(--fs-12); color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+  .s-row .desc b { color: var(--text); font-weight: 500; }
+  .s-row .desc a { color: var(--accent); }
+
+  .seg {
+    display: inline-flex;
+    gap: 2px;
+    background: var(--bg-sunken);
+    padding: 3px;
+    border-radius: var(--radius);
+  }
+  .seg button {
+    padding: 4px 10px;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .seg button.active {
+    background: var(--bg-elev);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .field-matrix {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .field-matrix .mtx-head {
+    display: grid;
+    grid-template-columns: 1fr 100px 100px 100px 100px;
+    padding: 8px 12px;
+    background: var(--bg-sunken);
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+  }
+  .field-matrix .mtx-head span { text-align: center; }
+  .field-matrix .mtx-head span:first-child { text-align: left; }
+  .field-matrix .mtx-row {
+    display: grid;
+    grid-template-columns: 1fr 100px 100px 100px 100px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-13);
+    align-items: center;
+  }
+  .field-matrix .mtx-row .fld { display: flex; flex-direction: column; }
+  .field-matrix .mtx-row .fld .n { font-weight: 500; }
+  .field-matrix .mtx-row .fld .v { font-size: var(--fs-11); color: var(--text-muted); margin-top: 1px; }
+  .field-matrix .mtx-row .r {
+    text-align: center;
+  }
+  .field-matrix .mtx-row input[type=radio] {
+    accent-color: var(--accent);
+  }
+
+  .blocked-list {
+    padding: 0;
+  }
+  .blocked-row {
+    display: flex;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    border-top: 1px solid var(--border);
+    align-items: center;
+  }
+  .blocked-row:first-child { border-top: 0; }
+  .blocked-row .who { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .blocked-row .who .name { font-weight: 500; font-size: var(--fs-14); }
+  .blocked-row .who .since { font-size: var(--fs-11); color: var(--text-muted); }
+  .blocked-row .why {
+    font-size: var(--fs-11);
+    color: var(--text-muted);
+    max-width: 260px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .blocked-row .actions-inline {
+    display: flex;
+    gap: 6px;
+  }
+
+  .blocked-head {
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--bg-sunken);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .blocked-head .count {
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+  }
+  .blocked-head .count b { color: var(--text); font-weight: 600; }
+  .blocked-head input {
+    flex: 1;
+    max-width: 280px;
+    margin-left: auto;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    background: var(--bg);
+  }
+
+  .toggle {
+    position: relative;
+    width: 40px; height: 22px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    left: 2px; top: 2px;
+    width: 18px; height: 18px;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    transition: left 0.15s;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle.on::after { left: 20px; }
+
+  .tier-row {
+    background: #f0fdf4;
+    border-bottom: 1px solid #bbf7d0;
+    padding: var(--sp-3) var(--sp-4);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-12);
+    color: #14532d;
+    line-height: 1.5;
+  }
+  .tier-row b { color: #14532d; }
+
+  .danger-row { color: var(--danger); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="discuss.html">Discuss</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="settings-shell">
+
+  <aside class="s-side">
+    <div class="s-section">
+      <h2>Settings</h2>
+      <a href="#"><span>👤</span> Profile</a>
+      <a href="#"><span>🔔</span> Notifications</a>
+      <a href="settings.html"><span>✉</span> Email & Newsletters</a>
+      <a href="#" class="active"><span>🔒</span> Privacy & visibility</a>
+      <a href="#blocked"><span>🚫</span> Blocked & muted</a>
+      <a href="#"><span>🧭</span> Mentorship settings</a>
+      <a href="#"><span>🎨</span> Appearance</a>
+      <a href="#"><span>🌐</span> Language</a>
+    </div>
+    <div class="s-section">
+      <h2>Account</h2>
+      <a href="#"><span>🔑</span> Security & login</a>
+      <a href="#"><span>💾</span> Data export</a>
+      <a href="#" class="danger-row"><span>⚠</span> Deactivate</a>
+    </div>
+  </aside>
+
+  <div class="s-main">
+
+    <!-- TIER context strip -->
+    <div class="s-card">
+      <div class="tier-row">
+        <span style="font-size: 22px;">🔒</span>
+        <div>
+          <b>Your privacy level is yours alone.</b> Nothing on this page can be overridden by a mod, admin, or another member. Changes take effect within 60 seconds across all surfaces. Read the <a href="rules.html" style="color: #14532d; text-decoration: underline; font-weight: 600;">privacy section of the CoC</a>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity visibility -->
+    <div class="s-card">
+      <div class="s-head">
+        <div class="icn">👁</div>
+        <div style="flex: 1;">
+          <h2>Activity visibility</h2>
+          <div class="sub">Who sees what you post, RSVP to, or join.</div>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Posts in Feed, Discuss, and Exchange</div>
+          <div class="desc">Tier gating still applies (some surfaces are Verified+ only) — this controls who sees your stuff within that audience.</div>
+        </div>
+        <div class="seg">
+          <button>🌍 Public</button>
+          <button class="active">👥 Members</button>
+          <button>🔗 Connections</button>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Events you RSVP'd to</div>
+          <div class="desc">Only attendees see the list by default. Event hosts always see their own attendees.</div>
+        </div>
+        <div class="seg">
+          <button>👥 Members</button>
+          <button class="active">🔗 Connections</button>
+          <button>🔒 Only me</button>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Chapter membership</div>
+          <div class="desc">Shows on profile as "📍 Edison, NJ". Hide to remove it from your public card.</div>
+        </div>
+        <div class="seg">
+          <button class="active">👥 Members</button>
+          <button>🔗 Connections</button>
+          <button>🔒 Only me</button>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Mentorship status (offering / seeking)</div>
+          <div class="desc">Turning off removes you from Directory mentor filter entirely.</div>
+        </div>
+        <div class="seg">
+          <button class="active">👥 Members</button>
+          <button>🔗 Connections</button>
+          <button>🔒 Off</button>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Online / last-seen indicator</div>
+          <div class="desc">The green dot in Directory and Chat. People can still DM you either way.</div>
+        </div>
+        <div class="toggle on"></div>
+      </div>
+    </div>
+
+    <!-- DM permissions -->
+    <div class="s-card">
+      <div class="s-head">
+        <div class="icn" style="background: #dcfce7; color: #166534;">💬</div>
+        <div style="flex: 1;">
+          <h2>Messaging permissions</h2>
+          <div class="sub">Who can start a DM with you. Existing threads always stay open.</div>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">New DMs from</div>
+          <div class="desc">"Connections" means people you've followed or who've been in a group chat with you. Blocking beats this setting.</div>
+        </div>
+        <div class="seg">
+          <button>👥 Anyone</button>
+          <button class="active">🔗 Connections</button>
+          <button>🚫 No new DMs</button>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Filter DMs from new accounts (under 30 days old)</div>
+          <div class="desc">Routed to the "Requests" inbox. They don't see "read" until you reply.</div>
+        </div>
+        <div class="toggle on"></div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Read receipts</div>
+          <div class="desc">When on, others see when you've opened their message.</div>
+        </div>
+        <div class="toggle"></div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Typing indicator</div>
+          <div class="desc">Shows "…" when you're typing in a chat.</div>
+        </div>
+        <div class="toggle on"></div>
+      </div>
+    </div>
+
+    <!-- Search & discoverability -->
+    <div class="s-card">
+      <div class="s-head">
+        <div class="icn" style="background: #fae8ff; color: #86198f;">🔍</div>
+        <div style="flex: 1;">
+          <h2>Search & discoverability</h2>
+          <div class="sub">How members and the outside web can find you.</div>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Appear in Directory search</div>
+          <div class="desc">Off means your profile only opens via direct link or existing connections. You can still post.</div>
+        </div>
+        <div class="toggle on"></div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Find me by email</div>
+          <div class="desc">Someone who has your email can land on your profile via Directory search. Off = only people who already know you here.</div>
+        </div>
+        <div class="toggle"></div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Find me by phone</div>
+          <div class="desc">You haven't added a phone number.</div>
+        </div>
+        <div class="toggle"></div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Suggest me in "People you may know"</div>
+          <div class="desc">Based on shared chapters, topics, and connections.</div>
+        </div>
+        <div class="toggle on"></div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Allow Google and other search engines to index my public profile</div>
+          <div class="desc">We default this <b>off</b>. Turn on only if you want to be findable outside the community.</div>
+        </div>
+        <div class="toggle"></div>
+      </div>
+    </div>
+
+    <!-- Per-field privacy matrix -->
+    <div class="s-card">
+      <div class="s-head">
+        <div class="icn" style="background: #fef3c7; color: #92400e;">🪪</div>
+        <div style="flex: 1;">
+          <h2>Profile fields</h2>
+          <div class="sub">Set visibility per field. "Hidden" means not shown on your profile at all.</div>
+        </div>
+      </div>
+      <div style="padding: var(--sp-3) var(--sp-4);">
+        <div class="field-matrix">
+          <div class="mtx-head">
+            <span>Field</span>
+            <span>Members</span>
+            <span>Connections</span>
+            <span>Only me</span>
+            <span>Hidden</span>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Display name</span><span class="v">Priya Iyer</span></div>
+            <div class="r"><input type="radio" name="name" checked></div>
+            <div class="r"><input type="radio" name="name"></div>
+            <div class="r" style="opacity: 0.3;"><input type="radio" name="name" disabled></div>
+            <div class="r" style="opacity: 0.3;"><input type="radio" name="name" disabled></div>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Location</span><span class="v">Edison, NJ</span></div>
+            <div class="r"><input type="radio" name="loc" checked></div>
+            <div class="r"><input type="radio" name="loc"></div>
+            <div class="r"><input type="radio" name="loc"></div>
+            <div class="r"><input type="radio" name="loc"></div>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Origin</span><span class="v">Chennai, Tamil Nadu</span></div>
+            <div class="r"><input type="radio" name="origin"></div>
+            <div class="r"><input type="radio" name="origin" checked></div>
+            <div class="r"><input type="radio" name="origin"></div>
+            <div class="r"><input type="radio" name="origin"></div>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Year arrived</span><span class="v">2015</span></div>
+            <div class="r"><input type="radio" name="yr"></div>
+            <div class="r"><input type="radio" name="yr" checked></div>
+            <div class="r"><input type="radio" name="yr"></div>
+            <div class="r"><input type="radio" name="yr"></div>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Pronouns</span><span class="v">she/her</span></div>
+            <div class="r"><input type="radio" name="pro" checked></div>
+            <div class="r"><input type="radio" name="pro"></div>
+            <div class="r"><input type="radio" name="pro"></div>
+            <div class="r"><input type="radio" name="pro"></div>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Employer / role</span><span class="v">Sr. UX Researcher · Google</span></div>
+            <div class="r"><input type="radio" name="emp"></div>
+            <div class="r"><input type="radio" name="emp" checked></div>
+            <div class="r"><input type="radio" name="emp"></div>
+            <div class="r"><input type="radio" name="emp"></div>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Languages</span><span class="v">Tamil, English, Hindi</span></div>
+            <div class="r"><input type="radio" name="lang" checked></div>
+            <div class="r"><input type="radio" name="lang"></div>
+            <div class="r"><input type="radio" name="lang"></div>
+            <div class="r"><input type="radio" name="lang"></div>
+          </div>
+          <div class="mtx-row">
+            <div class="fld"><span class="n">Caste (optional)</span><span class="v">— not set</span></div>
+            <div class="r" style="opacity: 0.3;"><input type="radio" name="caste" disabled></div>
+            <div class="r" style="opacity: 0.3;"><input type="radio" name="caste" disabled></div>
+            <div class="r" style="opacity: 0.3;"><input type="radio" name="caste" disabled></div>
+            <div class="r"><input type="radio" name="caste" checked></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blocked & Muted -->
+    <div class="s-card" id="blocked">
+      <div class="s-head">
+        <div class="icn" style="background: #fef2f2; color: #991b1b;">🚫</div>
+        <div style="flex: 1;">
+          <h2>Blocked & muted</h2>
+          <div class="sub">Blocked: they can't see you or your posts. Muted: you just don't see theirs.</div>
+        </div>
+      </div>
+      <div class="blocked-head">
+        <span class="count">🚫 <b>3</b> blocked · 🔇 <b>7</b> muted</span>
+        <input type="text" placeholder="Search blocked or muted members…">
+        <button class="btn btn-sm">Export list</button>
+      </div>
+
+      <div class="blocked-list">
+        <div class="blocked-row">
+          <div class="who">
+            <span class="avatar avatar-sm c6">VK</span>
+            <div>
+              <div class="name">vikram.k (blocked)</div>
+              <div class="since">Blocked Mar 14, 2026 · From their profile</div>
+            </div>
+          </div>
+          <div class="why">Reason saved: "persistent DMs after I said no"</div>
+          <div class="actions-inline">
+            <button class="btn btn-sm">Unblock</button>
+          </div>
+        </div>
+        <div class="blocked-row">
+          <div class="who">
+            <span class="avatar avatar-sm c4">??</span>
+            <div>
+              <div class="name">(deleted account) (blocked)</div>
+              <div class="since">Blocked Jan 8, 2026 · Via mod escalation</div>
+            </div>
+          </div>
+          <div class="why">Reason saved: "targeted slurs in comments"</div>
+          <div class="actions-inline">
+            <button class="btn btn-sm">Unblock</button>
+          </div>
+        </div>
+        <div class="blocked-row">
+          <div class="who">
+            <span class="avatar avatar-sm c2">NB</span>
+            <div>
+              <div class="name">nisha.bhat (blocked)</div>
+              <div class="since">Blocked Nov 22, 2025 · From a comment thread</div>
+            </div>
+          </div>
+          <div class="why">No reason saved</div>
+          <div class="actions-inline">
+            <button class="btn btn-sm">Unblock</button>
+          </div>
+        </div>
+
+        <div style="padding: var(--sp-2) var(--sp-4); background: var(--bg-sunken); font-size: var(--fs-11); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); font-weight: 600;">
+          Muted (7) — you don't see their posts, but they see yours
+        </div>
+
+        <div class="blocked-row">
+          <div class="who">
+            <span class="avatar avatar-sm c3">RJ</span>
+            <div>
+              <div class="name">rohit.j (muted)</div>
+              <div class="since">Muted Apr 2, 2026 · 17 days ago</div>
+            </div>
+          </div>
+          <div class="why">Topic mute: "just the real estate posts"</div>
+          <div class="actions-inline">
+            <button class="btn btn-sm">Unmute</button>
+          </div>
+        </div>
+        <div class="blocked-row">
+          <div class="who">
+            <span class="avatar avatar-sm c1">SP</span>
+            <div>
+              <div class="name">shruti.p (muted)</div>
+              <div class="since">Muted Mar 19, 2026</div>
+            </div>
+          </div>
+          <div class="why">No reason saved</div>
+          <div class="actions-inline">
+            <button class="btn btn-sm">Unmute</button>
+          </div>
+        </div>
+        <div class="blocked-row" style="text-align: center; justify-content: center; color: var(--text-muted); font-size: var(--fs-12);">
+          <a href="#" style="color: var(--accent);">Show 5 more muted members →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data requests -->
+    <div class="s-card">
+      <div class="s-head">
+        <div class="icn" style="background: #ffe4e6; color: #9f1239;">📦</div>
+        <div style="flex: 1;">
+          <h2>Data & account</h2>
+          <div class="sub">Nothing here deletes your account by itself. Everything sends a confirmation first.</div>
+        </div>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Download all my data</div>
+          <div class="desc">Includes posts, comments, DMs, RSVPs, blocked list, settings. Delivered as .zip within 72 hrs.</div>
+        </div>
+        <button class="btn btn-sm">Request export</button>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Clear search & recommendation history</div>
+          <div class="desc">Clears what we use to suggest members/topics/events to you. Doesn't affect others' view of you.</div>
+        </div>
+        <button class="btn btn-sm">Clear</button>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label">Delete all my content (keep account)</div>
+          <div class="desc">Removes your posts, comments, and uploaded media. Messages to others stay in their inboxes.</div>
+        </div>
+        <button class="btn btn-sm" style="color: var(--danger); border-color: var(--danger);">Delete content</button>
+      </div>
+      <div class="s-row">
+        <div>
+          <div class="label danger-row">Deactivate account</div>
+          <div class="desc">Hides everything for 30 days, then permanently deletes unless you log back in. You can't un-delete after that.</div>
+        </div>
+        <button class="btn btn-sm" style="color: var(--danger); border-color: var(--danger);">Deactivate</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

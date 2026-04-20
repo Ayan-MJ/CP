@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join — Mobile Onboarding</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { background: var(--bg); }
+
+  .ob-top {
+    height: var(--nav-h-mobile);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--sp-3);
+    gap: var(--sp-2);
+  }
+  .ob-top .x { color: var(--text-muted); font-size: 18px; padding: 6px; }
+  .ob-top .brand { font-size: var(--fs-14); font-weight: 700; letter-spacing: -0.015em; }
+  .ob-top .brand .dot { color: var(--accent); }
+  .ob-top .help {
+    margin-left: auto;
+    font-size: var(--fs-12);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .progress {
+    display: flex;
+    gap: 4px;
+    padding: 10px var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .progress .bars {
+    display: flex;
+    gap: 3px;
+    flex: 1;
+  }
+  .progress .bar {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+  }
+  .progress .bar.done { background: var(--success); }
+  .progress .bar.active { background: var(--accent); }
+
+  .step-title {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .step-title .kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .step-title h1 {
+    margin: 0 0 4px 0;
+    font-size: var(--fs-20);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .step-title .lede {
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .sect {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* CoC viewer */
+  .coc {
+    height: 280px;
+    overflow-y: auto;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    font-size: var(--fs-12);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .coc h3 {
+    margin: 12px 0 4px 0;
+    font-size: var(--fs-13);
+    font-weight: 700;
+  }
+  .coc h3:first-child { margin-top: 0; }
+  .coc p { margin: 0 0 8px 0; }
+  .coc ul { margin: 0 0 8px 0; padding-left: 18px; }
+  .coc li { margin-bottom: 3px; }
+
+  .scroll-prog {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .scroll-prog .bar {
+    flex: 1;
+    height: 3px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+  .scroll-prog .fill {
+    width: 78%;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px;
+    background: #fefce8;
+    border: 1px solid #fef3c7;
+    border-radius: var(--radius);
+    font-size: var(--fs-12);
+    color: #713f12;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .consent input { margin-top: 2px; flex-shrink: 0; }
+  .consent a { color: #713f12; text-decoration: underline; font-weight: 600; }
+
+  /* Past-step summary cards */
+  .past-step {
+    padding: 10px var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-12);
+    color: var(--text-muted);
+  }
+  .past-step .chk {
+    width: 20px; height: 20px;
+    background: var(--success);
+    color: #fff;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .past-step .summary { flex: 1; line-height: 1.4; }
+  .past-step .summary b { color: var(--text); }
+  .past-step .edit { color: var(--accent); font-size: 11px; font-weight: 500; }
+
+  /* Footer sticky */
+  .ob-footer {
+    position: sticky;
+    bottom: 0;
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+  }
+  .ob-footer .btn { flex: 1; }
+  .ob-footer .btn-primary { flex: 2; }
+</style>
+</head>
+<body>
+
+<header class="ob-top">
+  <button class="x">✕</button>
+  <div class="brand">community<span class="dot">.</span></div>
+  <a href="#" class="help">Help</a>
+</header>
+
+<div class="progress">
+  <div class="bars">
+    <div class="bar done"></div>
+    <div class="bar done"></div>
+    <div class="bar active"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+  <span>3 / 5</span>
+</div>
+
+<main class="mobile-body">
+
+  <!-- Past steps (collapsed) -->
+  <div class="past-step">
+    <span class="chk">✓</span>
+    <div class="summary">Invite code <b style="font-family: var(--font-mono);">DIWALI-2026</b> — from <b>Anita K.</b></div>
+    <a href="#" class="edit">Edit</a>
+  </div>
+
+  <div class="past-step">
+    <span class="chk">✓</span>
+    <div class="summary">Identity: <b>Priya Iyer</b> · <b>Edison, NJ</b> · she/her</div>
+    <a href="#" class="edit">Edit</a>
+  </div>
+
+  <!-- Current step -->
+  <div class="step-title">
+    <div class="kicker">Step 3 of 5</div>
+    <h1>The Code of Conduct</h1>
+    <div class="lede">Read it — don't skim. You'll be held to every rule, and so will everyone else.</div>
+  </div>
+
+  <div class="sect">
+    <div class="coc">
+      <h3>01 · Respect & dignity</h3>
+      <p>Disagree vigorously, attack ideas — never the person. You can disagree with anyone here. What you cannot do is demean, dehumanize, or threaten them.</p>
+      <ul>
+        <li>No slurs, harassment, or targeted hate — caste, religion, region, language, sexuality, gender.</li>
+        <li>No pile-ons. If corrected, don't dogpile.</li>
+        <li>No outing. Sexuality, HIV, caste, mental health, immigration — not yours to share.</li>
+        <li>No deadnaming.</li>
+      </ul>
+
+      <h3>02 · Safety & privacy</h3>
+      <p>Our members' visas, jobs, marriages are on the line. Screenshots travel. Don't screenshot to external platforms. Don't share visa, employer, salary without consent. Never DM minors.</p>
+
+      <h3>03 · Cultural sensitivity</h3>
+      <p>The diaspora isn't a monolith. 30+ languages, 4 religions, families that haven't spoken in 400 years. No proselytizing. No caste triumphalism. No regional chauvinism. Translate when you can.</p>
+
+      <h3>04 · Content boundaries</h3>
+      <p>No NSFW. No AI slop as original. No astroturfing. Political discussion welcome; donation drives aren't.</p>
+
+      <h3>05 · Commerce in Exchange</h3>
+      <p>Posting needs Contributor+. Declare referral fees. No MLMs, no crypto pumping. No discrimination in public job posts.</p>
+
+      <h3>06 · Mod escalation</h3>
+      <p>Mods act on behavior, not opinion. 4 stages: note → warning → 30-day suspension → permanent ban. All actions logged publicly. Appeals within 30 days.</p>
+
+      <h3>07 · Changes to the code</h3>
+      <p>You can change these rules. Open a governance proposal with 3 co-sponsors at Trusted+. Simple majority, 200+ voters, 7 days.</p>
+    </div>
+
+    <div class="scroll-prog">
+      <span>Read</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span>78%</span>
+    </div>
+
+    <div class="consent">
+      <input type="checkbox" checked>
+      <div>I've read the <a href="rules.html">Code of Conduct (v3.2)</a> and agree to abide by it. I understand violations can lead to suspension or ban.</div>
+    </div>
+    <div class="consent">
+      <input type="checkbox" checked>
+      <div>I understand this community is for <b>South Asian diaspora, 18+</b>. I won't share other members' private info outside.</div>
+    </div>
+
+    <div style="font-size: 11px; color: var(--text-dim); margin-top: 10px; line-height: 1.5;">
+      Your acceptance is recorded with timestamp. You can withdraw and delete your account anytime.
+    </div>
+  </div>
+
+  <!-- Future steps (collapsed preview) -->
+  <div class="past-step" style="opacity: 0.6;">
+    <span class="chk" style="background: var(--bg-sunken); color: var(--text-dim);">4</span>
+    <div class="summary">Interests & mentorship — <b>up next</b></div>
+  </div>
+  <div class="past-step" style="opacity: 0.6;">
+    <span class="chk" style="background: var(--bg-sunken); color: var(--text-dim);">5</span>
+    <div class="summary">Welcome & first actions</div>
+  </div>
+
+</main>
+
+<div class="ob-footer">
+  <button class="btn">← Back</button>
+  <button class="btn btn-primary">Accept & continue →</button>
+</div>
+
+</body>
+</html>

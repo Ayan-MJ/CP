@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Studio — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { background: var(--bg); }
+
+  .st-hero {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .st-hero .row1 {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .st-hero .row1 h1 {
+    margin: 0; font-size: var(--fs-18);
+    font-weight: 700; letter-spacing: -0.015em;
+    flex: 1;
+  }
+  .st-hero .row1 .who {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px;
+  }
+  .st-hero .row1 .who b { font-weight: 600; }
+  .st-hero .filters {
+    display: flex; gap: 6px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .st-hero .filters::-webkit-scrollbar { display: none; }
+  .st-hero .filters select {
+    padding: 5px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .st-hero .filters .btn-mini {
+    padding: 5px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Stat strip - 2x2 grid */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 12px var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-card {
+    padding: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .stat-card .l {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .stat-card .v {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-top: 2px;
+    line-height: 1.1;
+  }
+  .stat-card .d {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .stat-card .d.up { color: #166534; }
+  .stat-card .d.flat { color: var(--text-muted); }
+
+  .panel {
+    padding: var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .panel h2 {
+    margin: 0 0 10px;
+    font-size: var(--fs-14);
+    font-weight: 700;
+  }
+  .panel .sub { font-size: 10px; color: var(--text-muted); margin: -6px 0 10px; }
+
+  /* Chart */
+  .chart-tabs {
+    display: flex; gap: 2px;
+    background: var(--bg-sunken);
+    padding: 2px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+  }
+  .chart-tabs a {
+    flex: 1;
+    text-align: center;
+    padding: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+  }
+  .chart-tabs a.active { background: var(--bg); color: var(--text); }
+  .chart svg { width: 100%; height: 160px; display: block; }
+  .legend { display: flex; gap: 12px; margin-top: 6px; font-size: 10px; color: var(--text-muted); flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend .dot { width: 8px; height: 2px; }
+
+  /* Posts */
+  .post-row {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .post-row:last-child { border-bottom: 0; }
+  .post-row .t { font-size: var(--fs-13); font-weight: 500; color: var(--text); line-height: 1.35; }
+  .post-row .meta { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+  .post-row .nums {
+    display: flex; gap: 12px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+  .post-row .nums .n { color: var(--text-muted); }
+  .post-row .nums .n b { color: var(--text); font-weight: 600; }
+  .post-row .nums .n.tip b { color: #166534; }
+  .kind {
+    display: inline-block;
+    padding: 1px 5px;
+    background: var(--bg-sunken);
+    border-radius: 3px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .kind.patron { background: #fef3c7; color: #78350f; }
+
+  /* Newsletter */
+  .nl-row {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .nl-row:last-child { border-bottom: 0; }
+  .nl-row .head {
+    display: flex; align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .nl-row .head b { font-size: var(--fs-12); font-weight: 600; }
+  .nl-row .head .rate {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--fs-12);
+  }
+  .nl-row .rate.high { color: #166534; }
+  .nl-row .rate.mid { color: #92400e; }
+  .nl-row .rate.low { color: #b45309; }
+  .nl-row .d { font-size: 10px; color: var(--text-dim); margin-bottom: 4px; }
+  .nl-row .bar {
+    height: 5px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+  .nl-row .bar .f {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #1e40af);
+  }
+
+  /* Payout */
+  .payout-hero {
+    padding: 12px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .payout-hero .l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #78350f; font-weight: 700; }
+  .payout-hero .v {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: #78350f;
+    margin-top: 4px;
+  }
+  .payout-hero .meta { font-size: 10px; color: #92400e; margin-top: 4px; line-height: 1.4; }
+
+  .payout-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .payout-split .cell {
+    padding: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .payout-split .cell .l { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+  .payout-split .cell .v { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-13); margin-top: 2px; }
+
+  .reminder {
+    padding: 10px;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .reminder b { color: #451a03; font-weight: 700; }
+
+  .honesty {
+    padding: var(--sp-3);
+    background: #f0fdf4;
+    border-top: 1px solid #bbf7d0;
+    font-size: 11px;
+    color: #14532d;
+    line-height: 1.55;
+  }
+  .honesty h3 { margin: 0 0 6px; font-size: var(--fs-12); }
+  .honesty b { font-weight: 700; }
+  .honesty a { color: #14532d; text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title">Creator Studio</div>
+  <div class="actions">
+    <button class="icon-btn">⬇</button>
+  </div>
+</header>
+
+<main class="mobile-body">
+
+  <div class="st-hero">
+    <div class="row1">
+      <h1>Dashboard</h1>
+      <div class="who">
+        <span class="avatar avatar-sm c2">AM</span>
+        <b>Ayan M.</b>
+      </div>
+    </div>
+    <div class="filters">
+      <select>
+        <option>Last 30 days</option>
+        <option>Last 7 days</option>
+        <option>Last 90 days</option>
+        <option>This year</option>
+      </select>
+      <select>
+        <option>All segments</option>
+        <option>Followers</option>
+        <option>Patrons only</option>
+      </select>
+      <button class="btn-mini">⬇ CSV</button>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="l">Followers</div>
+      <div class="v">1,246</div>
+      <div class="d up">↑ +42 · 30d</div>
+    </div>
+    <div class="stat-card">
+      <div class="l">Post reach</div>
+      <div class="v">18.4k</div>
+      <div class="d up">↑ +11%</div>
+    </div>
+    <div class="stat-card">
+      <div class="l">NL opens</div>
+      <div class="v">72%</div>
+      <div class="d flat">— steady</div>
+    </div>
+    <div class="stat-card">
+      <div class="l">Tips this mo</div>
+      <div class="v">$147</div>
+      <div class="d up">↑ 28 tips</div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="panel">
+    <h2>Engagement over time</h2>
+    <div class="chart-tabs">
+      <a href="#" class="active">Reach</a>
+      <a href="#">Upvotes</a>
+      <a href="#">Tips</a>
+      <a href="#">Saves</a>
+    </div>
+    <div class="chart">
+      <svg viewBox="0 0 360 160" preserveAspectRatio="none">
+        <line x1="0" y1="32" x2="360" y2="32" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="0" y1="64" x2="360" y2="64" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="0" y1="96" x2="360" y2="96" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="0" y1="128" x2="360" y2="128" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+
+        <text x="2" y="34" font-size="8" fill="#94a3b8">1.5k</text>
+        <text x="2" y="66" font-size="8" fill="#94a3b8">1k</text>
+        <text x="2" y="98" font-size="8" fill="#94a3b8">500</text>
+
+        <path d="M0,120 L15,110 L30,112 L45,92 L60,100 L75,88 L90,72 L105,76 L120,62 L135,68 L150,50 L165,56 L180,42 L195,52 L210,38 L225,30 L240,44 L255,26 L270,34 L285,22 L300,36 L315,18 L330,14 L345,24 L360,10 L360,160 L0,160 Z"
+              fill="#3b82f6" opacity="0.15"/>
+        <path d="M0,120 L15,110 L30,112 L45,92 L60,100 L75,88 L90,72 L105,76 L120,62 L135,68 L150,50 L165,56 L180,42 L195,52 L210,38 L225,30 L240,44 L255,26 L270,34 L285,22 L300,36 L315,18 L330,14 L345,24 L360,10"
+              fill="none" stroke="#3b82f6" stroke-width="2"/>
+
+        <path d="M0,145 L15,142 L30,140 L45,132 L60,135 L75,128 L90,125 L105,127 L120,120 L135,122 L150,115 L165,117 L180,110 L195,113 L210,105 L225,102 L240,108 L255,98 L270,102 L285,95 L300,100 L315,90 L330,88 L345,93 L360,82"
+              fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background: #3b82f6;"></span>Reach</span>
+      <span><span class="dot" style="background: #f59e0b;"></span>Tips ($)</span>
+      <span style="margin-left: auto;">Peak Apr 12</span>
+    </div>
+  </div>
+
+  <!-- Top posts -->
+  <div class="panel">
+    <h2>Top posts · 30d</h2>
+    <div class="sub">Ranked by reach</div>
+
+    <div class="post-row">
+      <div class="t"><span class="kind">Essay</span>"What my mother's tiffin taught me about code review"</div>
+      <div class="meta">Apr 12 · long-form · in newsletter</div>
+      <div class="nums">
+        <span class="n"><b>4,108</b> views</span>
+        <span class="n"><b>412</b> ⬆</span>
+        <span class="n"><b>238</b> 🔖</span>
+        <span class="n tip"><b>$62</b> ☕</span>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div class="t"><span class="kind patron">Patron</span>"H-1B lottery postmortem — 3 years of data"</div>
+      <div class="meta">Apr 5 · Patrons only · 142 unlocks</div>
+      <div class="nums">
+        <span class="n"><b>2,840</b> views</span>
+        <span class="n"><b>280</b> ⬆</span>
+        <span class="n"><b>310</b> 🔖</span>
+        <span class="n tip"><b>$48</b> ☕</span>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div class="t"><span class="kind">Thread</span>"Looking for a Bharatanatyam teacher in Seattle"</div>
+      <div class="meta">Apr 18 · 38 helpful replies</div>
+      <div class="nums">
+        <span class="n"><b>2,105</b> views</span>
+        <span class="n"><b>94</b> ⬆</span>
+        <span class="n"><b>62</b> 🔖</span>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div class="t"><span class="kind">Post</span>"Why the Boston chapter vote matters"</div>
+      <div class="meta">Apr 14 · governance</div>
+      <div class="nums">
+        <span class="n"><b>1,842</b> views</span>
+        <span class="n"><b>208</b> ⬆</span>
+        <span class="n"><b>82</b> 🔖</span>
+        <span class="n tip"><b>$22</b> ☕</span>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div class="t"><span class="kind">Post</span>"Desi parent money anxiety, deconstructed"</div>
+      <div class="meta">Mar 28</div>
+      <div class="nums">
+        <span class="n"><b>1,504</b> views</span>
+        <span class="n"><b>176</b> ⬆</span>
+        <span class="n"><b>148</b> 🔖</span>
+        <span class="n tip"><b>$15</b> ☕</span>
+      </div>
+    </div>
+
+    <div style="text-align: center; padding-top: 10px;"><a href="#" style="color: var(--accent); font-size: 11px; font-weight: 500;">All posts →</a></div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="panel">
+    <h2>Newsletter open rates</h2>
+    <div class="sub">Last 4 issues · 30d avg 72%</div>
+
+    <div class="nl-row">
+      <div class="head"><b>"Tiffin = code review"</b><span class="rate high">81%</span></div>
+      <div class="d">Apr 12 · 1,142 subs</div>
+      <div class="bar"><div class="f" style="width: 81%;"></div></div>
+    </div>
+    <div class="nl-row">
+      <div class="head"><b>"H-1B lottery data 🔒"</b><span class="rate high">92%</span></div>
+      <div class="d">Apr 5 · Patrons · 148 subs</div>
+      <div class="bar"><div class="f" style="width: 92%;"></div></div>
+    </div>
+    <div class="nl-row">
+      <div class="head"><b>"Diwali chapter roundup"</b><span class="rate mid">68%</span></div>
+      <div class="d">Mar 29 · 1,106 subs</div>
+      <div class="bar"><div class="f" style="width: 68%;"></div></div>
+    </div>
+    <div class="nl-row">
+      <div class="head"><b>"March mutual-aid digest"</b><span class="rate low">54%</span></div>
+      <div class="d">Mar 22 · 1,088 subs</div>
+      <div class="bar"><div class="f" style="width: 54%;"></div></div>
+    </div>
+  </div>
+
+  <!-- Payout -->
+  <div class="panel">
+    <h2>Supporter pool payout</h2>
+    <div class="sub">Apr 2026 · settles Apr 28</div>
+
+    <div class="payout-hero">
+      <div class="l">Est. April payout</div>
+      <div class="v">$184.20</div>
+      <div class="meta">$147 tips (95% of gross) + $37.20 Patron pool share · 482 Patrons × $15 × creator-pool %</div>
+    </div>
+
+    <div class="payout-split">
+      <div class="cell"><div class="l">Tips (95%)</div><div class="v">$147.00</div></div>
+      <div class="cell"><div class="l">Stripe fee</div><div class="v" style="color: #b45309;">−$7.74</div></div>
+      <div class="cell"><div class="l">Pool share</div><div class="v">$37.20</div></div>
+      <div class="cell"><div class="l">Next payout</div><div class="v" style="font-size: 11px;">Apr 28</div></div>
+    </div>
+
+    <div class="reminder">
+      <b>Tax:</b> YTD $1,248. If &gt; $600/yr we mail 1099-NEC in Jan. Add tax form at <a href="settings.html" style="color: #78350f;">Settings</a>.
+    </div>
+  </div>
+
+  <div class="honesty">
+    <h3>Why these look different</h3>
+    <p><b>No vanity reach.</b> "Views" = unique opens, not feed impressions. So your numbers look smaller here — and honest.</p>
+    <p style="margin-top: 6px;">No Supporter boost either (<a href="rules.html#s8">§8</a>). Reach jumps = real resonance.</p>
+  </div>
+
+  <div style="padding: 14px; text-align: center; font-size: 10px; color: var(--text-dim); line-height: 1.5;">
+    Updates hourly · On-platform engagement only
+  </div>
+
+</main>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html"><span class="ico">🔁</span>Exchange</a>
+</nav>
+
+</body>
+</html>

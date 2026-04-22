@@ -428,7 +428,8 @@
     <div class="step-dot done"><div class="bar"></div><div class="label"><b>✓</b> Identity</div></div>
     <div class="step-dot active"><div class="bar"></div><div class="label"><b>3</b> Code of Conduct</div></div>
     <div class="step-dot"><div class="bar"></div><div class="label"><b>4</b> Interests</div></div>
-    <div class="step-dot"><div class="bar"></div><div class="label"><b>5</b> Done</div></div>
+    <div class="step-dot"><div class="bar"></div><div class="label"><b>5</b> Support <i style="font-style: normal; color: var(--text-dim); font-weight: 400;">(optional)</i></div></div>
+    <div class="step-dot"><div class="bar"></div><div class="label"><b>6</b> Done</div></div>
   </div>
 </div>
 
@@ -600,11 +601,70 @@
     </details>
   </div>
 
-  <!-- Step 5: Done (collapsed preview) -->
+  <!-- Step 5: Support the community (OPTIONAL — skippable, preselects Free) -->
   <div class="card" style="margin-top: var(--sp-3); opacity: 0.5;">
     <details>
       <summary style="cursor: pointer; color: var(--text-muted); font-size: var(--fs-13); list-style: none;">
-        ◯ Step 5: Welcome (preview) ▾
+        ◯ Step 5: Support the community <i style="color: var(--text-dim); font-style: normal;">(optional · preview)</i> ▾
+      </summary>
+      <div style="margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--border);">
+
+        <div style="background: linear-gradient(180deg, #fffbeb, transparent); border: 1px dashed #fde68a; padding: 10px 14px; border-radius: var(--radius); margin-bottom: var(--sp-3); font-size: var(--fs-12); color: #78350f; display: flex; gap: 8px; align-items: flex-start;">
+          <span style="font-size: 14px;">💡</span>
+          <div>
+            <b>This step is optional — skipping is fine.</b> Most members stay on Free and use every essential feature. We show this once during onboarding and never again during normal use. Voting, mod contact, safety reports, privacy controls, and the CoC are <b>never paywalled</b>, regardless of what you pick here — see <a href="rules.html#s8" style="color: #78350f; text-decoration: underline;">CoC §8</a> (ratified <a href="governance.html" style="color: #78350f; text-decoration: underline;">Proposal #088</a>, 87% yes · Apr 14).
+          </div>
+        </div>
+
+        <h1 style="font-size: var(--fs-22); margin: 0 0 4px 0;">Want to chip in?</h1>
+        <p style="color: var(--text-muted); font-size: var(--fs-14); margin: 0 0 var(--sp-3) 0; line-height: 1.5;">Paid tiers are voluntary. 70% of every subscription flows to the community fund + creator pool, 30% to Stripe + infra. The fund pays for chapter micro-grants, insurance, and legal help for members in need.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: var(--sp-3);">
+          <label style="background: var(--accent-soft); border: 2px solid var(--accent); border-radius: var(--radius); padding: 14px 12px; cursor: pointer; position: relative;">
+            <span style="position: absolute; top: 8px; right: 8px; padding: 1px 6px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; border-radius: var(--radius); letter-spacing: 0.05em;">DEFAULT</span>
+            <input type="radio" name="ob-tier" checked style="margin-bottom: 8px;">
+            <div style="font-weight: 700; font-size: var(--fs-15);">Free</div>
+            <div style="font-family: var(--font-mono); font-size: var(--fs-13); color: var(--text-muted); margin: 2px 0 6px 0;">$0 / mo</div>
+            <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">Full community access. Vote, post, DM, Exchange, events, Directory. You'll never be nagged.</div>
+          </label>
+          <label style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 12px; cursor: pointer;">
+            <input type="radio" name="ob-tier" style="margin-bottom: 8px;">
+            <div style="font-weight: 700; font-size: var(--fs-15);">🌟 Supporter</div>
+            <div style="font-family: var(--font-mono); font-size: var(--fs-13); color: var(--text-muted); margin: 2px 0 6px 0;">$5 / mo</div>
+            <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">Ribbon, monthly thank-you digest, 12h early-RSVP window on events.</div>
+          </label>
+          <label style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 12px; cursor: pointer;">
+            <input type="radio" name="ob-tier" style="margin-bottom: 8px;">
+            <div style="font-weight: 700; font-size: var(--fs-15);">🏵️ Patron</div>
+            <div style="font-family: var(--font-mono); font-size: var(--fs-13); color: var(--text-muted); margin: 2px 0 6px 0;">$15 / mo</div>
+            <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">+ Patron-only newsletters & long-form posts, quarterly AMA access.</div>
+          </label>
+          <label style="background: linear-gradient(135deg, #fffbeb, var(--bg-elev)); border: 1px solid #fde68a; border-radius: var(--radius); padding: 14px 12px; cursor: pointer;">
+            <input type="radio" name="ob-tier" style="margin-bottom: 8px;">
+            <div style="font-weight: 700; font-size: var(--fs-15);">💎 Benefactor</div>
+            <div style="font-family: var(--font-mono); font-size: var(--fs-13); color: var(--text-muted); margin: 2px 0 6px 0;">$50 / mo</div>
+            <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">+ Benefactor events, credits in Annual Potluck, 1 free invite / quarter.</div>
+          </label>
+        </div>
+
+        <div style="background: var(--bg-sunken); padding: 10px 14px; border-radius: var(--radius); font-size: var(--fs-12); color: var(--text-muted); margin-bottom: var(--sp-3); line-height: 1.5;">
+          <b style="color: var(--text);">What a paid tier never does:</b> It never changes your voting weight (all members = 1 vote). It never gives you algorithmic boost (all posts use the same sort). It never removes the CoC, the mod-contact link, the safety-report form, or the privacy controls — those stay free forever. Creators choose per-post whether to gate content; default is free. Full rules: <a href="rules.html#s8" style="color: var(--accent);">CoC §8</a>.
+        </div>
+
+        <div style="display: flex; gap: var(--sp-3); align-items: center; padding-top: var(--sp-3); border-top: 1px solid var(--border);">
+          <button class="btn btn-primary">Continue on Free →</button>
+          <button class="btn">Subscribe & continue</button>
+          <div style="margin-left: auto; font-size: var(--fs-12); color: var(--text-muted);">You can change this anytime in <a href="settings.html#s-billing" style="color: var(--accent);">Settings → Billing</a>. One-click cancel.</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Step 6: Done (collapsed preview) -->
+  <div class="card" style="margin-top: var(--sp-3); opacity: 0.5;">
+    <details>
+      <summary style="cursor: pointer; color: var(--text-muted); font-size: var(--fs-13); list-style: none;">
+        ◯ Step 6: Welcome (preview) ▾
       </summary>
       <div style="margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--border);">
         <div class="done-hero">

@@ -150,6 +150,7 @@
   .prop-head .type-chip.chapter { background: #dbeafe; color: #1e40af; }
   .prop-head .type-chip.budget { background: #dcfce7; color: #166534; }
   .prop-head .type-chip.general { background: var(--bg-sunken); color: var(--text-muted); }
+  .prop-head .type-chip.partner { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #78350f; }
 
   .prop-head .status-chip {
     padding: 2px 8px;
@@ -414,11 +415,12 @@
   <aside class="g-side">
     <div class="section">
       <h3>Proposal type</h3>
-      <a href="#" class="active">📜 All open <span class="c">7</span></a>
+      <a href="#" class="active">📜 All open <span class="c">8</span></a>
       <a href="#"><span class="dot" style="background:#c2410c;"></span> Mod election <span class="c">1</span></a>
       <a href="#"><span class="dot" style="background:#86198f;"></span> Rule change <span class="c">3</span></a>
       <a href="#"><span class="dot" style="background:#1e40af;"></span> Chapter <span class="c">1</span></a>
       <a href="#"><span class="dot" style="background:#166534;"></span> Budget <span class="c">1</span></a>
+      <a href="#"><span class="dot" style="background:#f59e0b;"></span> Partner spotlight <span class="c">1</span></a>
       <a href="#"><span class="dot" style="background:var(--text-dim);"></span> General <span class="c">1</span></a>
     </div>
     <div class="section">
@@ -449,8 +451,8 @@
       <h1>Governance & proposals</h1>
       <div class="lede">How we make decisions together. Anyone at <span class="tier-badge verified" style="font-size: 10px;">🪪 Verified</span>+ can vote. Proposals need <span class="tier-badge trusted" style="font-size: 10px;">🟣 Trusted</span>+ to open, 3 co-sponsors to reach a vote, simple majority and 200+ voters over 7 days to pass.</div>
       <div class="stats">
-        <div><b>7</b> open proposals</div>
-        <div><b>84</b> in archive</div>
+        <div><b>8</b> open proposals</div>
+        <div><b>85</b> in archive</div>
         <div><b>1,247</b> unique voters (last 90d)</div>
         <div>Participation rate: <b>42%</b></div>
       </div>
@@ -463,8 +465,8 @@
 
     <div class="toolbar">
       <div class="tabs">
-        <a href="#" class="active">Open <span class="c">7</span></a>
-        <a href="#">Passed <span class="c">62</span></a>
+        <a href="#" class="active">Open <span class="c">8</span></a>
+        <a href="#">Passed <span class="c">63</span></a>
         <a href="#">Failed <span class="c">22</span></a>
         <a href="#">Drafts <span class="c">2</span></a>
       </div>
@@ -746,8 +748,62 @@
       </div>
     </div>
 
+    <!-- P6: Partner spotlight (NEW proposal type) -->
+    <div class="prop">
+      <div class="prop-head">
+        <div>
+          <div class="meta-row">
+            <span class="type-chip partner">Partner spotlight</span>
+            <span class="status-chip open"><span class="d"></span> Open · 4d left</span>
+            <span>Proposal #089</span>
+          </div>
+          <h2><a href="partners.html">Feature "Desi Comedy Fest SF" as a 2-week Community Partner spotlight</a></h2>
+          <div class="by">
+            by <span class="avatar avatar-sm c4">RS</span> <a href="#">Rohit S.</a>
+            <span class="tier-badge trusted" style="font-size: 9px;">🟣 Trusted</span>
+            · co-sponsored by 3 SF-chapter members
+          </div>
+        </div>
+        <div class="countdown">
+          closes<b>4d 6h</b>Apr 25
+        </div>
+      </div>
+
+      <div class="prop-body">
+        <div class="summary">
+          <b>Proposal:</b> spotlight the Desi Comedy Fest SF (May 3–5) on <a href="partners.html">Community Partners</a> for 2 weeks. Non-profit, diaspora-run, 4th year. In return: 10% discount code for community members, no algorithmic boost, clear "Community Partner" ribbon on every placement. Ends May 5, automatically.
+          <br><br>
+          <span style="font-size: 11px; color: var(--text-muted);">ℹ Partner spotlights are NOT paid ads — per CoC §8 and the <a href="#" style="color: var(--accent);">failed #080 sponsored-posts vote</a>. This is community-voted diaspora-org recognition.</span>
+        </div>
+
+        <div class="vote-grid">
+          <div class="vote-bar yes" style="flex: 68;"><span class="pct">68%</span><span class="count">312 yes</span></div>
+          <div class="vote-bar no" style="flex: 19;"><span class="pct">19%</span><span class="count">87 no</span></div>
+          <div class="vote-bar abstain" style="flex: 13;"><span class="pct">13%</span><span class="count">61 abst.</span></div>
+        </div>
+
+        <div class="quorum-bar">
+          <span>Quorum</span>
+          <div class="track">
+            <div class="fill hit" style="width: 100%;"></div>
+            <div class="marker" style="left: 16.6%;"></div>
+          </div>
+          <span class="val"><b>460</b> / 200 min · ✓ met</span>
+        </div>
+      </div>
+
+      <div class="prop-foot">
+        <span class="my-vote pending">🗳 Not voted</span>
+        <span>💬 <a href="#" style="color: var(--text-muted);">52 comments</a></span>
+        <span>🏢 <a href="partners.html" style="color: var(--text-muted);">See active partners</a></span>
+        <div class="links">
+          <a href="#">👁 Watch</a>
+        </div>
+      </div>
+    </div>
+
     <div style="text-align: center; padding: var(--sp-3); color: var(--text-dim); font-size: var(--fs-12);">
-      <a href="#" style="color: var(--accent); font-weight: 500;">Show 2 more open proposals →</a>
+      <a href="#" style="color: var(--accent); font-weight: 500;">Show 1 more open proposal →</a>
     </div>
 
   </div>
@@ -798,6 +854,10 @@
       <h3>Recently decided</h3>
       <div class="past-row">
         <div class="r"><span class="result passed">passed</span></div>
+        <div class="body"><div class="t"><a href="rules.html#s8">Ratify paid Supporter tier & premium content opt-in</a></div><div class="when">87% yes · Apr 14 · #088 · CoC bumped to v3.3</div></div>
+      </div>
+      <div class="past-row">
+        <div class="r"><span class="result passed">passed</span></div>
         <div class="body"><div class="t"><a href="#">Add plain-text email option in newsletter preferences</a></div><div class="when">88% yes · Apr 7 · #082</div></div>
       </div>
       <div class="past-row">
@@ -816,7 +876,7 @@
         <div class="r"><span class="result failed">failed</span></div>
         <div class="body"><div class="t"><a href="#">Cap chapter size at 500 members</a></div><div class="when">12% yes · Feb 22 · #078</div></div>
       </div>
-      <a href="#" style="font-size: 11px; color: var(--accent); font-weight: 500;">See full archive (84) →</a>
+      <a href="#" style="font-size: 11px; color: var(--accent); font-weight: 500;">See full archive (85) →</a>
     </div>
 
     <div class="rail-card">

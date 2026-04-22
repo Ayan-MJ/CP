@@ -394,6 +394,8 @@
       <a href="#"><span class="ico">✉</span>Mod mail <span class="c">4</span></a>
       <a href="#"><span class="ico">🏷</span>Flagged posts <span class="c">6</span></a>
       <a href="#"><span class="ico">📜</span>Appeals <span class="c">2</span></a>
+      <a href="#" style="background: linear-gradient(90deg, #fffbeb, transparent); color: #78350f;"><span class="ico">🤝</span>Partner applications <span class="c" style="background: #fef3c7; color: #78350f;">3</span></a>
+      <a href="#" style="background: linear-gradient(90deg, #fffbeb, transparent); color: #78350f;"><span class="ico">💳</span>Subscription disputes <span class="c" style="background: #fef3c7; color: #78350f;">2</span></a>
     </div>
     <div class="section">
       <h3>History</h3>
@@ -447,6 +449,8 @@
       <div class="m-tabs">
         <a href="#" class="active urgent">🚨 Reports <span class="c">12</span></a>
         <a href="#">✋ Applications <span class="c">8</span></a>
+        <a href="#">🤝 Partner apps <span class="c" style="background: #fef3c7; color: #78350f;">3</span></a>
+        <a href="#">💳 Sub disputes <span class="c" style="background: #fef3c7; color: #78350f;">2</span></a>
         <a href="#">✉ Mod mail <span class="c">4</span></a>
         <a href="#">📋 Actions log</a>
         <div class="filter">Filter: <b>All · Unassigned ▾</b></div>
@@ -624,6 +628,45 @@
           </div>
         </div>
 
+        <!-- Report 4.5: Subscription dispute (NEW per CoC §8) -->
+        <div class="rep" style="background: linear-gradient(90deg, rgba(254, 243, 199, 0.35), transparent); border-left: 3px solid #f59e0b;">
+          <div class="main-col">
+            <div class="meta">
+              <span class="reason" style="background: #fef3c7; color: #78350f;">💳 Subscription dispute</span>
+              <span>Ticket #SD-041</span>
+              <span>· opened 3h ago</span>
+              <span style="color: #854d0e;">· refund window: 11 days left</span>
+            </div>
+            <div style="font-size: var(--fs-14); font-weight: 600; margin-bottom: 2px;">
+              Patron ($15/mo) requests cancellation + partial refund — "didn't realize auto-renewal"
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted);">From: <b>Rahul V.</b> (Supporter since Jan) · Last charge: Apr 19 ($15.00) · Next charge: May 19 · Stripe ID: sub_1PqX…</div>
+
+            <div class="reporters">
+              Member says: <span class="r-note">"Signed up in Jan for one month to read Kavya's Tamil essay, didn't realize it renewed. I've gotten 3 more charges. I'd like the last two refunded since I haven't opened any Patron content in those months."</span>
+              <br>Per <a href="rules.html#s8" style="color: var(--accent);">§8</a>: 14-day refund is automatic; older charges are discretionary. Engagement log confirms 0 Patron opens in Feb/Mar.
+            </div>
+          </div>
+
+          <div class="ctx-col">
+            <div class="hdr">Billing context</div>
+            <div class="row"><span>Supporter tier</span><b>🏵️ Patron ($15)</b></div>
+            <div class="row"><span>Paid this yr</span><b>$60 (4× mo)</b></div>
+            <div class="row"><span>Patron content opens</span><b>1 of 14</b></div>
+            <div class="row"><span>Prior disputes</span><b>0</b></div>
+            <div class="row"><span>Fund impact</span><b>−$42 (70% of 2)</b></div>
+          </div>
+
+          <div class="actions">
+            <button style="background: #dcfce7; color: #166534;">✓ Refund last 2 + cancel</button>
+            <button>Refund 14-day only + cancel</button>
+            <button>Cancel w/o refund</button>
+            <button class="dismiss">Escalate to finance</button>
+            <div class="spacer"></div>
+            <div class="assigned" style="color: #854d0e;">Claimed by Anita K.</div>
+          </div>
+        </div>
+
         <!-- Report 4: Off-topic -->
         <div class="rep">
           <div class="main-col">
@@ -720,6 +763,27 @@
 
     <div class="rail-card">
       <h3>📋 Recent mod actions <span style="font-weight: 500; text-transform: none; font-size: 10px; color: var(--text-muted);">(public)</span></h3>
+      <div class="log-item" style="background: linear-gradient(90deg, rgba(254, 243, 199, 0.3), transparent); border-left: 2px solid #f59e0b; padding-left: 6px;">
+        <div class="ico">💵</div>
+        <div class="body">
+          <b>@anita_k</b> refunded <b>u/rahul_v</b> — 2 months × $15 per <b>§8 Supporter</b> (unused Patron access).
+          <div class="when">30m ago · #SD-040 · $30.00 reversed · fund impact −$42</div>
+        </div>
+      </div>
+      <div class="log-item" style="background: linear-gradient(90deg, rgba(254, 226, 226, 0.3), transparent); border-left: 2px solid #dc2626; padding-left: 6px;">
+        <div class="ico">🚫</div>
+        <div class="body">
+          <b>@nikhil_s</b> revoked Benefactor badge from <b>u/chargeback_guy</b> — tier fraud (§8 fraudulent dispute after accessing content).
+          <div class="when">2h ago · #TF-007 · Stripe chargeback lost · Benefactor perks removed, account suspended 30d</div>
+        </div>
+      </div>
+      <div class="log-item" style="background: linear-gradient(90deg, rgba(254, 243, 199, 0.3), transparent); border-left: 2px solid #f59e0b; padding-left: 6px;">
+        <div class="ico">🤝</div>
+        <div class="body">
+          <b>@anita_k</b> approved Community Partner application from <b>Desi Comedy Fest SF</b> → queued for vote (<a href="governance.html" style="color: var(--accent);">#089</a>).
+          <div class="when">6h ago · PA-012 · Goes live in feed May 2 if passes</div>
+        </div>
+      </div>
       <div class="log-item">
         <div class="ico">🗑</div>
         <div class="body">

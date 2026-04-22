@@ -133,6 +133,7 @@
   .prop .type-chip.chapter { background: #dbeafe; color: #1e40af; }
   .prop .type-chip.budget { background: #dcfce7; color: #166534; }
   .prop .type-chip.general { background: var(--bg-sunken); color: var(--text-muted); }
+  .prop .type-chip.partner { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #78350f; }
 
   .prop .status-chip {
     padding: 1px 6px;
@@ -386,8 +387,8 @@
     <h1>Proposals & votes</h1>
     <div class="lede">How we make decisions together. <span class="tier-badge verified" style="font-size: 9px;">🪪 Verified</span>+ can vote. See <a href="rules.html#s7" style="color: var(--accent);">CoC §7</a> for the full process.</div>
     <div class="stats">
-      <div class="stat"><b>7</b><span>open</span></div>
-      <div class="stat"><b>84</b><span>archive</span></div>
+      <div class="stat"><b>8</b><span>open</span></div>
+      <div class="stat"><b>85</b><span>archive</span></div>
       <div class="stat"><b>1.2k</b><span>voters</span></div>
       <div class="stat"><b>42%</b><span>turnout</span></div>
     </div>
@@ -402,17 +403,18 @@
   </div>
 
   <div class="filter-row">
-    <div class="chip active">📜 All <span class="c">7</span></div>
+    <div class="chip active">📜 All <span class="c">8</span></div>
     <div class="chip"><span class="dot" style="background:#c2410c;"></span>Election <span class="c">1</span></div>
     <div class="chip"><span class="dot" style="background:#86198f;"></span>Rule <span class="c">3</span></div>
     <div class="chip"><span class="dot" style="background:#1e40af;"></span>Chapter <span class="c">1</span></div>
     <div class="chip"><span class="dot" style="background:#166534;"></span>Budget <span class="c">1</span></div>
+    <div class="chip"><span class="dot" style="background:#f59e0b;"></span>Partner <span class="c">1</span></div>
     <div class="chip"><span class="dot" style="background:var(--text-dim);"></span>General <span class="c">1</span></div>
   </div>
 
   <div class="tab-row">
-    <a href="#" class="active">Open <span class="c">7</span></a>
-    <a href="#">Passed <span class="c">62</span></a>
+    <a href="#" class="active">Open <span class="c">8</span></a>
+    <a href="#">Passed <span class="c">63</span></a>
     <a href="#">Failed <span class="c">22</span></a>
     <a href="#">Mine <span class="c">2</span></a>
   </div>
@@ -638,6 +640,51 @@
     </div>
   </div>
 
+  <!-- P6: Partner spotlight (new proposal type) -->
+  <div class="prop">
+    <div class="meta">
+      <span class="type-chip partner">Partner spotlight</span>
+      <span class="status-chip open"><span class="d"></span> 4d left</span>
+      <span>#089</span>
+    </div>
+    <h2><a href="#">Feature "Desi Comedy Fest SF" as a 2-week Community Partner spotlight</a></h2>
+    <div class="by">
+      <span class="avatar avatar-sm c3">PS</span>
+      <a href="#">Priya S.</a>
+      <span class="tier-badge trusted" style="font-size: 9px;">🟣 Trusted</span>
+      · +4 co-sponsors
+    </div>
+    <div class="summary">
+      Diaspora-owned comedy fest (Bay Area, 8th yr). Window: <b>May 5 – May 19</b>. Ribbon + `<span class="tier-badge" style="font-size: 9px; background: #fde68a; color: #78350f;">partner-card</span>` only — no algorithmic boost. Per <a href="rules.html#s8" style="color: var(--accent);">CoC §8</a>, distinct from #080 (failed). <a href="#" style="color: var(--accent);">Disclosure →</a>
+    </div>
+
+    <div class="vote-grid">
+      <div class="vote-bar yes" style="flex: 68;">68%</div>
+      <div class="vote-bar no" style="flex: 19;">19%</div>
+      <div class="vote-bar abstain" style="flex: 13;">13%</div>
+    </div>
+
+    <div class="quorum">
+      <span>Quorum</span>
+      <div class="track">
+        <div class="fill" style="width: 100%;"></div>
+        <div class="marker" style="left: 16.6%;"></div>
+      </div>
+      <b>460</b> / 200 ✓
+    </div>
+
+    <div class="vote-btns">
+      <button class="yes">✓ Yes</button>
+      <button class="no">✕ No</button>
+      <button class="abstain">Abstain</button>
+    </div>
+
+    <div class="foot-row">
+      <a href="#">💬 58 comments</a>
+      <a href="partners.html">🎟 Partner application</a>
+    </div>
+  </div>
+
   <div style="text-align: center; padding: var(--sp-3); background: var(--bg-elev); border-bottom: 1px solid var(--border);">
     <a href="#" style="color: var(--accent); font-size: var(--fs-13); font-weight: 500;">Show 2 more open proposals →</a>
   </div>
@@ -651,6 +698,13 @@
   <!-- Recently decided -->
   <div class="past-list">
     <div class="h3">Recently decided</div>
+    <div class="past-row">
+      <span class="result passed">passed</span>
+      <div class="body">
+        <div class="t"><a href="rules.html#s8">Ratify paid Supporter tier & premium content opt-in</a></div>
+        <div class="w">87% yes · Apr 14 · #088 · CoC → v3.3</div>
+      </div>
+    </div>
     <div class="past-row">
       <span class="result passed">passed</span>
       <div class="body">
@@ -687,7 +741,7 @@
       </div>
     </div>
     <div style="text-align: center; padding: 12px; border-top: 1px solid var(--border);">
-      <a href="#" style="color: var(--accent); font-size: 11px; font-weight: 500;">Full archive (84) →</a>
+      <a href="#" style="color: var(--accent); font-size: 11px; font-weight: 500;">Full archive (85) →</a>
     </div>
   </div>
 

@@ -173,6 +173,13 @@
   .issue .body .meta .chip.events { background: #fef3c7; color: #92400e; }
   .issue .body .meta .chip.jobs { background: #dcfce7; color: #166534; }
   .issue .body .meta .chip.culture { background: #fae8ff; color: #86198f; }
+  .issue .body .meta .chip.patron { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #451a03; font-weight: 600; }
+  .issue.locked { background: linear-gradient(180deg, rgba(254, 243, 199, 0.3) 0%, var(--bg-elev) 100%); border-color: #fde68a; }
+  .issue.locked .body .title a { color: var(--text); }
+  .issue.locked .body .snip { color: var(--text-muted); position: relative; padding-right: 20px; }
+  .issue.locked .body .snip::after { content: "…"; color: #78350f; font-weight: 700; }
+  .issue.locked .action .btn { background: #f59e0b; color: #fff; border-color: #d97706; }
+  .issue.locked .action .opens { color: #78350f; }
   .issue .action {
     display: flex;
     flex-direction: column;
@@ -298,6 +305,13 @@
       <a href="#"><span>🕯️</span> Tributes & memorials</a>
     </div>
 
+    <div class="section">
+      <h2>Access</h2>
+      <a href="#"><span>🌐</span> Free & public <span class="c">140</span></a>
+      <a href="#"><span>🔒</span> Patrons-only <span class="c">2</span></a>
+      <a href="support.html" style="font-size: 11px; color: #78350f; background: #fffbeb; border: 1px dashed #fde68a;"><span>💡</span> Why paywalled? <span class="c" style="color: #854d0e;">§8</span></a>
+    </div>
+
     <hr class="hr">
     <div style="font-size: var(--fs-11); color: var(--text-muted); padding: 0 var(--sp-2); line-height: 1.5;">
       Want to write an issue? Drop a pitch in <a href="#" style="color: var(--accent);">#newsletter-pitches</a> or DM a mod.
@@ -316,6 +330,7 @@
         <div><b>5</b> active newsletters</div>
         <div><b>38</b> contributors</div>
         <div><b>11k</b> total subscribers</div>
+        <div style="margin-left: auto; padding: 2px 10px; background: #fffbeb; border: 1px dashed #fde68a; border-radius: var(--radius-pill); color: #78350f;"><b>2</b> 🔒 Patrons-only · <a href="rules.html#s8" style="color: #78350f; text-decoration: underline;">§8</a></div>
       </div>
     </div>
 
@@ -391,14 +406,14 @@
       <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">37% open rate</span></div>
     </div>
 
-    <div class="issue">
+    <div class="issue locked">
       <div class="when"><div class="d">28</div><div class="m">Mar</div></div>
       <div class="body">
-        <div class="title"><a href="#">Culture letter: "The mother tongue at 40" — on re-learning Tamil as an adult</a></div>
-        <div class="snip">Essay by Kavya Pillai on what it took to hold an hour-long phone call with her grandmother in Tamil after 20 years of losing it. Includes her resource list.</div>
-        <div class="meta"><span class="chip culture">Culture & Language</span> <b>Kavya Pillai</b> · 22-min read · <span>📖 2.8k opens</span> · <span>💬 187 replies</span></div>
+        <div class="title"><a href="#">🔒 Culture letter: "The mother tongue at 40" — on re-learning Tamil as an adult</a></div>
+        <div class="snip">Essay by Kavya Pillai on what it took to hold an hour-long phone call with her grandmother in Tamil after 20 years of losing it. Includes her resource list. Preview: "The morning I realized I couldn't remember the word for <i>courtyard</i>, I sat on the kitchen floor and cried. Not because I'd lost a word, but because I</div>
+        <div class="meta"><span class="chip patron">🔒 Patrons only</span> <span class="chip culture">Culture & Language</span> <b>Kavya Pillai</b> · 22-min read · <a href="support.html" style="color: #78350f; font-weight: 600;">Subscribe to read →</a></div>
       </div>
-      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">52% open rate</span></div>
+      <div class="action"><a href="support.html" class="btn btn-sm">🔒 Unlock</a><span class="opens">Patron · $15/mo</span></div>
     </div>
 
     <div class="issue">
@@ -421,14 +436,14 @@
       <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">35% open rate</span></div>
     </div>
 
-    <div class="issue">
+    <div class="issue locked">
       <div class="when"><div class="d">14</div><div class="m">Mar</div></div>
       <div class="body">
-        <div class="title"><a href="#">Elders' corner #11 — "Letters I never sent home"</a></div>
-        <div class="snip">Four pieces from the 60+ circle: Sudha auntie on saving for grandchildren, Ramesh uncle on cricket and grief, Vimla auntie on cooking for one, and a poem from Harish uncle.</div>
-        <div class="meta"><span class="chip" style="background:#ffe4e6; color:#9f1239;">Elders' corner</span> <b>Curated by Anita K.</b> · 15-min read · <span>📖 1.4k opens</span></div>
+        <div class="title"><a href="#">🔒 Elders' corner #11 — "Letters I never sent home"</a></div>
+        <div class="snip">Four pieces from the 60+ circle: Sudha auntie on saving for grandchildren, Ramesh uncle on cricket and grief, Vimla auntie on cooking for one, and a poem from Harish uncle. Preview: "I was 63 the first time I wrote down a recipe for one person. Not because I live alone — my son visits — but</div>
+        <div class="meta"><span class="chip patron">🔒 Patrons only</span> <span class="chip" style="background:#ffe4e6; color:#9f1239;">Elders' corner</span> <b>Curated by Anita K.</b> · 15-min read · <a href="support.html" style="color: #78350f; font-weight: 600;">Subscribe to read →</a></div>
       </div>
-      <div class="action"><a href="#" class="btn btn-sm">Read</a><span class="opens">61% open rate</span></div>
+      <div class="action"><a href="support.html" class="btn btn-sm">🔒 Unlock</a><span class="opens">Patron · $15/mo</span></div>
     </div>
 
     <div class="issue">

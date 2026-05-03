@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>u/priya — Community Platform</title>
+<title>Priya Iyer — Community Platform</title>
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/app.css">
 <style>
@@ -44,7 +44,7 @@
     color: var(--text-dim);
   }
   .p-header .stats b { display: block; color: var(--text); font-size: var(--fs-16); font-weight: 600; }
-  .p-header .flairs { display: flex; gap: 4px; margin-top: var(--sp-2); flex-wrap: wrap; }
+  .p-header .role-tags { display: flex; gap: 4px; margin-top: var(--sp-2); flex-wrap: wrap; }
   .p-header .ctas { margin-left: auto; display: flex; gap: var(--sp-2); flex-shrink: 0; }
 
   .p-tabs {
@@ -231,16 +231,16 @@
     <div class="p-header">
       <span class="avatar avatar-lg c1" style="width:96px; height:96px; font-size:34px;">PI</span>
       <div style="flex:1; min-width:0;">
-        <h1 class="name" style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">Priya Iyer <span class="tier-badge trusted" title="Trusted — invited by 2 mods OR 6-month member with clean record. Can start proposals and vouch for applicants.">🟣 Trusted</span></h1>
-        <div class="handle">u/priya · she/her · Joined Jan 2024 · <a href="rules.html" style="color: var(--accent);">What do tiers mean?</a></div>
+        <h1 class="name" style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap;">Priya Iyer <span class="tier-badge trusted" title="Trusted — invited by 2 mods OR 6-month member with clean record. Can start proposals and vouch for applicants.">🟣 Trusted</span> <span class="supporter-badge benefactor" title="Benefactor — paid Supporter tier since Mar 2024. Orthogonal to trust tier; zero effect on capabilities or reach. See CoC §8.">💎 Benefactor · since Mar 2024</span></h1>
+        <div class="handle">Priya Iyer · she/her · Joined Jan 2024 · <a href="rules.html" style="color: var(--accent);">What do tiers mean?</a></div>
         <div class="headline">Hindustani vocal musician & teacher. Trying to build a small but stubborn classical scene in the NJ diaspora.</div>
-        <div class="flairs">
-          <span class="flair host">🎤 Event Host</span>
-          <span class="flair mentor">🧭 Open to mentor</span>
-          <span class="flair verified">✓ Verified</span>
-          <span class="flair">🌟 Top contributor</span>
-          <span class="flair">📍 Edison, NJ</span>
-          <span class="flair">2nd generation</span>
+        <div class="role-tags">
+          <span class="role-tag host">🎤 Event Host</span>
+          <span class="role-tag mentor">🧭 Open to mentor</span>
+          <span class="role-tag verified">✓ Verified</span>
+          <span class="role-tag">🌟 Top contributor</span>
+          <span class="role-tag">📍 Edison, NJ</span>
+          <span class="role-tag">2nd generation</span>
         </div>
         <div class="stats">
           <div><b>47</b>posts</div>
@@ -253,6 +253,7 @@
       <div class="ctas">
         <button class="btn btn-primary">✉ Message</button>
         <button class="btn">+ Follow</button>
+        <button class="btn tip-jar" title="Send a one-time tip — 95% to Priya, 5% covers Stripe fee" style="padding: 6px 12px; font-size: var(--fs-13);">☕ Tip creator</button>
         <button class="btn">⋯</button>
       </div>
     </div>
@@ -315,115 +316,85 @@
     </div>
 
     <div class="p-feed">
-      <article class="post-row">
-        <div class="vote">
-          <div class="up active">▲</div>
-          <div class="count">24</div>
-          <div class="down">▼</div>
-        </div>
-        <div>
-          <div class="meta">
+      <article class="post-card">
+        <div class="meta">
             <span class="type-pill">Event</span>
-            <span class="tag">t/music</span>
+            <span class="tag">#music</span>
             <span>· 2h</span>
           </div>
           <div class="title">Hosting a gathering this Saturday — classical music back in the community</div>
           <div class="snippet">Open to all. Bringing together classical musicians across NJ/NY metro for an evening of Hindustani and Carnatic. Chai, light dinner.</div>
           <div class="footer">
+            <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">24</span> <span class="lbl">support</span></button>
             <a href="#">💬 5 comments</a>
             <a href="#">📅 Going (12)</a>
             <button>↗ Share</button>
             <button>⭐ Save</button>
           </div>
-        </div>
       </article>
 
-      <article class="post-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">88</div>
-          <div class="down">▼</div>
-        </div>
-        <div>
-          <div class="meta">
+      <article class="post-card">
+        <div class="meta">
             <span class="type-pill">Text</span>
-            <span class="tag">t/music</span>
+            <span class="tag">#music</span>
             <span>· 3d</span>
           </div>
           <div class="title">A beginner's guide to listening to a khayal (for people who didn't grow up with it)</div>
           <div class="snippet">You don't need to know the raag. Five things to listen for, in order. Warning: once you hear the third one you can't un-hear it.</div>
           <div class="footer">
+            <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">88</span> <span class="lbl">support</span></button>
             <a href="#">💬 47 comments</a>
             <button>↗ Share</button>
             <button>⭐ Save</button>
           </div>
-        </div>
       </article>
 
-      <article class="post-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">36</div>
-          <div class="down">▼</div>
-        </div>
-        <div>
-          <div class="meta">
+      <article class="post-card">
+        <div class="meta">
             <span class="type-pill">Image</span>
-            <span class="tag">t/music</span>
+            <span class="tag">#music</span>
             <span>· 1w</span>
           </div>
           <div class="title">From my last concert in Princeton — the audience was 60% non-Indian</div>
           <div class="snippet">Something is shifting. Thirty years ago this room would have been empty or 100% desi. Hopeful about the future of this music here.</div>
           <div class="footer">
+            <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">36</span> <span class="lbl">support</span></button>
             <a href="#">💬 22 comments</a>
             <button>↗ Share</button>
             <button>⭐ Save</button>
           </div>
-        </div>
       </article>
 
-      <article class="post-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">54</div>
-          <div class="down">▼</div>
-        </div>
-        <div>
-          <div class="meta">
+      <article class="post-card">
+        <div class="meta">
             <span class="type-pill">Discussion</span>
-            <span class="tag">t/language</span>
+            <span class="tag">#language</span>
             <span>· 2w</span>
           </div>
           <div class="title">Teaching my niece Tamil through song lyrics — what went right and wrong</div>
           <div class="snippet">Lyrics are sticky but they also embed really old grammar and extremely lovelorn metaphors. Funny results below.</div>
           <div class="footer">
+            <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">54</span> <span class="lbl">support</span></button>
             <a href="#">💬 31 comments</a>
             <button>↗ Share</button>
             <button>⭐ Save</button>
           </div>
-        </div>
       </article>
 
-      <article class="post-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">19</div>
-          <div class="down">▼</div>
-        </div>
-        <div>
-          <div class="meta">
+      <article class="post-card">
+        <div class="meta">
             <span class="type-pill">Text</span>
-            <span class="tag">t/diaspora</span>
+            <span class="tag">#diaspora</span>
             <span>· 3w</span>
           </div>
           <div class="title">Visited my guru's house in Pune last month. Notes on what's changing in the traditional schools.</div>
           <div class="snippet">The old gurukul system is quietly evolving to accommodate students who can only commit remotely. Not sure how I feel — preservation vs adaptation.</div>
           <div class="footer">
+            <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">19</span> <span class="lbl">support</span></button>
             <a href="#">💬 58 comments</a>
             <button>↗ Share</button>
             <button>⭐ Save</button>
           </div>
-        </div>
       </article>
 
     </div>
@@ -458,15 +429,15 @@
       <h3>Endorsed by members</h3>
       <div class="testimonial">
         <div class="quote">"One of the few people keeping Hindustani vocal alive in the NJ diaspora. Her concerts are warm and inviting."</div>
-        <div class="by"><span class="avatar avatar-sm c6">RV</span> u/ravi · Elder</div>
+        <div class="by"><span class="avatar avatar-sm c6">RV</span> Ravi Venkatesh · Elder</div>
       </div>
       <div class="testimonial">
         <div class="quote">"Hosts the best gatherings in Edison. Not performative, actually musical."</div>
-        <div class="by"><span class="avatar avatar-sm c3">RS</span> u/roshni</div>
+        <div class="by"><span class="avatar avatar-sm c3">RS</span> Roshni Sharma</div>
       </div>
       <div class="testimonial">
         <div class="quote">"Taught my daughter for 2 years. Patient, structured, serious without being harsh."</div>
-        <div class="by"><span class="avatar avatar-sm c5">NM</span> u/neha · Mod</div>
+        <div class="by"><span class="avatar avatar-sm c5">NM</span> Neha Menon · Mod</div>
       </div>
     </div>
 

@@ -562,9 +562,9 @@
       <div style="margin-top: var(--sp-3);">
         <label style="font-size: var(--fs-12); font-weight: 500; color: var(--text-muted); display: block; margin-bottom: 4px;">Topic & tags</label>
         <div class="tag-input">
-          <span class="chip">t/language <span>✕</span></span>
-          <span class="chip">t/parenting <span>✕</span></span>
-          <span class="chip">t/diaspora <span>✕</span></span>
+          <span class="chip">#language <span>✕</span></span>
+          <span class="chip">#parenting <span>✕</span></span>
+          <span class="chip">#diaspora <span>✕</span></span>
           <input type="text" placeholder="Add tag…">
         </div>
       </div>
@@ -714,12 +714,23 @@
         <div class="ss">
           <label>Audience</label>
           <select class="c-select">
-            <option>Everyone in the community</option>
-            <option selected>Parents topic only (t/parenting)</option>
-            <option>My chapter (Edison, NJ)</option>
-            <option>Connections only</option>
+            <optgroup label="Free — everyone">
+              <option>Everyone in the community</option>
+              <option selected>Parents topic only (#parenting)</option>
+              <option>My chapter (Edison, NJ)</option>
+              <option>Connections only</option>
+            </optgroup>
+            <optgroup label="Trust tiers (earned)">
+              <option>Verified members+ (no-signup-link visitors excluded)</option>
+              <option>Contributors+ (min. 5 posts, 30-day tenure)</option>
+              <option>Trusted members+ (9-month tenure)</option>
+            </optgroup>
+            <optgroup label="Supporter tiers (paid · per CoC §8)">
+              <option>🔒 Patrons-only ($15/mo)</option>
+              <option>🔒 Benefactors + early access (12h head start, then Patrons, then all)</option>
+            </optgroup>
           </select>
-          <span class="hint">Who can see and vote. Can't be changed after publish.</span>
+          <span class="hint">Who can see and vote. Trust tiers limit by capability; Supporter tiers are paid opt-in per <a href="rules.html#s8" style="color: var(--accent);">§8</a>. Voting/safety/mod contact never paywalled. Can't be changed after publish.</span>
         </div>
 
         <div class="ss">
@@ -778,6 +789,13 @@
           </div>
           <div class="toggle on"></div>
         </div>
+        <div class="toggle-row" style="background: linear-gradient(180deg, rgba(254, 243, 199, 0.3), transparent); border-left: 3px solid #f59e0b; padding-left: 8px;">
+          <div class="body">
+            <div class="label">Enable tip jar on this post <span class="supporter-badge free" style="font-size: 9px; margin-left: 4px; background: #fef3c7; color: #78350f; border-color: #fde68a;">☕ Tips</span></div>
+            <div class="desc">Readers can send a one-time tip ($1–$100). <b>95% to you</b> (after Stripe's $0.30 + 2.9%) — 5% fee kept by the platform. No cut to the community fund unless you opt to split. Per <a href="rules.html#s8" style="color: var(--accent);">§8</a>: tips are disclosed, never required, and unlock nothing. Default: off.</div>
+          </div>
+          <div class="toggle"></div>
+        </div>
         <div class="toggle-row">
           <div class="body">
             <div class="label">Pin to parenting topic for 48 hrs <span class="tier-badge mod" style="font-size: 9px; margin-left: 4px;">🛡 Mod only</span></div>
@@ -819,7 +837,7 @@
       <div class="preview-card">
         <div class="meta">
           <span class="type-pill">POLL</span>
-          <span>t/language · t/parenting</span>
+          <span>#language · #parenting</span>
         </div>
         <div style="font-size: 10px; color: var(--text-dim); margin-bottom: 4px;">by Priya Iyer · just now · Edison, NJ</div>
         <div class="title">What's holding back your kids from using their mother tongue at home?</div>

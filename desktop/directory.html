@@ -48,7 +48,7 @@
   .profile-preview .avatar-lg { width: 80px; height: 80px; font-size: 28px; }
   .profile-preview .name-lg { font-size: var(--fs-20); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
   .profile-preview .headline { font-size: var(--fs-13); color: var(--text-muted); margin-top: 2px; }
-  .profile-preview .flairs { display: flex; gap: 4px; margin-top: 6px; }
+  .profile-preview .role-tags { display: flex; gap: 4px; margin-top: 6px; }
   .profile-preview .ctas { margin-left: auto; display: flex; gap: var(--sp-2); }
   .info-grid { display: grid; grid-template-columns: 120px 1fr; row-gap: 8px; font-size: var(--fs-13); margin-top: var(--sp-3); }
   .info-grid dt { color: var(--text-dim); font-weight: 500; }
@@ -223,7 +223,7 @@
     <div class="member-row active">
       <span class="avatar c4">KP</span>
       <div>
-        <div class="name">Kavya Pillai <span class="tier-badge trusted">🟣 Trusted</span> <span class="flair mentor">🧭 Mentor</span> <span class="match-score">94% match</span></div>
+        <div class="name">Kavya Pillai <span class="tier-badge trusted">🟣 Trusted</span> <span class="role-tag mentor">🧭 Mentor</span> <span class="match-score">94% match</span></div>
         <div class="line2">Sr. Product Designer · 9 YOE · Edison, NJ</div>
         <div class="line3">🧑‍🏫 Mentored 8 · 🗣 English, Malayalam · 22 mutuals</div>
       </div>
@@ -232,7 +232,7 @@
     <div class="member-row">
       <span class="avatar c2">NM</span>
       <div>
-        <div class="name">Neha Menon <span class="tier-badge mod">🛡 Mod</span> <span class="flair mentor">🧭 Mentor</span> <span class="match-score">88% match</span></div>
+        <div class="name">Neha Menon <span class="tier-badge mod">🛡 Mod</span> <span class="role-tag mentor">🧭 Mentor</span> <span class="match-score">88% match</span></div>
         <div class="line2">Sr. Journalist · 12 YOE · Edison, NJ</div>
         <div class="line3">🧑‍🏫 Mentored 14 · Also: career pivots · 31 mutuals</div>
       </div>
@@ -241,7 +241,7 @@
     <div class="member-row">
       <span class="avatar c1">MP</span>
       <div>
-        <div class="name">Meera Patel <span class="tier-badge trusted">🟣 Trusted</span> <span class="flair mentor">🧭 Mentor</span> <span class="match-score">81% match</span></div>
+        <div class="name">Meera Patel <span class="tier-badge trusted">🟣 Trusted</span> <span class="role-tag mentor">🧭 Mentor</span> <span class="match-score">81% match</span></div>
         <div class="line2">Partner, Patel Law · 16 YOE · Edison, NJ</div>
         <div class="line3">🧑‍🏫 Mentored 6 · Immigration, entrepreneurship · 12 mutuals</div>
       </div>
@@ -250,7 +250,7 @@
     <div class="member-row">
       <span class="avatar c6">SG</span>
       <div>
-        <div class="name">Sanjay Gupta <span class="tier-badge contributor">🔵 Contributor</span> <span class="flair mentor">🧭 Mentor</span> <span class="match-score">76% match</span></div>
+        <div class="name">Sanjay Gupta <span class="tier-badge contributor">🔵 Contributor</span> <span class="role-tag mentor">🧭 Mentor</span> <span class="match-score">76% match</span></div>
         <div class="line2">Financial Advisor · 18 YOE · Edison, NJ</div>
         <div class="line3">🧑‍🏫 Mentored 11 · Retirement, tax planning · 6 mutuals</div>
       </div>
@@ -259,7 +259,7 @@
     <div class="member-row">
       <span class="avatar c5">AK</span>
       <div>
-        <div class="name">Aditya Krishnan <span class="flair mentor">🧭 Mentor</span> <span class="match-score">72% match</span></div>
+        <div class="name">Aditya Krishnan <span class="role-tag mentor">🧭 Mentor</span> <span class="match-score">72% match</span></div>
         <div class="line2">Staff Software Engineer · 11 YOE · Edison, NJ</div>
         <div class="line3">🧑‍🏫 Mentored 4 · Infra, interviews · 18 mutuals</div>
       </div>
@@ -268,7 +268,7 @@
     <div class="member-row">
       <span class="avatar c3">RS</span>
       <div>
-        <div class="name">Roshni Sharma <span class="flair mentor">🧭 Mentor</span> <span class="flair verified">✓</span></div>
+        <div class="name">Roshni Sharma <span class="role-tag mentor">🧭 Mentor</span> <span class="role-tag verified">✓</span></div>
         <div class="line2">Attending Physician · 10 YOE · Edison, NJ</div>
         <div class="line3">🧑‍🏫 Mentored 3 · Medical school, residency prep · 9 mutuals</div>
       </div>
@@ -277,7 +277,7 @@
     <div class="member-row">
       <span class="avatar c3">DV</span>
       <div>
-        <div class="name">Dev Venkatesh <span class="flair mentor">🧭 Mentor</span></div>
+        <div class="name">Dev Venkatesh <span class="role-tag mentor">🧭 Mentor</span></div>
         <div class="line2">Senior Teacher (HS) · 14 YOE · Edison, NJ</div>
         <div class="line3">🧑‍🏫 Mentored 5 · Teaching abroad, TEFL · 4 mutuals</div>
       </div>
@@ -286,7 +286,7 @@
     <div class="member-row" style="background: #fafafa; border-top: 8px solid var(--bg);">
       <span class="avatar c5">AN</span>
       <div>
-        <div class="name">Ananya Nair <span class="tier-badge verified">🪪 Verified</span> <span class="flair seeking">🔍 Seeking</span></div>
+        <div class="name">Ananya Nair <span class="tier-badge verified">🪪 Verified</span> <span class="role-tag seeking">🔍 Seeking</span></div>
         <div class="line2">Grad student · Rutgers · New grad</div>
         <div class="line3">🔎 Looking for: any big tech SWE mentor · 2 mutuals</div>
       </div>
@@ -295,7 +295,7 @@
     <div class="member-row">
       <span class="avatar c4">MP</span>
       <div>
-        <div class="name">Miren Patel <span class="flair seeking">🔍 Seeking</span></div>
+        <div class="name">Miren Patel <span class="role-tag seeking">🔍 Seeking</span></div>
         <div class="line2">Jr. Designer · 2 YOE · Jersey City</div>
         <div class="line3">🔎 Looking for: Product design mentor · 3 mutuals</div>
       </div>
@@ -310,10 +310,10 @@
       <div style="flex:1">
         <h2 class="name-lg">Kavya Pillai</h2>
         <div class="headline">Sr. Product Designer · Edison, NJ · 2nd generation</div>
-        <div class="flairs">
-          <span class="flair mentor">🧭 Open to mentor</span>
-          <span class="flair verified">✓ Verified</span>
-          <span class="flair">9 YOE</span>
+        <div class="role-tags">
+          <span class="role-tag mentor">🧭 Open to mentor</span>
+          <span class="role-tag verified">✓ Verified</span>
+          <span class="role-tag">9 YOE</span>
         </div>
       </div>
       <div class="ctas">
@@ -363,7 +363,7 @@
         Answered <b style="color:var(--text)">"Going to steal this. Did you start with one dinner or jump to full week?"</b> · 5h
       </div>
       <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0; border-bottom:1px solid var(--border);">
-        Completed mentorship with <b style="color:var(--text)">u/miren</b> · Left review 5⭐ · 1w
+        Completed mentorship with <b style="color:var(--text)">Miren Patel</b> · Left review 5⭐ · 1w
       </div>
       <div style="font-size:var(--fs-13); color:var(--text-muted); padding: var(--sp-2) 0;">
         RSVP'd <b style="color:var(--text)">Young professionals mixer</b> · Sat Apr 19

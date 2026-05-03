@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Community Partners — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .p-shell {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--sp-4);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+
+  .p-main { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+  .p-hero {
+    background: linear-gradient(135deg, #fffbeb 0%, var(--bg-elev) 80%);
+    border: 1px solid #fde68a;
+    border-left: 5px solid #f59e0b;
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+  }
+  .p-hero .crumb { font-size: var(--fs-12); color: var(--text-muted); margin-bottom: 6px; }
+  .p-hero h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; }
+  .p-hero .lede { font-size: var(--fs-14); color: var(--text-muted); line-height: 1.55; max-width: 680px; }
+
+  .explainer-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-3);
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top: 1px solid #fde68a;
+  }
+  .explainer-row .item {
+    font-size: var(--fs-12);
+    line-height: 1.5;
+  }
+  .explainer-row .item b { color: var(--text); font-weight: 700; display: block; margin-bottom: 3px; font-size: var(--fs-13); }
+  .explainer-row .ico {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: var(--sp-2) 0;
+  }
+  .section-head h2 { margin: 0; font-size: var(--fs-18); font-weight: 700; letter-spacing: -0.01em; }
+  .section-head .meta { font-size: var(--fs-12); color: var(--text-muted); }
+
+  /* Active partner cards */
+  .partners-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--sp-3);
+  }
+
+  .p-card {
+    background: linear-gradient(135deg, #fffbeb 0%, var(--bg-elev) 70%);
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .p-card .ribbon {
+    position: absolute;
+    top: 12px; right: 12px;
+    padding: 3px 8px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+  }
+  .p-card .kicker {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: #78350f;
+    margin-bottom: 4px;
+  }
+  .p-card h3 {
+    margin: 0 0 6px 0;
+    font-size: var(--fs-16);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    padding-right: 90px;
+  }
+  .p-card .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(245, 158, 11, 0.15);
+    color: #92400e;
+    border-radius: var(--radius-pill);
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .p-card .body {
+    font-size: var(--fs-13);
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 10px;
+    flex: 1;
+  }
+  .p-card .body b { font-weight: 600; }
+  .p-card .foot {
+    padding-top: 10px;
+    border-top: 1px dashed #fde68a;
+    font-size: 11px;
+    color: #92400e;
+    line-height: 1.5;
+  }
+  .p-card .foot .row {
+    display: flex; justify-content: space-between;
+    margin-bottom: 3px;
+  }
+  .p-card .foot .row b { color: #451a03; font-weight: 700; }
+  .p-card .foot a { color: #78350f; text-decoration: underline; }
+  .p-card .cta-row {
+    display: flex; gap: 6px;
+    margin-top: 10px;
+  }
+  .p-card .cta-row .btn { flex: 1; }
+
+  /* Archive */
+  .archive {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .archive .h {
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .archive .h h3 { margin: 0; font-size: var(--fs-15); font-weight: 700; }
+  .archive .h .sub { font-size: 11px; color: var(--text-muted); }
+
+  .arch-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    gap: var(--sp-3);
+    padding: 10px var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-13);
+    align-items: center;
+  }
+  .arch-row:last-child { border-bottom: 0; }
+  .arch-row:hover { background: var(--bg-hover); }
+  .arch-row .ico { font-size: 18px; width: 24px; text-align: center; }
+  .arch-row .name b { font-weight: 600; }
+  .arch-row .name .sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .arch-row .window { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+  .arch-row .stat { font-size: 11px; color: var(--text-muted); }
+  .arch-row .stat b { color: var(--text); font-family: var(--font-mono); }
+  .arch-row a { color: var(--accent); font-size: 11px; }
+
+  /* Right rail */
+  .p-right {
+    position: sticky;
+    top: calc(var(--nav-h-desktop) + var(--sp-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+  .rail-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .rail-card h3 {
+    font-size: var(--fs-12);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 var(--sp-2);
+  }
+  .rail-card p { margin: 0 0 var(--sp-2); font-size: var(--fs-12); color: var(--text); line-height: 1.55; }
+  .rail-card p:last-child { margin: 0; }
+  .rail-card.apply { background: #fffbeb; border-color: #fde68a; }
+
+  .step-list { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .step-list li {
+    counter-increment: step;
+    padding: 8px 0 8px 32px;
+    font-size: var(--fs-12);
+    line-height: 1.5;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+  }
+  .step-list li:last-child { border: 0; padding-bottom: 0; }
+  .step-list li:before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 6px;
+    width: 22px; height: 22px;
+    border-radius: var(--radius-pill);
+    background: #f59e0b; color: #fff;
+    font-weight: 700; font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+  }
+  .step-list li b { color: var(--text); font-weight: 600; }
+  .step-list li a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="discuss.html">Discuss</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="p-shell">
+
+  <div class="p-main">
+
+    <!-- HERO -->
+    <div class="p-hero">
+      <div class="crumb"><a href="feed.html">Home</a> › <b>Community Partners</b></div>
+      <h1>Community Partners 🤝</h1>
+      <div class="lede">Community Partners are diaspora-owned organizations the community has <em>voted</em> to spotlight — not advertisers, not sponsored content. Every spotlight is a passed governance proposal. Every payment is in the <a href="support.html#fund" style="color: #78350f; font-weight: 600;">public ledger</a>. Max 2 active at a time. No algorithmic boost, no retargeting, no data sharing.</div>
+
+      <div class="explainer-row">
+        <div class="item">
+          <span class="ico">🗳</span>
+          <b>Community-voted</b>
+          Every partner passes a <span class="tier-badge" style="background: #fef3c7; color: #78350f; border: 1px solid #fde68a;">Partner spotlight</span> proposal with quorum of 200+ voters.
+        </div>
+        <div class="item">
+          <span class="ico">🪟</span>
+          <b>Time-bound & visible</b>
+          Max 30 days per spotlight. Always labeled. Never disguised as a member post.
+        </div>
+        <div class="item">
+          <span class="ico">🪵</span>
+          <b>Fully logged</b>
+          Fee, in-kind value, and any member benefits disclosed in the fund ledger before the partnership goes live.
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE -->
+    <div class="section-head">
+      <h2>Active spotlights <span style="font-family: var(--font-mono); font-size: var(--fs-14); font-weight: 500; color: var(--text-muted);">· 2 of 2 slots used</span></h2>
+      <span class="meta">Votes that approved them: <a href="governance.html" style="color: var(--accent);">#078</a>, <a href="governance.html" style="color: var(--accent);">#081</a></span>
+    </div>
+
+    <div class="partners-grid">
+
+      <!-- Partner 1 -->
+      <div class="p-card">
+        <span class="ribbon">Partner</span>
+        <div class="kicker">🎭 Arts & culture</div>
+        <h3>Desi Comedy Fest SF</h3>
+        <span class="tag">Diaspora-owned · Bay Area · 8th year</span>
+        <div class="body">Founded 2018. The Bay's longest-running all-South-Asian stand-up festival. This year's lineup features 14 comics from 6 regional traditions — Hindi, Tamil, Punjabi, Bengali, Gujarati, Malayalam.</div>
+        <div class="foot">
+          <div class="row"><span>Featured through</span><b>May 19, 2026</b></div>
+          <div class="row"><span>Approved</span><b><a href="governance.html">#089 · 68% yes</a></b></div>
+          <div class="row"><span>In-kind value</span><b>$0 · member discount only</b></div>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary btn-sm">🎟 Member discount</button>
+          <button class="btn btn-sm">Details →</button>
+        </div>
+      </div>
+
+      <!-- Partner 2 -->
+      <div class="p-card">
+        <span class="ribbon">Partner</span>
+        <div class="kicker">📰 Media & journalism</div>
+        <h3>South Asian Journalists Association</h3>
+        <span class="tag">501(c)(3) · 800+ members nationwide</span>
+        <div class="body">Professional org supporting South Asian journalists across North America since 1994. Mentorship, press-access advocacy, $15k annual student scholarship.</div>
+        <div class="foot">
+          <div class="row"><span>Featured through</span><b>May 5, 2026</b></div>
+          <div class="row"><span>Approved</span><b><a href="governance.html">#081 · 74% yes</a></b></div>
+          <div class="row"><span>In-kind value</span><b>$1,200 · waived member fees</b></div>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary btn-sm">→ Join SAJA</button>
+          <button class="btn btn-sm">Details →</button>
+        </div>
+      </div>
+
+      <!-- Partner 3 - ending soon -->
+      <div class="p-card">
+        <span class="ribbon" style="background: #dc2626;">Ending soon</span>
+        <div class="kicker">🛒 Commerce co-op</div>
+        <h3>Apna Bazaar Cooperative</h3>
+        <span class="tag">Member-owned · 23 cities · 2022–</span>
+        <div class="body">Federation of South Asian grocery stores running a shared loyalty program. Community members get 8% back + small-store credit instead of Big Grocery margins.</div>
+        <div class="foot">
+          <div class="row"><span>Featured through</span><b style="color: #991b1b;">Apr 28, 2026 · 6 days left</b></div>
+          <div class="row"><span>Approved</span><b><a href="governance.html">#078 · 81% yes</a></b></div>
+          <div class="row"><span>In-kind value</span><b>$800 · first-month fee waived</b></div>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary btn-sm">→ Sign up</button>
+          <button class="btn btn-sm">Details →</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ARCHIVE -->
+    <div class="section-head" style="margin-top: var(--sp-3);">
+      <h2>Past spotlights</h2>
+      <span class="meta">14 partners over 18 months · <a href="#" style="color: var(--accent);">Full archive →</a></span>
+    </div>
+
+    <div class="archive">
+      <div class="h">
+        <h3>Most recent</h3>
+        <div class="sub">Sorted by end date · all completed in good standing</div>
+      </div>
+
+      <div class="arch-row">
+        <span class="ico">📚</span>
+        <div class="name"><b>SAALT — South Asian Americans Leading Together</b><div class="sub">Civil rights advocacy · Washington DC</div></div>
+        <span class="window">Feb 3 – Mar 3</span>
+        <span class="stat">Ref clicks <b>2,108</b></span>
+        <a href="#">Disclosure →</a>
+      </div>
+
+      <div class="arch-row">
+        <span class="ico">🎓</span>
+        <div class="name"><b>Bay Area Indian Students Network</b><div class="sub">Grad school mentoring · 200+ volunteer mentors</div></div>
+        <span class="window">Jan 12 – Feb 11</span>
+        <span class="stat">Ref clicks <b>1,620</b></span>
+        <a href="#">Disclosure →</a>
+      </div>
+
+      <div class="arch-row">
+        <span class="ico">🍛</span>
+        <div class="name"><b>Langar Pantry</b><div class="sub">Mutual-aid food network · 8 cities</div></div>
+        <span class="window">Dec 6 – Jan 5</span>
+        <span class="stat">Volunteers <b>+94</b></span>
+        <a href="#">Disclosure →</a>
+      </div>
+
+      <div class="arch-row">
+        <span class="ico">🩺</span>
+        <div class="name"><b>Desi Mental Health Collective</b><div class="sub">Low-cost therapy referrals · 6 languages</div></div>
+        <span class="window">Nov 1 – Nov 30</span>
+        <span class="stat">Referrals <b>340</b></span>
+        <a href="#">Disclosure →</a>
+      </div>
+
+      <div class="arch-row">
+        <span class="ico">🎨</span>
+        <div class="name"><b>Queer Brown Voices</b><div class="sub">LGBTQ+ arts anthology · print + digital</div></div>
+        <span class="window">Oct 10 – Nov 9</span>
+        <span class="stat">Pre-orders <b>487</b></span>
+        <a href="#">Disclosure →</a>
+      </div>
+
+      <div class="arch-row">
+        <span class="ico">⚖️</span>
+        <div class="name"><b>H-1B Legal Clinic (pro-bono network)</b><div class="sub">Volunteer immigration lawyers</div></div>
+        <span class="window">Sep 4 – Oct 3</span>
+        <span class="stat">Consults booked <b>128</b></span>
+        <a href="#">Disclosure →</a>
+      </div>
+
+      <div style="text-align: center; padding: 12px; border-top: 1px solid var(--border);">
+        <a href="#" style="color: var(--accent); font-size: var(--fs-13); font-weight: 500;">See all 14 past spotlights →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT RAIL -->
+  <aside class="p-right">
+
+    <div class="rail-card apply">
+      <h3>🎟 Apply to become a Partner</h3>
+      <ol class="step-list">
+        <li><b>Confirm eligibility.</b> Diaspora-owned (majority South Asian founders/leadership). Not-for-profit, co-op, or for-profit all OK.</li>
+        <li><b>Draft a proposal</b> at <a href="governance.html">/governance</a> with type <span style="padding: 1px 5px; background: #fef3c7; color: #78350f; font-size: 10px; font-weight: 700; border-radius: 3px;">Partner spotlight</span>. Include mission, member benefit, spotlight window (max 30d), any fees or in-kind exchange.</li>
+        <li><b>Get 3 Trusted co-sponsors.</b> Members must vouch — we don't vet partners; the community does.</li>
+        <li><b>Community vote.</b> 7-day open, 200+ quorum, simple majority. Mods don't vote on partners they have conflicts with.</li>
+        <li><b>Sign the disclosure.</b> Once passed, the partnership terms + any payment land in the <a href="support.html#fund">public ledger</a> before the ribbon goes live.</li>
+      </ol>
+      <a href="governance.html" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Start a Partner proposal →</a>
+    </div>
+
+    <div class="rail-card">
+      <h3>What partners <em>cannot</em> do</h3>
+      <p>✕ Buy priority placement or feed boost</p>
+      <p>✕ Access member data or DMs</p>
+      <p>✕ Post as if they were a member</p>
+      <p>✕ Run retargeting pixels or ad auctions</p>
+      <p>✕ Exceed 30 days per spotlight without a new vote</p>
+      <p style="margin-top: 8px;">Enforced by <a href="rules.html#s8" style="color: var(--accent);">CoC §8</a>. Violations = spotlight pulled + 12-month cooldown.</p>
+    </div>
+
+    <div class="rail-card">
+      <h3>Why this isn't advertising</h3>
+      <p>Proposal <a href="governance.html" style="color: var(--accent);">#080</a> (sponsored posts from member businesses) <b>failed</b> at 34% yes in March. The community drew a clear line: no algorithmic ad slots. Community Partner spotlights are the narrow, time-bound, community-approved alternative — closer to a museum partner acknowledgment than an ad.</p>
+    </div>
+
+    <div class="rail-card">
+      <h3>Questions?</h3>
+      <p><a href="mod.html" style="color: var(--accent);">→ Message the Partner queue mods</a></p>
+      <p><a href="rules.html#s8" style="color: var(--accent);">→ Read the full partner policy</a></p>
+      <p><a href="support.html#fund" style="color: var(--accent);">→ Every payment in the ledger</a></p>
+    </div>
+
+  </aside>
+
+</div>
+
+</body>
+</html>

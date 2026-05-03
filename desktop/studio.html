@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creator Studio — Community Platform</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .st-shell {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--sp-4);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: var(--sp-4);
+    align-items: start;
+  }
+
+  .st-side {
+    position: sticky;
+    top: calc(var(--nav-h-desktop) + var(--sp-4));
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .st-side .who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--bg);
+    border-radius: var(--radius);
+    margin-bottom: var(--sp-3);
+  }
+  .st-side .who b { font-size: var(--fs-13); font-weight: 600; }
+  .st-side .who .sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  .st-side h4 {
+    font-size: var(--fs-11);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 12px var(--sp-2) 6px;
+  }
+  .st-side a, .st-side .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px var(--sp-2);
+    border-radius: var(--radius);
+    font-size: var(--fs-13);
+    color: var(--text);
+  }
+  .st-side a:hover { background: var(--bg-hover); text-decoration: none; }
+  .st-side a.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .st-side a .ico { font-size: 14px; width: 18px; }
+
+  .st-side select,
+  .st-side .range-row {
+    width: 100%;
+    padding: 6px 8px;
+    margin-top: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 11px;
+  }
+
+  .st-side .export {
+    display: block;
+    margin-top: 12px;
+    padding: 8px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .st-main { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+  /* Hero row */
+  .st-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .st-head h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .st-head .sub {
+    font-size: var(--fs-13);
+    color: var(--text-muted);
+  }
+
+  /* 4-stat strip */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-3);
+  }
+  .stat-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .stat-card .l {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .stat-card .v {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    margin-top: 6px;
+  }
+  .stat-card .delta {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .stat-card .delta.up { color: #166534; }
+  .stat-card .delta.dn { color: #b45309; }
+  .stat-card .delta.flat { color: var(--text-muted); }
+  .stat-card .period { font-size: 10px; color: var(--text-dim); margin-left: 4px; font-weight: 500; }
+
+  /* Chart panel */
+  .chart-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+  }
+  .chart-panel .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--sp-3);
+  }
+  .chart-panel h2 { margin: 0; font-size: var(--fs-16); font-weight: 700; }
+  .chart-panel .tabs { display: flex; gap: 2px; background: var(--bg-sunken); padding: 2px; border-radius: var(--radius-sm); }
+  .chart-panel .tabs a {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+  }
+  .chart-panel .tabs a.active { background: var(--bg); color: var(--text); }
+  .chart-panel svg { width: 100%; height: 220px; display: block; }
+  .chart-panel .legend {
+    display: flex; gap: 18px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .chart-panel .legend span {
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .chart-panel .legend .dot {
+    width: 10px; height: 2px;
+    display: inline-block;
+  }
+
+  /* Two-column row: top posts + newsletter */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--sp-3);
+  }
+
+  .posts-panel, .nl-panel, .payout-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .posts-panel .panel-head, .nl-panel .panel-head, .payout-panel .panel-head {
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .posts-panel h2, .nl-panel h2, .payout-panel h2 {
+    margin: 0;
+    font-size: var(--fs-15);
+    font-weight: 700;
+  }
+  .posts-panel .sub, .nl-panel .sub, .payout-panel .sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .posts-table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
+  .posts-table th {
+    text-align: left; padding: 8px 12px;
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--text-dim); font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-sunken);
+  }
+  .posts-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .posts-table tr:last-child td { border-bottom: 0; }
+  .posts-table tr:hover td { background: var(--bg-hover); }
+  .posts-table td.num { font-family: var(--font-mono); text-align: right; }
+  .posts-table .title a { color: var(--text); font-weight: 500; }
+  .posts-table .title .meta { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .posts-table .kind {
+    display: inline-block;
+    padding: 1px 5px;
+    background: var(--bg-sunken);
+    border-radius: 3px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .posts-table .kind.patron { background: #fef3c7; color: #78350f; }
+  .posts-table .tip { color: #166534; font-weight: 600; }
+
+  /* Newsletter matrix */
+  .nl-matrix { padding: var(--sp-3); }
+  .nl-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 100px;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: var(--fs-12);
+    align-items: center;
+  }
+  .nl-row:last-child { border-bottom: 0; }
+  .nl-row .title { line-height: 1.3; }
+  .nl-row .title b { font-weight: 600; }
+  .nl-row .title .d { font-size: 10px; color: var(--text-dim); margin-top: 1px; }
+  .nl-row .rate {
+    font-family: var(--font-mono); font-weight: 700;
+    text-align: right;
+  }
+  .nl-row .rate.high { color: #166534; }
+  .nl-row .rate.mid { color: #92400e; }
+  .nl-row .rate.low { color: #b45309; }
+  .nl-row .bar {
+    height: 6px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+  .nl-row .bar .f {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #1e40af);
+  }
+
+  /* Payout */
+  .payout-body { padding: var(--sp-3); }
+  .payout-hero {
+    padding: var(--sp-3);
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-radius: var(--radius);
+    margin-bottom: var(--sp-3);
+  }
+  .payout-hero .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #78350f; font-weight: 700; }
+  .payout-hero .v {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: #78350f;
+    margin-top: 4px;
+  }
+  .payout-hero .meta { font-size: 11px; color: #92400e; margin-top: 4px; line-height: 1.4; }
+
+  .payout-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .payout-split .cell {
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 11px;
+  }
+  .payout-split .cell .l { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; font-size: 10px; }
+  .payout-split .cell .v { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-14); margin-top: 2px; }
+
+  .payout-reminder {
+    padding: 10px 12px;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .payout-reminder b { color: #451a03; font-weight: 700; }
+  .payout-reminder a { color: #78350f; text-decoration: underline; }
+
+  /* Honesty footer */
+  .honesty-foot {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    font-size: var(--fs-12);
+    color: #14532d;
+    line-height: 1.6;
+  }
+  .honesty-foot b { color: #14532d; font-weight: 700; }
+  .honesty-foot h4 { margin: 0 0 6px; font-size: var(--fs-13); color: #14532d; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">community<span class="dot">.</span></div>
+  <div class="nav-tabs">
+    <a href="feed.html">Home</a>
+    <a href="directory.html">Directory</a>
+    <a href="discuss.html">Discuss</a>
+    <a href="chat.html">Chat</a>
+    <a href="events.html">Events</a>
+    <a href="exchange.html">Exchange</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="Search people, threads, events…   ⌘K">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary btn-sm">+ New Post</button>
+    <button class="icon-btn">🔔<span class="badge">3</span></button>
+    <button class="icon-btn"><span class="avatar avatar-sm c2">AM</span></button>
+  </div>
+</nav>
+
+<div class="st-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="st-side">
+    <div class="who">
+      <span class="avatar avatar-sm c2">AM</span>
+      <div>
+        <b>Ayan M.</b>
+        <div class="sub"><span class="tier-badge trusted" style="font-size: 9px;">🟣 Trusted</span> · Creator</div>
+      </div>
+    </div>
+
+    <h4>Overview</h4>
+    <a href="#" class="active"><span class="ico">📊</span>Dashboard</a>
+    <a href="#"><span class="ico">📝</span>My posts</a>
+    <a href="#"><span class="ico">📧</span>Newsletter</a>
+    <a href="#"><span class="ico">☕</span>Tips received</a>
+
+    <h4>Audience</h4>
+    <a href="#"><span class="ico">👥</span>Followers</a>
+    <a href="#"><span class="ico">🔄</span>Engagement</a>
+    <a href="#"><span class="ico">🌍</span>Where they're from</a>
+
+    <h4>Filters</h4>
+    <select>
+      <option>Last 30 days ▾</option>
+      <option>Last 7 days</option>
+      <option>Last 90 days</option>
+      <option>This year</option>
+      <option>All time</option>
+    </select>
+    <select style="margin-top: 6px;">
+      <option>All segments ▾</option>
+      <option>Followers only</option>
+      <option>Patrons only</option>
+      <option>Newsletter subs</option>
+    </select>
+
+    <a href="#" class="export">⬇ Export as CSV</a>
+
+    <div style="margin-top: 12px; padding: 10px; background: var(--bg-sunken); border-radius: var(--radius); font-size: 10px; color: var(--text-muted); line-height: 1.5;">
+      Metrics update hourly. Engagement counted only within the community — no off-platform referrals tracked.
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="st-main">
+
+    <div class="st-head">
+      <h1>Creator Studio</h1>
+      <div class="sub">Apr 22, 2026 · last 30 days · <a href="profile.html" style="color: var(--accent);">View your profile →</a></div>
+    </div>
+
+    <!-- 4-STAT STRIP -->
+    <div class="stat-strip">
+      <div class="stat-card">
+        <div class="l">Followers</div>
+        <div class="v">1,246</div>
+        <div class="delta up">↑ +42<span class="period">last 30d</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="l">Post reach</div>
+        <div class="v">18.4k</div>
+        <div class="delta up">↑ +11%<span class="period">vs prev 30d</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="l">Newsletter opens</div>
+        <div class="v">72%</div>
+        <div class="delta flat">— steady<span class="period">4 issues</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="l">Tips this month</div>
+        <div class="v">$147</div>
+        <div class="delta up">↑ 28 tips<span class="period">Apr 1–22</span></div>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="chart-panel">
+      <div class="panel-head">
+        <h2>Engagement over time</h2>
+        <div class="tabs">
+          <a href="#" class="active">Reach</a>
+          <a href="#">Support</a>
+          <a href="#">Comments</a>
+          <a href="#">Saves</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 720 220" preserveAspectRatio="none">
+        <!-- Grid lines -->
+        <line x1="0" y1="44" x2="720" y2="44" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="0" y1="88" x2="720" y2="88" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="0" y1="132" x2="720" y2="132" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="0" y1="176" x2="720" y2="176" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+
+        <!-- Y labels -->
+        <text x="4" y="48" font-size="10" fill="#94a3b8">1.5k</text>
+        <text x="4" y="92" font-size="10" fill="#94a3b8">1.0k</text>
+        <text x="4" y="136" font-size="10" fill="#94a3b8">500</text>
+        <text x="4" y="180" font-size="10" fill="#94a3b8">0</text>
+
+        <!-- Reach area (blue) -->
+        <path d="M0,160 L30,145 L60,150 L90,120 L120,135 L150,115 L180,95 L210,100 L240,80 L270,90 L300,65 L330,75 L360,55 L390,70 L420,50 L450,40 L480,60 L510,35 L540,45 L570,30 L600,50 L630,25 L660,20 L690,35 L720,15 L720,220 L0,220 Z"
+              fill="url(#grad-reach)" opacity="0.15"/>
+        <path d="M0,160 L30,145 L60,150 L90,120 L120,135 L150,115 L180,95 L210,100 L240,80 L270,90 L300,65 L330,75 L360,55 L390,70 L420,50 L450,40 L480,60 L510,35 L540,45 L570,30 L600,50 L630,25 L660,20 L690,35 L720,15"
+              fill="none" stroke="#3b82f6" stroke-width="2"/>
+
+        <!-- Tips line (gold, dotted) -->
+        <path d="M0,195 L30,190 L60,185 L90,175 L120,180 L150,170 L180,165 L210,168 L240,160 L270,162 L300,150 L330,155 L360,148 L390,152 L420,140 L450,138 L480,145 L510,132 L540,135 L570,128 L600,138 L630,118 L660,115 L690,122 L720,108"
+              fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3"/>
+
+        <!-- X axis dates -->
+        <text x="0" y="215" font-size="10" fill="#94a3b8">Mar 23</text>
+        <text x="180" y="215" font-size="10" fill="#94a3b8">Mar 30</text>
+        <text x="360" y="215" font-size="10" fill="#94a3b8">Apr 6</text>
+        <text x="540" y="215" font-size="10" fill="#94a3b8">Apr 13</text>
+        <text x="680" y="215" font-size="10" fill="#94a3b8">Apr 22</text>
+
+        <defs>
+          <linearGradient id="grad-reach" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="legend">
+        <span><span class="dot" style="background: #3b82f6;"></span>Post reach (unique views)</span>
+        <span><span class="dot" style="background: #f59e0b; border-top: 2px dashed #f59e0b; background: none;"></span>Tips received ($)</span>
+        <span style="margin-left: auto; color: var(--text-dim);">Peak on Apr 12 = Holi essay shared from a newsletter</span>
+      </div>
+    </div>
+
+    <!-- TOP POSTS + NEWSLETTER -->
+    <div class="two-col">
+
+      <div class="posts-panel">
+        <div class="panel-head">
+          <h2>Top posts — last 30 days</h2>
+          <span class="sub">ranked by reach</span>
+        </div>
+        <table class="posts-table">
+          <thead>
+            <tr>
+              <th>Post</th>
+              <th style="text-align: right;">Views</th>
+              <th style="text-align: right;">Support</th>
+              <th style="text-align: right;">Saves</th>
+              <th style="text-align: right;">Tips</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="title">
+                <span class="kind">Essay</span><a href="#">"What my mother's tiffin taught me about code review"</a>
+                <div class="meta">Apr 12 · long-form · featured in newsletter</div>
+              </td>
+              <td class="num">4,108</td>
+              <td class="num">412</td>
+              <td class="num">238</td>
+              <td class="num tip">$62</td>
+            </tr>
+            <tr>
+              <td class="title">
+                <span class="kind patron">Patron</span><a href="#">"H-1B lottery postmortem — 3 years of data"</a>
+                <div class="meta">Apr 5 · Patrons only · 142 unlocks</div>
+              </td>
+              <td class="num">2,840</td>
+              <td class="num">280</td>
+              <td class="num">310</td>
+              <td class="num tip">$48</td>
+            </tr>
+            <tr>
+              <td class="title">
+                <span class="kind">Thread</span><a href="#">"Looking for a Bharatanatyam teacher in Seattle — DMs open"</a>
+                <div class="meta">Apr 18 · 38 helpful replies</div>
+              </td>
+              <td class="num">2,105</td>
+              <td class="num">94</td>
+              <td class="num">62</td>
+              <td class="num" style="color: var(--text-dim);">—</td>
+            </tr>
+            <tr>
+              <td class="title">
+                <span class="kind">Post</span><a href="#">"Why the Boston chapter vote matters (even if you're not in Boston)"</a>
+                <div class="meta">Apr 14 · governance commentary</div>
+              </td>
+              <td class="num">1,842</td>
+              <td class="num">208</td>
+              <td class="num">82</td>
+              <td class="num tip">$22</td>
+            </tr>
+            <tr>
+              <td class="title">
+                <span class="kind">Post</span><a href="#">"Desi parent money anxiety, deconstructed"</a>
+                <div class="meta">Mar 28 · ongoing comment thread</div>
+              </td>
+              <td class="num">1,504</td>
+              <td class="num">176</td>
+              <td class="num">148</td>
+              <td class="num tip">$15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="nl-panel">
+        <div class="panel-head">
+          <h2>Newsletter open rates</h2>
+          <span class="sub">last 4 issues</span>
+        </div>
+        <div class="nl-matrix">
+          <div class="nl-row">
+            <div class="title">
+              <b>"Tiffin = code review"</b>
+              <div class="d">Apr 12 · 1,142 subs</div>
+            </div>
+            <div class="rate high">81%</div>
+            <div class="bar"><div class="f" style="width: 81%;"></div></div>
+          </div>
+          <div class="nl-row">
+            <div class="title">
+              <b>"H-1B lottery data 🔒"</b>
+              <div class="d">Apr 5 · Patrons · 148 subs</div>
+            </div>
+            <div class="rate high">92%</div>
+            <div class="bar"><div class="f" style="width: 92%;"></div></div>
+          </div>
+          <div class="nl-row">
+            <div class="title">
+              <b>"Diwali chapter roundup"</b>
+              <div class="d">Mar 29 · 1,106 subs</div>
+            </div>
+            <div class="rate mid">68%</div>
+            <div class="bar"><div class="f" style="width: 68%;"></div></div>
+          </div>
+          <div class="nl-row">
+            <div class="title">
+              <b>"March mutual-aid digest"</b>
+              <div class="d">Mar 22 · 1,088 subs</div>
+            </div>
+            <div class="rate low">54%</div>
+            <div class="bar"><div class="f" style="width: 54%;"></div></div>
+          </div>
+
+          <div style="margin-top: 12px; padding: 10px; background: var(--bg-sunken); border-radius: var(--radius); font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+            <b style="color: var(--text);">30-day average: 72%</b><br>
+            Patron-only issues trend ~15pts higher — Patrons are a self-selected, engaged segment; don't read it as a universal pattern.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAYOUT CARD -->
+    <div class="payout-panel">
+      <div class="panel-head">
+        <h2>Supporter pool — your monthly payout</h2>
+        <span class="sub">Apr 2026 · settles on the 28th</span>
+      </div>
+      <div class="payout-body">
+        <div class="payout-hero">
+          <div class="l">Est. April payout</div>
+          <div class="v">$184.20</div>
+          <div class="meta">$147 direct tips (95% of $154.74 gross) + $37.20 from the Patron pool split (your share: 2.1% of 482 Patrons × $15 × creator-pool %).</div>
+        </div>
+
+        <div class="payout-split">
+          <div class="cell">
+            <div class="l">Direct tips (95%)</div>
+            <div class="v">$147.00</div>
+          </div>
+          <div class="cell">
+            <div class="l">Stripe fee (5%)</div>
+            <div class="v" style="color: #b45309;">−$7.74</div>
+          </div>
+          <div class="cell">
+            <div class="l">Patron pool share</div>
+            <div class="v">$37.20</div>
+          </div>
+          <div class="cell">
+            <div class="l">Next payout</div>
+            <div class="v" style="font-size: var(--fs-12); color: var(--text);">Apr 28</div>
+          </div>
+        </div>
+
+        <div class="payout-reminder">
+          <b>Tax reminder:</b> you have <b>$1,248 YTD</b> in tips + pool payouts. If this crosses $600 for the calendar year, we'll mail a 1099-NEC in January. Add your tax form at <a href="settings.html">Settings → Tax info</a> to avoid withholding. <a href="#">Full FAQ →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HONESTY FOOTER -->
+    <div class="honesty-foot">
+      <h4>Why these numbers look different from other platforms</h4>
+      <p><b>We don't show vanity reach.</b> "Views" here counts unique members who actually opened the post — not feed impressions, not the ambiguous "reach" some networks show. So your numbers will look smaller than a Twitter/IG dashboard. They'll also be honest.</p>
+      <p style="margin-top: 8px;">We also don't boost Supporters in the feed (<a href="rules.html#s8" style="color: #14532d; text-decoration: underline;">CoC §8</a>). If you're noticing a jump in reach, it's because your posts are genuinely resonating — not because we tilted the scales.</p>
+      <p style="margin-top: 8px;"><a href="governance.html" style="color: #14532d; text-decoration: underline;">Propose a new metric →</a> · <a href="#" style="color: #14532d; text-decoration: underline;">Read the analytics methodology</a></p>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

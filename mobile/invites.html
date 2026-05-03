@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invites — Mobile</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { background: var(--bg); }
+
+  .inv-hero {
+    padding: var(--sp-3);
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-elev) 80%);
+    border-bottom: 1px solid #bfdbfe;
+  }
+  .inv-hero h1 { margin: 0 0 4px; font-size: var(--fs-20); font-weight: 700; letter-spacing: -0.015em; }
+  .inv-hero .lede { font-size: var(--fs-12); color: var(--text-muted); line-height: 1.5; }
+
+  .code-area {
+    background: #fff;
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin: 12px var(--sp-3);
+    text-align: center;
+  }
+  .code-area .lbl {
+    font-size: 9px; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--text-dim);
+    font-weight: 700; margin-bottom: 6px;
+  }
+  .code-area .code {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    line-height: 1;
+  }
+  .code-area .actions {
+    display: flex; gap: 6px; justify-content: center;
+    margin-top: 10px;
+  }
+  .code-area .actions .btn { padding: 6px 12px; font-size: 11px; }
+  .code-area .expiry { margin-top: 8px; font-size: 10px; color: var(--text-muted); }
+  .code-area .expiry b { color: var(--text); }
+
+  .qr-wrap {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    padding: 12px var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .qr {
+    width: 120px; height: 120px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-image:
+      linear-gradient(45deg, #000 25%, transparent 25%),
+      linear-gradient(-45deg, #000 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #000 75%),
+      linear-gradient(-45deg, transparent 75%, #000 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0px;
+    position: relative;
+  }
+  .qr::before, .qr::after {
+    content: "";
+    position: absolute;
+    width: 24px; height: 24px;
+    background: #000;
+    border: 5px solid #fff;
+    box-shadow: inset 0 0 0 3px #000;
+  }
+  .qr::before { top: 8px; left: 8px; }
+  .qr::after { top: 8px; right: 8px; }
+  .qr-label { font-size: 10px; color: var(--text-muted); }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 12px var(--sp-3);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-strip .s { text-align: center; }
+  .stats-strip .s .v {
+    font-family: var(--font-mono);
+    font-size: var(--fs-14);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .stats-strip .s.good .v { color: #166534; }
+  .stats-strip .s .l {
+    font-size: 9px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+
+  .champion-card {
+    margin: 12px var(--sp-3);
+    padding: 12px;
+    background: linear-gradient(135deg, #fef3c7 0%, var(--bg-elev) 80%);
+    border: 1px solid #fde68a;
+    border-radius: var(--radius);
+  }
+  .champion-card .top {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .champion-card .trophy {
+    font-size: 28px;
+    padding: 6px 10px;
+    background: #fff;
+    border: 1px solid #fde68a;
+    border-radius: var(--radius);
+  }
+  .champion-card h3 {
+    margin: 0 0 2px;
+    font-size: var(--fs-14);
+    font-weight: 700;
+    color: #78350f;
+  }
+  .champion-card .tag { font-size: 11px; color: #92400e; line-height: 1.45; }
+  .champion-card .bar-wrap {
+    height: 8px;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    border: 1px solid #fde68a;
+  }
+  .champion-card .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+  }
+  .champion-card .progress-label {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: #78350f;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  .panel {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: var(--sp-3);
+  }
+  .panel h2 {
+    margin: 0 0 10px; font-size: var(--fs-14);
+    font-weight: 700;
+  }
+  .filter-row {
+    display: flex; gap: 4px; margin-bottom: 10px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-row .chip {
+    padding: 4px 10px; font-size: 11px; font-weight: 500;
+    border: 1px solid var(--border); border-radius: var(--radius-pill);
+    background: var(--bg); color: var(--text);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .filter-row .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .invite-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .invite-row:last-child { border-bottom: 0; }
+  .invite-row .who { font-size: var(--fs-13); }
+  .invite-row .who b { font-weight: 600; }
+  .invite-row .who .meta { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+  .invite-row .who .stat { font-size: 10px; font-weight: 600; margin-top: 2px; }
+  .invite-row .when {
+    font-size: 10px; color: var(--text-muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Leaderboard */
+  .leader-row {
+    display: grid;
+    grid-template-columns: 16px 28px 1fr auto;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: var(--fs-12);
+    align-items: center;
+  }
+  .leader-row:last-child { border: 0; }
+  .leader-row .rnk { font-family: var(--font-mono); font-weight: 700; color: var(--text-dim); text-align: center; }
+  .leader-row .c { font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+  .leader-row.me { background: var(--accent-soft); margin: 0 calc(-1 * var(--sp-3)); padding: 8px var(--sp-3); border-bottom-style: dashed; border-bottom-color: #bfdbfe; }
+
+  /* Rules card */
+  .rules-card {
+    margin: 12px var(--sp-3);
+    padding: 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: var(--radius);
+    font-size: var(--fs-12);
+  }
+  .rules-card h3 {
+    font-size: var(--fs-12);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #92400e;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .rules-card ul { margin: 0; padding-left: 18px; line-height: 1.65; color: #78350f; }
+  .rules-card ul li { margin-bottom: 3px; }
+  .rules-card b { color: #451a03; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="mobile-top">
+  <button class="icon-btn">←</button>
+  <div class="title">Your invites</div>
+  <div class="actions">
+    <button class="icon-btn">ⓘ</button>
+  </div>
+</header>
+
+<main class="mobile-body">
+
+  <div class="inv-hero">
+    <h1>Invite someone you trust 🤝</h1>
+    <div class="lede">Personal vouch, not bounty. You've got 5 active slots as <span class="tier-badge trusted" style="font-size: 9px;">🟣 Trusted</span>. Your invitee's first 90 days are on your rep.</div>
+  </div>
+
+  <div class="code-area">
+    <div class="lbl">Your invite code</div>
+    <div class="code">DIWALI-2026</div>
+    <div class="actions">
+      <button class="btn">📋 Copy</button>
+      <button class="btn">🔗 Share</button>
+      <button class="btn">🔄 Rotate</button>
+    </div>
+    <div class="expiry">expires <b>Oct 14, 2026</b> · auto-rotates</div>
+  </div>
+
+  <div class="qr-wrap">
+    <div class="qr"></div>
+    <div class="qr-label">Tap or scan to invite</div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="s good"><div class="v">3/5</div><div class="l">Active<br>used</div></div>
+    <div class="s"><div class="v">8</div><div class="l">Total<br>sent</div></div>
+    <div class="s good"><div class="v">6</div><div class="l">Became<br>members</div></div>
+    <div class="s"><div class="v">75%</div><div class="l">Verified<br>rate</div></div>
+  </div>
+
+  <div class="champion-card">
+    <div class="top">
+      <div class="trophy">🏆</div>
+      <div>
+        <h3>Champion — 2 away</h3>
+        <div class="tag">5 Verified invitees / year → Champion badge. Status only. No cash.</div>
+      </div>
+    </div>
+    <div class="bar-wrap"><div class="fill" style="width: 60%;"></div></div>
+    <div class="progress-label">3 / 5 Verified · resets Jan 1, 2027</div>
+  </div>
+
+  <!-- LEDGER -->
+  <div class="panel">
+    <h2>Your invite ledger</h2>
+    <div class="filter-row">
+      <div class="chip active">All 8</div>
+      <div class="chip">Pending 2</div>
+      <div class="chip">Active 6</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c3">RK</span>
+      <div class="who">
+        <b>Rohan K.</b>
+        <div class="meta">SF Bay Area</div>
+        <div class="stat" style="color: #92400e;">🟡 Pending signup</div>
+      </div>
+      <div class="when">2d ago</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c5">SI</span>
+      <div class="who">
+        <b>Simran I.</b>
+        <div class="meta">Seattle · IG DM</div>
+        <div class="stat" style="color: #92400e;">🟡 Pending signup</div>
+      </div>
+      <div class="when">6d ago</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c1">MK</span>
+      <div class="who">
+        <b>Meera K.</b>
+        <div class="meta">Houston · journalist</div>
+        <div class="stat" style="color: #86198f;">🟣 Trusted</div>
+      </div>
+      <div class="when">Feb '25</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c4">AJ</span>
+      <div class="who">
+        <b>Arjun J.</b>
+        <div class="meta">Toronto · design</div>
+        <div class="stat" style="color: #1e40af;">🔵 Contributor</div>
+      </div>
+      <div class="when">Aug '25</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c2">PN</span>
+      <div class="who">
+        <b>Pooja N.</b>
+        <div class="meta">Bangalore → London</div>
+        <div class="stat" style="color: #1e40af;">🔵 Contributor</div>
+      </div>
+      <div class="when">Nov '25</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c6">DG</span>
+      <div class="who">
+        <b>Dev G.</b>
+        <div class="meta">Austin · engineer</div>
+        <div class="stat" style="color: var(--text-muted);">🪪 Verified</div>
+      </div>
+      <div class="when">Jan '26</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c4">NT</span>
+      <div class="who">
+        <b>Neha T.</b>
+        <div class="meta">NYC · policy</div>
+        <div class="stat" style="color: var(--text-muted);">🪪 Verified</div>
+      </div>
+      <div class="when">Mar '26</div>
+    </div>
+
+    <div class="invite-row">
+      <span class="avatar avatar-sm c3">KR</span>
+      <div class="who">
+        <b>Karan R.</b>
+        <div class="meta">Philadelphia</div>
+        <div class="stat" style="color: var(--text-muted);">🪪 Verified</div>
+      </div>
+      <div class="when">Apr '26</div>
+    </div>
+  </div>
+
+  <!-- Rules card -->
+  <div class="rules-card">
+    <h3>Invite rules</h3>
+    <ul>
+      <li><b>No cash bounties.</b> Champion = status, not payout.</li>
+      <li><b>18+ only.</b> No invites to minors.</li>
+      <li><b>No bulk outreach.</b> Posting on X/Reddit = revoked.</li>
+      <li><b>Revocable</b> if misuse reported.</li>
+      <li><b>You're on the hook</b> for first 90 days.</li>
+    </ul>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="panel">
+    <h2>🏆 2026 Champions</h2>
+    <div class="leader-row">
+      <span class="rnk">1</span>
+      <span class="avatar avatar-sm c3">AK</span>
+      <span>Anita K. · <span style="color: var(--text-muted); font-size: 10px;">Mod</span></span>
+      <span class="c">14 ✓</span>
+    </div>
+    <div class="leader-row">
+      <span class="rnk">2</span>
+      <span class="avatar avatar-sm c1">MP</span>
+      <span>Meera P. · <span style="color: var(--text-muted); font-size: 10px;">Mod</span></span>
+      <span class="c">11 ✓</span>
+    </div>
+    <div class="leader-row">
+      <span class="rnk">3</span>
+      <span class="avatar avatar-sm c5">DP</span>
+      <span>Dipika P. · <span style="color: var(--text-muted); font-size: 10px;">Boston</span></span>
+      <span class="c">9 ✓</span>
+    </div>
+    <div class="leader-row">
+      <span class="rnk">4</span>
+      <span class="avatar avatar-sm c4">KP</span>
+      <span>Kavya P. · <span style="color: var(--text-muted); font-size: 10px;">Mod, LA</span></span>
+      <span class="c">8 ✓</span>
+    </div>
+    <div class="leader-row">
+      <span class="rnk">5</span>
+      <span class="avatar avatar-sm c6">SG</span>
+      <span>Sanjay G. · <span style="color: var(--text-muted); font-size: 10px;">London</span></span>
+      <span class="c">6 ✓</span>
+    </div>
+    <div class="leader-row me">
+      <span class="rnk">12</span>
+      <span class="avatar avatar-sm c2">AM</span>
+      <span><b>You</b></span>
+      <span class="c">3 ✓</span>
+    </div>
+  </div>
+
+  <div style="padding: 12px var(--sp-3); font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+    <b style="color: var(--text);">Why this works:</b> open signup flips communities into broadcasting venues in 6-9 months. Personal vouch keeps trust high. <a href="governance.html" style="color: var(--accent);">Raise cap to 7 →</a>
+  </div>
+
+  <div style="padding: 0 var(--sp-3) 16px;">
+    <a href="rules.html" class="btn" style="width: 100%;">📜 Re-read the CoC before inviting</a>
+  </div>
+
+</main>
+
+<nav class="tabbar">
+  <a href="feed.html"><span class="ico">🏠</span>Home</a>
+  <a href="directory.html"><span class="ico">👥</span>Directory</a>
+  <a href="discuss.html"><span class="ico">💬</span>Discuss<span class="dot"></span></a>
+  <a href="chat.html"><span class="ico">💭</span>Chat<span class="dot"></span></a>
+  <a href="events.html"><span class="ico">📅</span>Events</a>
+  <a href="exchange.html"><span class="ico">🔁</span>Exchange</a>
+</nav>
+
+</body>
+</html>

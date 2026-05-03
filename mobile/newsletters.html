@@ -175,6 +175,11 @@
   .m-issue .meta .chip.jobs { background: #dcfce7; color: #166534; }
   .m-issue .meta .chip.culture { background: #fae8ff; color: #86198f; }
   .m-issue .meta .chip.elders { background: #ffe4e6; color: #9f1239; }
+  .m-issue .meta .chip.patron { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #451a03; font-weight: 600; }
+  .m-issue.locked { background: linear-gradient(180deg, rgba(254, 243, 199, 0.35), var(--bg-elev)); border: 1px solid #fde68a; border-radius: var(--radius); margin: 0 var(--sp-3) 6px; padding: 8px; }
+  .m-issue.locked .title a { color: var(--text); }
+  .m-issue.locked .snip { color: var(--text-muted); }
+  .unlock-btn { display: inline-block; margin-top: 4px; padding: 4px 10px; background: #f59e0b; color: #fff !important; border: 1px solid #d97706; border-radius: var(--radius); font-size: 11px; font-weight: 600; }
 
   .sub-cta {
     margin: var(--sp-3);
@@ -219,6 +224,7 @@
     <span class="chip"><span class="sw" style="background:#166534;"></span> Exchange</span>
     <span class="chip"><span class="sw" style="background:#86198f;"></span> Culture</span>
     <span class="chip"><span class="sw" style="background:#9f1239;"></span> Elders</span>
+    <span class="chip" style="background: linear-gradient(135deg, #fde68a, #f59e0b); color: #451a03; font-weight: 600;">🔒 Patrons <b style="opacity:.7;font-weight:400;">2</b></span>
   </div>
 
   <div class="search-row">
@@ -283,12 +289,13 @@
     </div>
   </div>
 
-  <div class="m-issue">
+  <div class="m-issue locked">
     <div class="when"><div class="d">28</div><div class="m">Mar</div></div>
     <div>
-      <div class="title"><a href="#">Culture: "The mother tongue at 40" — re-learning Tamil as an adult</a></div>
-      <div class="snip">Kavya Pillai on what it took to hold an hour-long phone call with her grandmother in Tamil after 20 years.</div>
-      <div class="meta"><span class="chip culture">Culture</span> <b>Kavya P.</b> · 22 min · 2.8k opens</div>
+      <div class="title"><a href="#">🔒 Culture: "The mother tongue at 40" — re-learning Tamil</a></div>
+      <div class="snip">Kavya Pillai on what it took to hold an hour-long call with her grandmother in Tamil after 20 years. Preview: "The morning I forgot the word for <i>courtyard</i>, I sat on the kitchen floor and…</div>
+      <div class="meta"><span class="chip patron">🔒 Patrons</span> <span class="chip culture">Culture</span> <b>Kavya P.</b> · 22 min</div>
+      <a href="support.html" class="unlock-btn">🔒 Unlock — $15/mo</a>
     </div>
   </div>
 
@@ -310,12 +317,13 @@
     </div>
   </div>
 
-  <div class="m-issue">
+  <div class="m-issue locked">
     <div class="when"><div class="d">14</div><div class="m">Mar</div></div>
     <div>
-      <div class="title"><a href="#">Elders' corner #11 — "Letters I never sent home"</a></div>
-      <div class="snip">Four pieces from the 60+ circle: Sudha auntie on saving, Ramesh uncle on cricket and grief, Vimla auntie on cooking for one.</div>
-      <div class="meta"><span class="chip elders">Elders</span> <b>Anita K.</b> · 15 min · 1.4k opens · 61% open</div>
+      <div class="title"><a href="#">🔒 Elders' corner #11 — "Letters I never sent home"</a></div>
+      <div class="snip">Four pieces from the 60+ circle: Sudha auntie on saving, Ramesh uncle on cricket and grief, Vimla auntie on cooking for one. Preview: "I was 63 the first time I wrote down a recipe for one…</div>
+      <div class="meta"><span class="chip patron">🔒 Patrons</span> <span class="chip elders">Elders</span> <b>Anita K.</b> · 15 min</div>
+      <a href="support.html" class="unlock-btn">🔒 Unlock — $15/mo</a>
     </div>
   </div>
 

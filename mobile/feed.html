@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="../css/app.css">
 <style>
   body { background: var(--bg); }
-  .post-row { grid-template-columns: 36px 1fr; padding: var(--sp-3); }
-  .post-row .title { font-size: var(--fs-14); }
-  .post-row .snippet { -webkit-line-clamp: 2; font-size: var(--fs-13); }
-  .post-row .footer { gap: var(--sp-3); font-size: var(--fs-11); }
-  .post-row .meta { font-size: 11px; }
+  .post-card { padding: var(--sp-3); }
+  .post-card .title { font-size: var(--fs-14); }
+  .post-card .snippet { -webkit-line-clamp: 2; font-size: var(--fs-13); }
+  .post-card .footer { gap: var(--sp-3); font-size: var(--fs-11); }
+  .post-card .meta { font-size: 11px; }
 </style>
 </head>
 <body>
@@ -37,13 +37,7 @@
   <div class="feed" style="border-left:0; border-right:0; border-radius:0;">
 
     <!-- Pinned active proposal -->
-    <article class="post-row" style="border-left: 3px solid var(--accent); background: linear-gradient(90deg, rgba(37,99,235,0.04), transparent 70%);">
-      <div class="vote">
-        <div class="up">▲</div>
-        <div class="count">—</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card" style="border-left: 3px solid var(--accent); background: linear-gradient(90deg, rgba(37,99,235,0.04), transparent 70%);">
         <div class="meta">
           <span class="type-pill" style="background:#fae8ff; color:#86198f;">📜 Proposal</span>
           <span class="tag"><a href="governance.html">gov</a></span>
@@ -52,185 +46,177 @@
         <div class="title"><a href="governance.html" style="color: var(--text);">#087 — Mentor-seeker match confirmation before first DM</a></div>
         <div class="snippet">71% yes · 1,191 voters · quorum met. <b style="color: var(--accent);">You haven't voted.</b></div>
         <div class="footer">
-          <a href="governance.html" style="color: var(--accent); font-weight: 500;">🗳 Vote →</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">—</span> <span class="lbl">support</span></button>
+            <a href="governance.html" style="color: var(--accent); font-weight: 500;">🗳 Vote →</a>
           <a href="#">💬 142</a>
           <a href="governance.html" style="margin-left: auto;">All 7 open</a>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="post-row">
-      <div class="vote">
-        <div class="up active">▲</div>
-        <div class="count">24</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card">
         <div class="meta">
           <span class="type-pill">Event</span>
-          <span class="tag">t/music</span>
+          <span class="tag">#music</span>
           <span class="avatar avatar-sm c1">PI</span>
-          <span>u/priya <span class="tier-badge trusted" style="font-size:9px; padding: 0 4px;">🟣</span> · 2h</span>
+          <span>Priya Iyer <span class="tier-badge trusted" style="font-size:9px; padding: 0 4px;">🟣</span> · 2h</span>
         </div>
         <div class="title">Hosting a gathering this Saturday — classical music back in the community</div>
         <div class="snippet">Open to all. Bringing together classical musicians across NJ/NY metro. Chai, light dinner.</div>
         <div class="footer">
-          <a href="#">💬 5</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">24</span> <span class="lbl">support</span></button>
+            <a href="#">💬 5</a>
           <a href="#">📅 Going 12</a>
           <button>↗</button>
           <button>⭐</button>
           <button style="margin-left:auto">⋯</button>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="post-row">
-      <div class="vote">
-        <div class="up">▲</div>
-        <div class="count">12</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card">
         <div class="meta">
           <span class="type-pill">Text</span>
-          <span class="tag">t/jobs</span>
+          <span class="tag">#jobs</span>
           <span class="avatar avatar-sm c3">AR</span>
-          <span>u/arjun · 5h</span>
+          <span>Arjun Reddy · 5h</span>
         </div>
         <div class="title">Looking for a CA in Bangalore who handles cross-border taxes</div>
         <div class="snippet">Moving back after 8 years in the Bay Area. DMs open, happy to pay for a proper consultation.</div>
         <div class="footer">
-          <a href="#">💬 18</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">12</span> <span class="lbl">support</span></button>
+            <a href="#">💬 18</a>
           <button>↗</button>
           <button>⭐</button>
           <button style="margin-left:auto">⋯</button>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="post-row">
-      <div class="vote">
-        <div class="up">▲</div>
-        <div class="count">87</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card">
         <div class="meta">
           <span class="type-pill">Discussion</span>
-          <span class="tag">t/language</span>
+          <span class="tag">#language</span>
           <span class="avatar avatar-sm c5">MK</span>
-          <span>u/meera</span>
-          <span class="flair mod">Mod</span>
+          <span>Meera Patel</span>
+          <span class="role-tag mod">Mod</span>
           <span>· 8h</span>
         </div>
         <div class="title">Preserving our mother tongue with Gen Z kids — what's working for your family?</div>
         <div class="snippet">My two are 9 and 12. Weekend language school lasted 18 months. Looking for what stuck.</div>
         <div class="footer">
-          <a href="#">💬 142</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">87</span> <span class="lbl">support</span></button>
+            <a href="#">💬 142</a>
           <button>↗</button>
           <button>⭐</button>
           <button style="margin-left:auto">⋯</button>
         </div>
+      </article>
+
+    <!-- PREMIUM-LOCK POST (Patrons-only) -->
+    <article class="premium-lock">
+      <div class="teaser" style="padding: 10px 12px; max-height: 130px;">
+        <div class="meta" style="display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 11px; color: var(--text-muted); margin-bottom: 5px;">
+          <span class="type-pill" style="background: linear-gradient(135deg, #fde68a, #f59e0b); color: #451a03; border-color: #f59e0b; font-size: 9px;">🔒 Patrons</span>
+          <span class="tag">#diaspora</span>
+          <span class="avatar avatar-sm c3">AM</span>
+          <span>Ayan Mukherjee</span>
+          <span class="supporter-badge patron" style="font-size: 8px; padding: 1px 4px;">🏵️</span>
+          <span>· 9h</span>
+        </div>
+        <div class="title" style="font-size: 14px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.01em;">The H-1B green-card waiting game: 14 years in line</div>
+        <div class="snippet" style="font-size: 12px; line-height: 1.45;">Long one — 2 min read. I filed my I-140 in 2012. My priority date finally became current last month. Here's the timeline, the four jobs I took to stay in status, what I wish I'd told my 28-year-old self, and three concrete things our…</div>
+      </div>
+      <div class="lock-cta" style="padding: 10px 12px; flex-wrap: wrap;">
+        <div class="icn" style="width: 28px; height: 28px; font-size: 13px;">🔒</div>
+        <div class="msg" style="font-size: 11px;"><b>Patrons-only</b> · 2 min · Free summary next week · <a href="rules.html#s8" style="color: #78350f; text-decoration: underline;">§8</a></div>
+        <a href="support.html" class="btn btn-sm" style="background: #f59e0b; color: #fff; border-color: #d97706; font-weight: 600; width: 100%; text-align: center; margin-top: 4px;">Become a Patron — $15/mo</a>
       </div>
     </article>
 
-    <article class="post-row">
-      <div class="vote">
-        <div class="up">▲</div>
-        <div class="count">46</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card">
         <div class="meta">
           <span class="type-pill">Poll</span>
-          <span class="tag">t/food</span>
+          <span class="tag">#food</span>
           <span class="avatar avatar-sm c4">SN</span>
-          <span>u/shalini · 11h</span>
+          <span>Shalini Nair · 11h</span>
         </div>
         <div class="title">Best place in the GTA for authentic South Indian tiffin?</div>
         <div class="snippet">Trying to do a taste test crawl this weekend — rank your top three.</div>
         <div class="footer">
-          <a href="#">💬 33</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">46</span> <span class="lbl">support</span></button>
+            <a href="#">💬 33</a>
           <a href="#">📊 68</a>
           <button>↗</button>
           <button style="margin-left:auto">⋯</button>
         </div>
+      </article>
+
+    <!-- COMMUNITY PARTNER CARD (governance-approved, not a sponsored post) -->
+    <article class="partner-card" style="padding: 10px 12px;">
+      <div class="ribbon" style="top: 8px; right: 8px;">Partner</div>
+      <div class="kicker">Spotlight · Member-voted</div>
+      <h3 style="font-size: 14px; padding-right: 72px;"><a href="partners.html">Desi Comedy Fest SF — 10th anniversary, community tickets</a></h3>
+      <div class="body" style="font-size: 12px;">Diaspora-owned stand-up collective we voted to feature through May 19. 20% off with <b>COMMUNITY10</b>. No tracking, no boost — same reach as any post. <a href="rules.html#s8" style="color: #854d0e; text-decoration: underline;">§8</a> · <a href="governance.html" style="color: #854d0e; text-decoration: underline;">#089</a></div>
+      <div class="foot" style="flex-wrap: wrap;">
+        <a href="partners.html">About Partners →</a>
+        <span class="end">Through May 19</span>
       </div>
     </article>
 
-    <article class="post-row">
-      <div class="vote">
-        <div class="up">▲</div>
-        <div class="count">203</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card">
         <div class="meta">
           <span class="type-pill">Link</span>
-          <span class="tag">t/culture</span>
+          <span class="tag">#culture</span>
           <span class="avatar avatar-sm c6">RV</span>
-          <span>u/ravi</span>
-          <span class="flair elder">Elder</span>
+          <span>Ravi Venkatesh</span>
+          <span class="role-tag elder">Elder</span>
           <span>· 1d</span>
         </div>
         <div class="title">BBC documentary on the Indian diaspora in East Africa — free this week</div>
         <div class="snippet">bbc.co.uk/iplayer · Covers three generations from Kampala to London.</div>
         <div class="footer">
-          <a href="#">💬 61</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">203</span> <span class="lbl">support</span></button>
+            <a href="#">💬 61</a>
           <button>↗</button>
           <button>⭐</button>
           <button style="margin-left:auto">⋯</button>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="post-row">
-      <div class="vote">
-        <div class="up">▲</div>
-        <div class="count">9</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card">
         <div class="meta">
           <span class="type-pill">Image</span>
-          <span class="tag">t/food</span>
+          <span class="tag">#food</span>
           <span class="avatar avatar-sm c2">KP</span>
-          <span>u/kavya · 1d</span>
+          <span>Kavya Patel · 1d</span>
         </div>
         <div class="title">Finally nailed my grandmother's avial recipe after four tries</div>
         <div style="background: var(--bg-sunken); height: 120px; border-radius: var(--radius); margin: 6px 0; display:flex; align-items:center; justify-content:center; color: var(--text-dim); font-size: var(--fs-11);">[ image preview ]</div>
+        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">Long version in <a href="newsletters.html" style="color: var(--accent);">this week's Kitchen Notes</a></div>
         <div class="footer">
-          <a href="#">💬 14</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">9</span> <span class="lbl">support</span></button>
+            <a href="#">💬 14</a>
           <button>↗</button>
-          <button>⭐</button>
+          <button class="tip-jar" style="padding: 2px 8px; font-size: 10px;">☕ Tip</button>
           <button style="margin-left:auto">⋯</button>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="post-row">
-      <div class="vote">
-        <div class="up">▲</div>
-        <div class="count">34</div>
-        <div class="down">▼</div>
-      </div>
-      <div>
+    <article class="post-card">
         <div class="meta">
           <span class="type-pill">Text</span>
-          <span class="tag">t/diaspora</span>
+          <span class="tag">#diaspora</span>
           <span class="avatar avatar-sm c1">DS</span>
-          <span>u/deepa · 1d</span>
+          <span>Deepa Shah · 1d</span>
         </div>
         <div class="title">Second-gen kids visiting the homeland for the first time — how did it go?</div>
         <div class="snippet">Ours are about to do their first real trip. How much to plan vs let them figure out?</div>
         <div class="footer">
-          <a href="#">💬 89</a>
+          <button class="support-btn" title="Support this post"><span class="arrow">↑</span> <span class="count">34</span> <span class="lbl">support</span></button>
+            <a href="#">💬 89</a>
           <button>↗</button>
           <button>⭐</button>
           <button style="margin-left:auto">⋯</button>
         </div>
-      </div>
-    </article>
+      </article>
 
   </div>
 </main>

@@ -31,15 +31,15 @@
   .topic-strip .btn { height: 28px; padding: 0 var(--sp-3); }
 
   /* Thread detail */
-  .thread-op {
+  .thread-starter {
     background: var(--bg-elev);
     border-bottom: 8px solid var(--bg);
     padding: var(--sp-3);
   }
-  .op-meta { font-size: 11px; color: var(--text-dim); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .op-title { font-size: var(--fs-16); font-weight: 600; line-height: 1.3; margin: var(--sp-2) 0 var(--sp-1) 0; letter-spacing: -0.005em; }
-  .op-body { font-size: var(--fs-14); line-height: 1.5; color: var(--text); }
-  .op-actions {
+  .starter-meta { font-size: 11px; color: var(--text-dim); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .starter-title { font-size: var(--fs-16); font-weight: 600; line-height: 1.3; margin: var(--sp-2) 0 var(--sp-1) 0; letter-spacing: -0.005em; }
+  .starter-body { font-size: var(--fs-14); line-height: 1.5; color: var(--text); }
+  .starter-actions {
     display: flex;
     gap: var(--sp-3);
     padding-top: var(--sp-3);
@@ -49,7 +49,7 @@
     font-size: var(--fs-12);
     font-weight: 500;
   }
-  .op-actions > * { display: inline-flex; align-items: center; gap: 4px; }
+  .starter-actions > * { display: inline-flex; align-items: center; gap: 4px; }
 
   .comments-h {
     background: var(--bg);
@@ -82,7 +82,7 @@
     font-weight: 500;
     margin-top: 6px;
   }
-  .comment-actions .up.active { color: var(--upvote); }
+  .comment-actions .up.active { color: var(--support); }
   .collapse-more {
     margin: var(--sp-2) 0 var(--sp-2) calc(var(--sp-3) + 48px);
     color: var(--accent);
@@ -123,7 +123,7 @@
 
 <header class="mobile-top">
   <button class="icon-btn">←</button>
-  <div class="title" style="font-size:var(--fs-14);">t/language</div>
+  <div class="title" style="font-size:var(--fs-14);">#language</div>
   <div class="actions">
     <button class="icon-btn">🔎</button>
     <button class="icon-btn">⋯</button>
@@ -133,7 +133,7 @@
 <div class="topic-strip">
   <div class="icn">📚</div>
   <div style="flex:1; min-width:0;">
-    <h1>t/language</h1>
+    <h1>#language</h1>
     <div class="sub">512 members · 38 online</div>
   </div>
   <button class="btn">✓ Joined</button>
@@ -141,24 +141,24 @@
 
 <main class="mobile-body">
 
-  <!-- OP -->
-  <div class="thread-op">
-    <div class="op-meta">
+  <!-- Thread starter -->
+  <div class="thread-starter">
+    <div class="starter-meta">
       <span class="avatar avatar-sm c5">MK</span>
-      <span style="font-weight:600; color: var(--text);">u/meera</span>
-      <span class="flair mod">Mod</span>
+      <span style="font-weight:600; color: var(--text);">Meera Patel</span>
+      <span class="role-tag mod">Mod</span>
       <span>· 8h · London</span>
     </div>
-    <div class="op-title">Preserving our mother tongue with Gen Z kids — what's working for your family?</div>
-    <div class="op-body">
+    <div class="starter-title">Preserving our mother tongue with Gen Z kids — what's working for your family?</div>
+    <div class="starter-body">
       My two are 9 and 12. Weekend language school lasted about 18 months before the groans set in.
       <br><br>
       Looking for stories of what stuck — podcasts, summer trips, cousins on WhatsApp, tutors on Zoom, song lyrics, movies without subtitles?
       <br><br>
       Trying to stop treating it like a curriculum and more like a relationship with the language.
     </div>
-    <div class="op-actions">
-      <span><button style="color:var(--upvote)">▲</button> 87</span>
+    <div class="starter-actions">
+      <button class="support-btn" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">87</span></button>
       <span>💬 142</span>
       <span>↗ Share</span>
       <span>⭐ Save</span>
@@ -176,15 +176,15 @@
     <div class="comment" data-depth="0">
       <div class="comment-head">
         <span class="avatar avatar-sm c6">RV</span>
-        <span class="name">u/ravi</span>
-        <span class="flair elder">Elder</span>
+        <span class="name">Ravi Venkatesh</span>
+        <span class="role-tag elder">Elder</span>
         <span class="time">· 7h</span>
       </div>
       <div class="comment-body">
         Short answer: cousins. Long answer: we sent ours to my sister's house in Pune for 6 weeks two summers in a row. Came back speaking Marathi like the neighborhood kids. Nothing in the Zoom world beats the real thing for 6 weeks straight.
       </div>
       <div class="comment-actions">
-        <span><button class="up active">▲</button> 124</span>
+        <button class="support-btn active" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">124</span></button>
         <span>💬 Reply</span>
         <span>⭐</span>
         <span style="margin-left:auto">⋯</span>
@@ -194,15 +194,15 @@
     <div class="comment" data-depth="1">
       <div class="comment-head">
         <span class="avatar avatar-sm c5">MK</span>
-        <span class="name">u/meera</span>
-        <span class="flair mod">OP</span>
+        <span class="name">Meera Patel</span>
+        <span class="role-tag starter">Starter</span>
         <span class="time">· 6h</span>
       </div>
       <div class="comment-body">
         This is exactly what I'm wrestling with. 6 weeks feels long at 9 but I'm starting to think it's the only thing that actually moves the needle.
       </div>
       <div class="comment-actions">
-        <span><button class="up">▲</button> 38</span>
+        <button class="support-btn" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">38</span></button>
         <span>💬 Reply</span>
         <span>⭐</span>
       </div>
@@ -211,15 +211,15 @@
     <div class="comment" data-depth="2">
       <div class="comment-head">
         <span class="avatar avatar-sm c6">RV</span>
-        <span class="name">u/ravi</span>
-        <span class="flair elder">Elder</span>
+        <span class="name">Ravi Venkatesh</span>
+        <span class="role-tag elder">Elder</span>
         <span class="time">· 6h</span>
       </div>
       <div class="comment-body">
         The first two weeks were brutal. Third week something flipped. Worth it.
       </div>
       <div class="comment-actions">
-        <span><button class="up">▲</button> 22</span>
+        <button class="support-btn" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">22</span></button>
         <span>💬 Reply</span>
         <span>⭐</span>
       </div>
@@ -230,14 +230,14 @@
     <div class="comment" data-depth="0">
       <div class="comment-head">
         <span class="avatar avatar-sm c2">AK</span>
-        <span class="name">u/aditya</span>
+        <span class="name">Aditya Kapoor</span>
         <span class="time">· 7h</span>
       </div>
       <div class="comment-body">
         We do "Tamil-only dinners" once a week. Kids hated it for two months, now they actually ask to do it. The trick was making mistakes also funny — we all laugh when we get the word wrong, including us.
       </div>
       <div class="comment-actions">
-        <span><button class="up">▲</button> 71</span>
+        <button class="support-btn" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">71</span></button>
         <span>💬 23</span>
         <span>⭐</span>
         <span style="margin-left:auto">⋯</span>
@@ -247,14 +247,14 @@
     <div class="comment" data-depth="1">
       <div class="comment-head">
         <span class="avatar avatar-sm c4">KP</span>
-        <span class="name">u/kavya</span>
+        <span class="name">Kavya Patel</span>
         <span class="time">· 5h</span>
       </div>
       <div class="comment-body">
         Going to steal this. Did you start with one dinner or jump to full week?
       </div>
       <div class="comment-actions">
-        <span><button class="up">▲</button> 9</span>
+        <button class="support-btn" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">9</span></button>
         <span>💬 Reply</span>
       </div>
     </div>
@@ -264,15 +264,15 @@
     <div class="comment" data-depth="0">
       <div class="comment-head">
         <span class="avatar avatar-sm c3">RS</span>
-        <span class="name">u/roshni</span>
-        <span class="flair verified">✓</span>
+        <span class="name">Roshni Sharma</span>
+        <span class="role-tag verified">✓</span>
         <span class="time">· 6h</span>
       </div>
       <div class="comment-body">
         Honest answer — YouTube cartoons in the language. My kids would rather watch a middling dubbed show than a brilliant English one if I set it up that way. No shame in using the algorithm against itself.
       </div>
       <div class="comment-actions">
-        <span><button class="up">▲</button> 54</span>
+        <button class="support-btn" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">54</span></button>
         <span>💬 11</span>
         <span>⭐</span>
         <span style="margin-left:auto">⋯</span>
@@ -282,15 +282,15 @@
     <div class="comment" data-depth="0">
       <div class="comment-head">
         <span class="avatar avatar-sm c1">PI</span>
-        <span class="name">u/priya</span>
-        <span class="flair host">Host</span>
+        <span class="name">Priya Iyer</span>
+        <span class="role-tag host">Host</span>
         <span class="time">· 5h</span>
       </div>
       <div class="comment-body">
         Song lyrics. Nothing else even comes close for us. The grammar is ancient and weird but the words are in their bones forever.
       </div>
       <div class="comment-actions">
-        <span><button class="up">▲</button> 47</span>
+        <button class="support-btn" style="padding: 2px 8px; font-size: 11px;"><span class="arrow">↑</span> <span class="count">47</span></button>
         <span>💬 8</span>
         <span>⭐</span>
         <span style="margin-left:auto">⋯</span>

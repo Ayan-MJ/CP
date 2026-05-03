@@ -88,7 +88,7 @@
   }
   .res-row {
     display: grid;
-    grid-template-columns: 44px 40px 1fr auto;
+    grid-template-columns: 40px 1fr auto;
     gap: var(--sp-3);
     padding: var(--sp-3);
     border-bottom: 1px solid var(--border);
@@ -100,7 +100,7 @@
   .res-row.featured:hover { background: #fef3c7; }
   .res-row .vote { text-align: center; font-size: var(--fs-11); color: var(--text-dim); }
   .res-row .vote .up { cursor: pointer; font-size: 14px; line-height: 1; }
-  .res-row .vote .up.active { color: var(--upvote); }
+  .res-row .vote .up.active { color: var(--support); }
   .res-row .vote .count { font-weight: 600; color: var(--text); margin: 2px 0; font-size: var(--fs-13); }
   .res-row .ftype {
     width: 40px; height: 40px;
@@ -156,7 +156,7 @@
     font-weight: 500;
   }
   .pin-label {
-    color: var(--flair-elder);
+    color: var(--role-elder);
     font-weight: 600;
     font-size: var(--fs-11);
     text-transform: uppercase;
@@ -275,7 +275,7 @@
 
     <div class="res-toolbar">
       <div class="sort-tabs">
-        <button class="active">🔥 Most upvoted</button>
+        <button class="active">🔥 Most supported</button>
         <button>✨ Newly added</button>
         <button>⬇ Most downloaded</button>
         <button>⭐ Staff picks</button>
@@ -289,11 +289,6 @@
     <div class="res-list">
 
       <article class="res-row featured">
-        <div class="vote">
-          <div class="up active">▲</div>
-          <div class="count">248</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype pdf">PDF</div>
         <div>
           <div class="title">
@@ -304,8 +299,8 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c5">MK</span>
-            <a href="#">u/meera</a>
-            <span class="flair mod">Mod</span>
+            <a href="#">Meera Patel</a>
+            <span class="role-tag mod">Mod</span>
             <span>· Updated 2w ago</span>
             <span class="tags">
               <span class="tag">onboarding</span>
@@ -315,17 +310,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">248</span> <span class="lbl">support</span></button>
           ⬇ 1,284 · ⭐ 412<br>
           <a href="#" class="dl-btn">⬇ Download</a>
         </div>
       </article>
 
       <article class="res-row featured">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">192</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype sheet">XLS</div>
         <div>
           <div class="title">
@@ -336,8 +327,8 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c2">NM</span>
-            <a href="#">u/neha</a>
-            <span class="flair mod">Mod</span>
+            <a href="#">Neha Menon</a>
+            <span class="role-tag mod">Mod</span>
             <span>· 41 co-maintainers</span>
             <span class="tags">
               <span class="tag">housing</span>
@@ -347,17 +338,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">192</span> <span class="lbl">support</span></button>
           ⬇ 864 · ⭐ 301<br>
           <a href="#" class="dl-btn">↗ Open sheet</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">128</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype tmpl">TMPL</div>
         <div>
           <div class="title"><a href="#">Rental application cover letter — for folks without US credit history</a></div>
@@ -365,7 +352,7 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c4">SN</span>
-            <a href="#">u/shalini</a>
+            <a href="#">Shalini Nair</a>
             <span>· 5d ago</span>
             <span class="tags">
               <span class="tag">housing</span>
@@ -374,17 +361,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">128</span> <span class="lbl">support</span></button>
           ⬇ 342 · ⭐ 89<br>
           <a href="#" class="dl-btn">⬇ .docx</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">94</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype link">LINK</div>
         <div>
           <div class="title"><a href="#">USCIS H-1B processing times — live tracker built by members</a></div>
@@ -392,7 +375,7 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c2">AK</span>
-            <a href="#">u/aditya</a>
+            <a href="#">Aditya Kapoor</a>
             <span>· Updated daily</span>
             <span class="tags">
               <span class="tag">immigration</span>
@@ -402,17 +385,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">94</span> <span class="lbl">support</span></button>
           ↗ 2,108 visits · ⭐ 188<br>
           <a href="#" class="dl-btn">↗ Visit</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">73</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype video">VID</div>
         <div>
           <div class="title"><a href="#">Opening a bank account without SSN — screen recording walkthrough</a></div>
@@ -420,7 +399,7 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c6">SG</span>
-            <a href="#">u/sanjay</a>
+            <a href="#">Sanjay Gupta</a>
             <span>· 1w ago</span>
             <span class="tags">
               <span class="tag">banking</span>
@@ -429,17 +408,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">73</span> <span class="lbl">support</span></button>
           ▶ 1,422 views · ⭐ 142<br>
           <a href="#" class="dl-btn">▶ Watch</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">61</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype pdf">PDF</div>
         <div>
           <div class="title"><a href="#">Parent visiting visa: a documentation packet that actually worked (B-2, approved 2025)</a></div>
@@ -447,7 +422,7 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c3">DS</span>
-            <a href="#">u/deepa</a>
+            <a href="#">Deepa Shah</a>
             <span>· 2w ago</span>
             <span class="tags">
               <span class="tag">visa</span>
@@ -456,17 +431,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">61</span> <span class="lbl">support</span></button>
           ⬇ 512 · ⭐ 121<br>
           <a href="#" class="dl-btn">⬇ Download</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">54</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype doc">DOC</div>
         <div>
           <div class="title"><a href="#">How to talk to your parents about retirement planning in the US — a script in Tamil & English</a></div>
@@ -474,8 +445,8 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c6">SG</span>
-            <a href="#">u/sanjay</a>
-            <span>· with u/priya</span>
+            <a href="#">Sanjay Gupta</a>
+            <span>· with Priya Iyer</span>
             <span class="tags">
               <span class="tag">family</span>
               <span class="tag">finance</span>
@@ -484,26 +455,22 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">54</span> <span class="lbl">support</span></button>
           ⬇ 188 · ⭐ 67<br>
           <a href="#" class="dl-btn">⬇ Open</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">47</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype tmpl">TMPL</div>
         <div>
           <div class="title"><a href="#">Power of attorney template for managing property back home while abroad</a></div>
-          <div class="desc">India-specific. Reviewed by two lawyers in t/legal. Hindi + English. NOT legal advice — have yours verified locally.</div>
+          <div class="desc">India-specific. Reviewed by two lawyers in #legal. Hindi + English. NOT legal advice — have yours verified locally.</div>
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c1">MP</span>
-            <a href="#">u/meera-patel</a>
-            <span class="flair verified">✓</span>
+            <a href="#">Meera Patel-patel</a>
+            <span class="role-tag verified">✓</span>
             <span>· 3w ago</span>
             <span class="tags">
               <span class="tag">legal</span>
@@ -513,17 +480,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">47</span> <span class="lbl">support</span></button>
           ⬇ 221 · ⭐ 54<br>
           <a href="#" class="dl-btn">⬇ Download</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">38</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype link">LINK</div>
         <div>
           <div class="title"><a href="#">Map of Indian grocery stores within 20min of NJ/NY metro — member-verified</a></div>
@@ -531,7 +494,7 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c4">RK</span>
-            <a href="#">u/raj</a>
+            <a href="#">Raj Krishnan</a>
             <span>· 18 co-editors</span>
             <span class="tags">
               <span class="tag">food</span>
@@ -540,17 +503,13 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">38</span> <span class="lbl">support</span></button>
           ↗ 942 visits · ⭐ 88<br>
           <a href="#" class="dl-btn">↗ Map</a>
         </div>
       </article>
 
       <article class="res-row">
-        <div class="vote">
-          <div class="up">▲</div>
-          <div class="count">29</div>
-          <div class="down">▼</div>
-        </div>
         <div class="ftype pdf">PDF</div>
         <div>
           <div class="title"><a href="#">Gujarati script workbook for kids — print at home, 32 pages</a></div>
@@ -558,7 +517,7 @@
           <div class="meta">
             <span>Contributed by</span>
             <span class="avatar avatar-sm c5">TP</span>
-            <a href="#">u/tara</a>
+            <a href="#">Tara Iyengar</a>
             <span>· 4w ago</span>
             <span class="tags">
               <span class="tag">language</span>
@@ -568,6 +527,7 @@
           </div>
         </div>
         <div class="side">
+          <button class="support-btn" title="Support this resource" style="margin-bottom: 4px;"><span class="arrow">↑</span> <span class="count">29</span> <span class="lbl">support</span></button>
           ⬇ 312 · ⭐ 94<br>
           <a href="#" class="dl-btn">⬇ Download</a>
         </div>
@@ -596,27 +556,27 @@
       <h4>Top contributors · this month</h4>
       <div class="contrib-row">
         <span class="avatar avatar-sm c5">MK</span>
-        <span class="name">u/meera <span class="flair mod">Mod</span></span>
+        <span class="name">Meera Patel <span class="role-tag mod">Mod</span></span>
         <span class="score">12 added · 2.1k ⬇</span>
       </div>
       <div class="contrib-row">
         <span class="avatar avatar-sm c6">SG</span>
-        <span class="name">u/sanjay</span>
+        <span class="name">Sanjay Gupta</span>
         <span class="score">8 · 1.4k ⬇</span>
       </div>
       <div class="contrib-row">
         <span class="avatar avatar-sm c2">NM</span>
-        <span class="name">u/neha <span class="flair mod">Mod</span></span>
+        <span class="name">Neha Menon <span class="role-tag mod">Mod</span></span>
         <span class="score">6 · 1.2k ⬇</span>
       </div>
       <div class="contrib-row">
         <span class="avatar avatar-sm c4">SN</span>
-        <span class="name">u/shalini</span>
+        <span class="name">Shalini Nair</span>
         <span class="score">5 · 682 ⬇</span>
       </div>
       <div class="contrib-row">
         <span class="avatar avatar-sm c1">PI</span>
-        <span class="name">u/priya <span class="flair host">Host</span></span>
+        <span class="name">Priya Iyer <span class="role-tag host">Host</span></span>
         <span class="score">4 · 510 ⬇</span>
       </div>
       <a href="#" style="display:block; margin-top:var(--sp-2); font-size:var(--fs-12);">See full leaderboard →</a>
@@ -626,19 +586,19 @@
       <h4>Recently added</h4>
       <div class="recent-row">
         <span class="t">📄 Indian driving license → US transfer (state-by-state)</span>
-        <span class="m">u/aditya · 3h ago · Immigration</span>
+        <span class="m">Aditya Kapoor · 3h ago · Immigration</span>
       </div>
       <div class="recent-row">
         <span class="t">🔗 Reddit megathread mirror: OPT → H1B strategy</span>
-        <span class="m">u/nikhil · 6h ago · Career</span>
+        <span class="m">Nikhil Sharma · 6h ago · Career</span>
       </div>
       <div class="recent-row">
         <span class="t">📝 Wedding invite template — Indian + Western formats</span>
-        <span class="m">u/kavya · 1d ago · Templates</span>
+        <span class="m">Kavya Patel · 1d ago · Templates</span>
       </div>
       <div class="recent-row">
         <span class="t">🎬 Home puja setup — 9 min walkthrough</span>
-        <span class="m">u/ravi · 2d ago · Culture</span>
+        <span class="m">Ravi Venkatesh · 2d ago · Culture</span>
       </div>
     </div>
 
